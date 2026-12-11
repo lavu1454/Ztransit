@@ -50,6 +50,68 @@ export interface RealtimeSnapshot {
 let cachedSnapshot: RealtimeSnapshot | null = null;
 let inflightSnapshotPromise: Promise<RealtimeSnapshot> | null = null;
 let lastObservationWriteMs = 0;
+let cachedInfoMap: Record<
+  string,
+  {
+    ac?: boolean;
+    electric?: boolean;
+    low_floor?: boolean;
+    service?: string;
+    operator?: string;
+    depot?: string;
+    status?: string;
+    route?: string;
+    working?: string;
+    next_stop?: string;
+    trip?: string;
+  }
+> = {};
+let cachedMtcIdentifiers: {
+  feedSha256: string | null;
+  knownRoutes: Set<string>;
+  knownTrips: Set<string>;
+} | null = null;
+
+function getMtcKnownIdentifiers(): { knownRoutes: Set<string>; knownTrips: Set<string> } {
+  const db = getDb();
+  const activeFeed = db
+    .prepare(
+      `SELECT sha256 FROM feed_versions WHERE feed_id = 'mtc' AND is_active = 1 ORDER BY id DESC LIMIT 1`
+    )
+    .get() as { sha256?: string } | undefined;
+  const activeSha = activeFeed?.sha256 ?? null;
+
+  if (
+    cachedMtcIdentifiers &&
+    cachedMtcIdentifiers.feedSha256 === activeSha &&
+    cachedMtcIdentifiers.knownRoutes.size > 0
+  ) {
+    return {
+      knownRoutes: cachedMtcIdentifiers.knownRoutes,
+      knownTrips: cachedMtcIdentifiers.knownTrips,
+    };
+  }
+
+  const knownRoutes = new Set(
+    (
+      db.prepare(`SELECT source_route_id FROM routes WHERE feed_id = 'mtc'`).all() as Array<{
+        source_route_id: string;
+      }>
+    ).map((r) => r.source_route_id)
+  );
+  const knownTrips = new Set(
+    (
+      db.prepare(`SELECT source_trip_id FROM trips WHERE feed_id = 'mtc'`).all() as Array<{
+        source_trip_id: string;
+      }>
+    ).map((t) => t.source_trip_id)
+  );
+
+  if (knownRoutes.size > 0) {
+    cachedMtcIdentifiers = { feedSha256: activeSha, knownRoutes, knownTrips };
+  }
+  return { knownRoutes, knownTrips };
+}
 
 interface RawVehiclesInfoPayload {
   t?: number;
@@ -122,12 +184,14 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
     fetchUpstream<RawRtStatus>(`${RECLAIM_MAPS_BASE}/mapsv2/rt/status.json`, {
       feature: 'realtime_status',
       sourceId: 'reclaim_mtc_rt',
-      timeoutMs: 12000,
+      timeoutMs: 10000,
+      retries: 0,
     }),
     fetchUpstream<Buffer>(`${RECLAIM_MAPS_BASE}/mapsv2/rt/vehicle_positions.pb`, {
       feature: 'realtime_vehicle_positions',
       sourceId: 'reclaim_mtc_rt',
-      timeoutMs: 20000,
+      timeoutMs: 15000,
+      retries: 0,
       responseType: 'buffer',
       decodePreview: (buf) => {
         try {
@@ -156,7 +220,8 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
     fetchUpstream<Buffer>(`${RECLAIM_MAPS_BASE}/mapsv2/rt/trip_updates.pb`, {
       feature: 'realtime_trip_updates',
       sourceId: 'reclaim_mtc_rt',
-      timeoutMs: 20000,
+      timeoutMs: 12000,
+      retries: 0,
       responseType: 'buffer',
       decodePreview: (buf) => {
         try {
@@ -185,11 +250,43 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
     fetchUpstream<RawVehiclesInfoPayload>(`${RECLAIM_MAPS_BASE}/mapsv2/rt/vehicles_info.json`, {
       feature: 'realtime_vehicles_info',
       sourceId: 'reclaim_mtc_rt',
-      timeoutMs: 20000,
+      timeoutMs: 12000,
+      retries: 0,
     }),
   ]);
 
   if (!vpRes.ok || !vpRes.data) {
+    if (cachedSnapshot && cachedSnapshot.vehicles.length > 0) {
+      const elapsedSec = Math.max(0, Math.floor((fetchedAtMs - cachedSnapshot.fetchedAtMs) / 1000));
+      const staleAgeSec = (cachedSnapshot.feedAgeSec ?? 0) + elapsedSec;
+      if (staleAgeSec <= STALE_THRESHOLD_SEC * 2) {
+        const staleVehicles = cachedSnapshot.vehicles.map((v) => ({
+          ...v,
+          fixAgeSec: v.fixAgeSec + elapsedSec,
+          feedAgeSec: staleAgeSec,
+          status: (v.status === 'UNMATCHED' ? 'UNMATCHED' : 'STALE') as DataStatus,
+        }));
+        const staleByTrip = new Map<string, LiveVehicle>();
+        for (const sv of staleVehicles) {
+          if (sv.sourceTripId && sv.status !== 'UNMATCHED') {
+            staleByTrip.set(sv.sourceTripId, sv);
+          }
+        }
+        const staleSnapshot: RealtimeSnapshot = {
+          ...cachedSnapshot,
+          fetchedAtMs,
+          fetchedAtIso,
+          feedAgeSec: staleAgeSec,
+          feedStatus: 'STALE',
+          statusMessage: `Showing cached MTC GPS (${staleVehicles.length} vehicles, ${staleAgeSec}s old; live refresh failed: ${vpRes.error || 'fetch failed'})`,
+          vehicles: staleVehicles,
+          vehiclesByTripId: staleByTrip,
+        };
+        cachedSnapshot = staleSnapshot;
+        return staleSnapshot;
+      }
+    }
+
     const unavailable: RealtimeSnapshot = {
       fetchedAtMs,
       fetchedAtIso,
@@ -207,19 +304,14 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
     return unavailable;
   }
 
-  // Load known MTC trip_ids and route_ids from DB for strict matching
-  const knownRoutes = new Set(
-    (db.prepare(`SELECT source_route_id FROM routes WHERE feed_id = 'mtc'`).all() as Array<{ source_route_id: string }>).map(
-      (r) => r.source_route_id
-    )
-  );
-  const knownTrips = new Set(
-    (db.prepare(`SELECT source_trip_id FROM trips WHERE feed_id = 'mtc'`).all() as Array<{ source_trip_id: string }>).map(
-      (t) => t.source_trip_id
-    )
-  );
+  // Load known MTC trip_ids and route_ids (cached by active MTC feed sha256)
+  const { knownRoutes, knownTrips } = getMtcKnownIdentifiers();
 
-  const infoMap = infoRes.ok && infoRes.data?.v ? infoRes.data.v : {};
+  let infoMap = cachedInfoMap;
+  if (infoRes.ok && infoRes.data?.v) {
+    infoMap = infoRes.data.v;
+    cachedInfoMap = infoMap;
+  }
   const infoCount = Object.keys(infoMap).length;
   if (infoRes.ok) {
     attachProcessedSummary(infoRes.inspectorId, { vehiclesWithMetadata: infoCount });
@@ -327,8 +419,8 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
     unmatchedVehicles: vehicles.filter((v) => v.status === 'UNMATCHED').length,
   });
 
-  // Decode TripUpdates
-  const tripUpdatesByTripId = new Map<string, DecodedTripUpdate>();
+  // Decode TripUpdates (preserve cached TripUpdates when upstream fails transiently within stale threshold)
+  let tripUpdatesByTripId = new Map<string, DecodedTripUpdate>();
   const observationsToStore: Array<{
     observedAt: string;
     vehicleId: string | null;
@@ -388,6 +480,12 @@ async function fetchAndBuildRealtimeSnapshot(): Promise<RealtimeSnapshot> {
       tripUpdatesCount: tripUpdatesByTripId.size,
       delayObservationsQueued: observationsToStore.length,
     });
+  } else if (
+    cachedSnapshot &&
+    cachedSnapshot.tripUpdatesByTripId.size > 0 &&
+    fetchedAtMs - cachedSnapshot.fetchedAtMs <= STALE_THRESHOLD_SEC * 1000
+  ) {
+    tripUpdatesByTripId = cachedSnapshot.tripUpdatesByTripId;
   }
 
   // Persist TripUpdate delay observations at most once per 60 seconds for historical reliability analytics

@@ -35,8 +35,8 @@ async function bootstrap() {
 
   let gtfsReady = false;
   const gtfsReadyPromise = ensureAllChennaiFeedsIngested()
-    .then(() => {
-      gtfsReady = true;
+    .then((feeds) => {
+      gtfsReady = feeds.length > 0;
     })
     .catch((err) => {
       console.error('[ZTransit] Initial GTFS ingestion warning:', err);
@@ -52,9 +52,10 @@ async function bootstrap() {
     const feeds = getActiveFeedVersions();
     const stopCount = (db.prepare(`SELECT COUNT(*) as c FROM stops`).get() as { c: number }).c;
     const routeCount = (db.prepare(`SELECT COUNT(*) as c FROM routes`).get() as { c: number }).c;
+    const isGtfsReady = gtfsReady || (feeds.length > 0 && stopCount > 0 && routeCount > 0);
     res.json({
       ok: true,
-      gtfsReady,
+      gtfsReady: isGtfsReady,
       service: 'ZTransit Chennai Backend',
       timestamp: new Date().toISOString(),
       timezone: process.env.ZTRANSIT_TIMEZONE || 'Asia/Kolkata',
@@ -82,18 +83,30 @@ async function bootstrap() {
 
   app.post('/api/feeds/refresh', async (_req, res) => {
     await gtfsReadyPromise;
-    try {
-      const updated = [];
-      for (const spec of CHENNAI_GTFS_FEEDS) {
+    const updated = [];
+    const errors: string[] = [];
+    for (const spec of CHENNAI_GTFS_FEEDS) {
+      try {
         updated.push(await ingestGtfsFeedIfNeeded(spec, true));
+      } catch (err) {
+        errors.push(`${spec.feedId}: ${err instanceof Error ? err.message : 'Feed refresh failed'}`);
       }
-      res.json({ ok: true, feeds: updated });
-    } catch (err) {
+    }
+    if (updated.length > 0) {
+      gtfsReady = true;
+    }
+    if (updated.length === 0 && errors.length > 0) {
       res.status(503).json({
         ok: false,
-        error: err instanceof Error ? err.message : 'Feed refresh failed',
+        error: errors.join('; '),
       });
+      return;
     }
+    res.json({
+      ok: true,
+      feeds: updated,
+      ...(errors.length > 0 ? { warnings: errors } : {}),
+    });
   });
 
   // Safe map tile configuration + optional server-side MapTiler/CARTO proxy (never exposes keys to client)
@@ -104,15 +117,17 @@ async function bootstrap() {
     res.json({
       tileUrl: useProxy
         ? '/api/tiles/{z}/{x}/{y}.png'
-        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: hasMapTiler
         ? '© MapTiler © OpenStreetMap contributors'
-        : '© OpenStreetMap contributors © CARTO',
+        : hasCartoKey
+          ? '© OpenStreetMap contributors © CARTO'
+          : '© OpenStreetMap contributors',
       provider: hasMapTiler
         ? 'MapTiler (server-proxied)'
         : hasCartoKey
           ? 'CARTO Voyager (authenticated, server-proxied)'
-          : 'CARTO Voyager (OpenStreetMap ODbL)',
+          : 'OpenStreetMap (Standard Raster)',
       center: [13.0827, 80.2707],
       zoom: 12,
     });

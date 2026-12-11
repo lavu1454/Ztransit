@@ -213,7 +213,8 @@ async function ensureZipFile(spec: IngestFeedSpec): Promise<{ buffer: Buffer; sh
   const res = await fetchUpstream<Buffer>(spec.url, {
     feature: `gtfs_download_${spec.feedId}`,
     sourceId: spec.sourceId,
-    timeoutMs: 45000,
+    timeoutMs: 120000,
+    retries: 2,
     responseType: 'buffer',
     decodePreview: (b) => ({
       format: 'text',
@@ -240,7 +241,8 @@ export async function ingestGtfsFeedIfNeeded(
     const res = await fetchUpstream<Buffer>(spec.url, {
       feature: `gtfs_refresh_${spec.feedId}`,
       sourceId: spec.sourceId,
-      timeoutMs: 45000,
+      timeoutMs: 120000,
+      retries: 2,
       responseType: 'buffer',
     });
     if (res.ok && res.data) {
@@ -558,7 +560,11 @@ export async function ingestGtfsFeedIfNeeded(
 export async function ensureAllChennaiFeedsIngested(): Promise<FeedVersionRecord[]> {
   const results: FeedVersionRecord[] = [];
   for (const spec of CHENNAI_GTFS_FEEDS) {
-    results.push(await ingestGtfsFeedIfNeeded(spec, false));
+    try {
+      results.push(await ingestGtfsFeedIfNeeded(spec, false));
+    } catch (err) {
+      console.error(`[ZTransit] GTFS feed ingestion failed for ${spec.feedId}:`, err);
+    }
   }
   return results;
 }
