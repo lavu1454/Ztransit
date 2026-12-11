@@ -1,0 +1,583 @@
+{
+  "info": {
+    "_postman_id": "a7f23108-6d3c-4e82-9a14-120820260001",
+    "name": "ZTransit Chennai APIs (Upstream + Backend)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "ZTransit Backend",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GTFS populated', () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.stopsCount).to.be.above(3000); pm.expect(j.routesCount).to.be.above(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data Sources Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/data-sources/status" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Sources & feeds present', () => { const j = pm.response.json(); pm.expect(j.sources).to.be.an('array'); pm.expect(j.feeds).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feeds Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/feeds/status" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has feeds array', () => { const j = pm.response.json(); pm.expect(j.feeds).to.be.an('array'); pm.expect(j.feeds.length).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Map Config",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/config/map" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has tileUrl and attribution', () => { const j = pm.response.json(); pm.expect(j.tileUrl).to.be.a('string'); pm.expect(j.attribution).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search Stops",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/search/stops?q=Pondy%20Bazaar&limit=10" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Stops array with canonical IDs', () => { const j = pm.response.json(); pm.expect(j.stops.length).to.be.above(0); pm.expect(j.stops[0]).to.have.property('stopName'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search Routes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/search/routes?q=21G&limit=10" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Routes array', () => { const j = pm.response.json(); pm.expect(j.routes.length).to.be.above(0); pm.expect(j.routes[0]).to.have.property('routeShortName'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Geocode Location",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/geocode?q=T.%20Nagar" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Candidates array', () => { const j = pm.response.json(); pm.expect(j.candidates).to.be.an('array'); pm.expect(j.sourceUsed).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stop Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/stops/{{sampleStopId}}" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has stop', () => pm.expect(pm.response.json().stop.id).to.eql(pm.environment.get('sampleStopId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stop Departures",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/stops/{{sampleStopId}}/departures?window_min=120" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has departures & status', () => { const j = pm.response.json(); pm.expect(j.departures).to.be.an('array'); pm.expect(j.realtimeFeedStatus).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Route Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/routes/{{sampleRouteId}}" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has directions', () => pm.expect(pm.response.json().directions.length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Route Shape",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/routes/{{sampleRouteId}}/shape" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has directions shape', () => { const j = pm.response.json(); pm.expect(j.directions).to.be.an('array'); pm.expect(j.directions[0].pointsCount).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Route Reliability",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/routes/{{sampleRouteId}}/reliability" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Methodology present', () => { const j = pm.response.json(); pm.expect(j.methodology).to.be.a('string'); pm.expect(j.sampleCount).to.be.a('number'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Plan Journey",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"from\":{\"id\":\"mtc:S01027\",\"name\":\"Pondy Bazaar\",\"lat\":13.042135,\"lon\":80.233978,\"kind\":\"gtfs_stop\",\"source\":\"GTFS\",\"confidence\":\"exact\"},\"to\":{\"id\":\"reclaim:Central\",\"name\":\"Central\",\"lat\":13.0819,\"lon\":80.2753,\"kind\":\"reclaim_place\",\"source\":\"Reclaim\",\"confidence\":\"high\"}}"
+            },
+            "url": "{{baseUrl}}/api/journeys/plan"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Options returned', () => { pm.expect(j.options).to.be.an('array'); pm.expect(j.planId).to.be.a('string'); });",
+                  "if (j.options.length > 0) pm.environment.set('lastJourneyId', j.options[0].journeyId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Journey Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/journeys/{{lastJourneyId}}" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has option legs', () => pm.expect(pm.response.json().option.legs).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Journey Realtime",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/journeys/{{lastJourneyId}}/realtime" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has vehicles array', () => pm.expect(pm.response.json().vehicles).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Journey Alerts",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/journeys/{{lastJourneyId}}/alerts" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has relevantAlerts', () => pm.expect(pm.response.json().relevantAlerts).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Realtime Vehicles",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/realtime/vehicles?limit=10" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has vehicles & feedStatus', () => { const j = pm.response.json(); pm.expect(j.vehicles).to.be.an('array'); pm.expect(j.feedStatus).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alerts & Traffic Speeds",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/alerts" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has alerts & speeds', () => { const j = pm.response.json(); pm.expect(j.alerts).to.be.an('array'); pm.expect(j.speeds).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Weather Advisory",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/weather" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has advisoryLevel & status', () => { const j = pm.response.json(); pm.expect(j.advisoryLevel).to.be.a('string'); pm.expect(j.status).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Map Features",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/map/features?stop_id={{sampleStopId}}&route_id={{sampleRouteId}}" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has stop and route features', () => { const j = pm.response.json(); pm.expect(j.stop).to.be.an('object'); pm.expect(j.route).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API Inspector Logs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/inspector/logs?feature=all" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Logs array', () => pm.expect(pm.response.json().logs).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Upstream APIs (Verified)",
+      "item": [
+        {
+          "name": "Reclaim GTFS Catalogue",
+          "request": { "method": "GET", "url": "{{reclaimMaps}}/gtfs/feeds.json" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contains MTC feed', () => pm.expect(pm.response.text()).to.include('mtc'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim MTC RT Status",
+          "request": { "method": "GET", "url": "{{reclaimMaps}}/mapsv2/rt/status.json" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ok is true', () => pm.expect(pm.response.json().ok).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim MTC VehiclePositions (.pb)",
+          "request": { "method": "GET", "url": "{{reclaimMaps}}/mapsv2/rt/vehicle_positions.pb" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Non-empty protobuf', () => pm.expect(pm.response.responseSize).to.be.above(100));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim MTC TripUpdates (.pb)",
+          "request": { "method": "GET", "url": "{{reclaimMaps}}/mapsv2/rt/trip_updates.pb" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Non-empty protobuf', () => pm.expect(pm.response.responseSize).to.be.above(100));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim MTC Vehicles Info",
+          "request": { "method": "GET", "url": "{{reclaimMaps}}/mapsv2/rt/vehicles_info.json" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has v map', () => pm.expect(pm.response.json().v).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Transit Plan",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/transit/v1/plan?system=mtc&from=T.%20Nagar&to=Central&max=2" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has options', () => pm.expect(pm.response.json().options).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Chennai Alerts",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/transit/v1/alerts?city=chennai&kind=alerts&limit=10" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has features array', () => pm.expect(pm.response.json().features).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Chennai Speeds",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/transit/v1/alerts?city=chennai&kind=speeds" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has median_kmph_by_hour', () => pm.expect(pm.response.json().median_kmph_by_hour).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim CMRL Service Alerts (.pb)",
+          "request": { "method": "GET", "url": "{{reclaimMetro}}/rt/chennai/service_alerts.pb" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Protobuf content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('protobuf'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Open-Meteo Chennai Weather",
+          "request": { "method": "GET", "url": "{{openMeteo}}/v1/forecast?latitude=13.0827&longitude=80.2707&current=temperature_2m,precipitation,rain,weather_code,wind_speed_10m&forecast_days=1" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has current weather', () => pm.expect(pm.response.json().current).to.have.property('temperature_2m'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Nominatim Search (Chennai)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "User-Agent", "value": "ZTransit-Chennai-Assistant/1.0" }],
+            "url": "{{nominatim}}/search?q=Marina+Beach+Chennai&format=jsonv2&limit=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array with lat/lon', () => { const j = pm.response.json(); pm.expect(j).to.be.an('array'); pm.expect(j[0]).to.have.property('lat'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error Handling Tests (400 / 404)",
+      "item": [
+        {
+          "name": "ZTransit Geocode Missing Query (400)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/geocode" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Has error message', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ZTransit Plan Invalid Coordinates (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"from\":{\"name\":\"Invalid\"}}" },
+            "url": "{{baseUrl}}/api/journeys/plan"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Has error message', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ZTransit Unknown Stop (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/stops/mtc:NONEXISTENT_STOP_999" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Has error message', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Plan Missing Parameter (400)",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/transit/v1/plan?system=mtc&from=T.%20Nagar" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Returns JSON error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: ztransit-chennai
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: ZTRANSIT_TIMEZONE
+        value: Asia/Kolkata
+      - key: ZTRANSIT_DB_PATH
+        value: data/ztransit.db
+      - key: ZTRANSIT_RT_POLL_MS
+        value: 15000
+      - key: ZTRANSIT_RT_STALE_SEC
+        value: 180
+      - key: NOMINATIM_USER_AGENT
+        value: ZTransit-Chennai-Deployment/1.0
+      - key: RECLAIM_API_BASE
+        value: https://api.reclaim.city
+      - key: RECLAIM_MAPS_BASE
+        value: https://maps.reclaim.city
+      - key: RECLAIM_METRO_RT_BASE
+        value: https://metro.reclaim.city
+      - key: CARTO_API_KEY
+        sync: false

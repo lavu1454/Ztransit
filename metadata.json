@@ -1,0 +1,6 @@
+{
+  "name": "ZTransit",
+  "description": "Real-world Chennai public transport assistant powered by verified MTC & CMRL GTFS schedules, GTFS-Realtime feeds, Reclaim Transit planning, and live traffic/weather telemetry.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

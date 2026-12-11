@@ -1,0 +1,5154 @@
+{
+ "generated": "2026-12-09T09:19:33Z",
+ "repository": "https://github.com/reclaimchennai/India_GTFS",
+ "spec": {
+  "schedule": "https://gtfs.org/documentation/schedule/reference/",
+  "realtime": "https://gtfs.org/documentation/realtime/reference/"
+ },
+ "feeds": [
+  {
+   "id": "apsrtc",
+   "name": "APSRTC (Andhra Pradesh, statewide)",
+   "state": "Andhra Pradesh",
+   "path": "andhra-pradesh/apsrtc.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/andhra-pradesh/apsrtc.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/apsrtc.zip",
+   "map": "https://maps.reclaim.city/apsrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Andhra Pradesh State Road Transport Corporation"
+   ],
+   "routes": 5095,
+   "stops": 11156,
+   "trips": 54812,
+   "shapes": 11543,
+   "trips_with_shape": 54350,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271031",
+   "source": {
+    "name": "reclaimchennai/apsrtc",
+    "url": "https://github.com/reclaimchennai/apsrtc",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 806 trips: 91 past-midnight times written past 24:00, 1728 intermediate times that ran backwards cleared (timepoint=0), 201 departures before their own arrival set to the arrival",
+    "22 shapes no trip uses left out",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 2,444,603 -> 2,431,708 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 22381233,
+   "sha256": "c72742e4dcb45d7e3b5de25a603545eba95ff1ed558e7d11321bedb8642ad5f9",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/apsrtc/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/apsrtc/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/apsrtc/rt/status.json"
+   }
+  },
+  {
+   "id": "vijayawada",
+   "name": "Vijayawada",
+   "state": "Andhra Pradesh",
+   "path": "andhra-pradesh/vijayawada/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/andhra-pradesh/vijayawada/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/vijayawada.zip",
+   "map": "https://maps.reclaim.city/vijayawada/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "APSRTC"
+   ],
+   "routes": 331,
+   "stops": 1525,
+   "trips": 3171,
+   "shapes": 327,
+   "trips_with_shape": 3171,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "223 stops served only by those routes moved with them",
+    "299 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes for 3061 of 3061 trips that had none: the map's road-snapped line for the route (329 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 59,238 -> 50,628 shape points"
+   ],
+   "routes_without_timetable": "andhra-pradesh/vijayawada/bus.routes_without_timetable.csv",
+   "bytes": 1313850,
+   "sha256": "d66b2c34bc7cc398dc909622894a11b94d72ac1d194918ebf7368b8f1f11efcf"
+  },
+  {
+   "id": "apsts",
+   "name": "APSTS (Arunachal Pradesh State Transport Services)",
+   "state": "Arunachal Pradesh",
+   "path": "arunachal-pradesh/apsts/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/arunachal-pradesh/apsts/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/apsts.zip",
+   "map": "https://maps.reclaim.city/apsts/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Arunachal Pradesh State Transport Services"
+   ],
+   "routes": 63,
+   "stops": 173,
+   "trips": 178,
+   "shapes": 136,
+   "trips_with_shape": 178,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "APSTS online timetable (apsts.arunachal.gov.in, NIC StarBus), built into GTFS by reclaim.city (ne_states_bus)",
+    "url": "https://apsts.arunachal.gov.in/timetable.aspx",
+    "licence": null,
+    "detail": "Unofficial: APSTS publishes no open GTFS. Every service the public timetable page lists between the ends of each route on its Routes page (both directions, 184 searches; no login), with each service's stops and approximate times from its Show Route view. APSTS gives one service number per weekday at the same time and class (644 numbers, 193 distinct departures) and no operating days, so each distinct departure is one daily trip. Places: district headquarters and termini anchored to their OpenStreetMap town points, other stops from OpenStreetMap (Photon for a few) and checked against the published times (a stop that would need over 70 km/h is re-placed or left out); about 100 small villages could not be placed and are left out of their trips. 178 of 193 departures built (a test service, a record with impossible times and those whose end could not be placed are dropped). Stop times are the site's (timepoint=1). Daily calendar. Schedule only: 'Track My Bus' needs a ticket PNR. Read Nov 2026. Road lines: OSRM over OpenStreetMap; where OSM's roads break (unmapped bridges, e.g. Daporijo-Taliha-Siyum) OSRM moves a stop onto the main network, so those legs follow OSM's own ways with gaps under 1 km bridged."
+   },
+   "note": "Unofficial: the site's approximate stop times; weekday-numbered services merged into daily trips; small villages missing.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 105,960 -> 105,925 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 1225337,
+   "sha256": "81e73f3ada4e06d8519be15461132a4b4eb48fc703d9f9a213898ad22e5b84dd"
+  },
+  {
+   "id": "astc",
+   "name": "ASTC (Assam State Transport Corporation)",
+   "state": "Assam",
+   "path": "assam/astc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/assam/astc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/astc.zip",
+   "map": "https://maps.reclaim.city/astc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Assam State Transport Corporation"
+   ],
+   "routes": 135,
+   "stops": 224,
+   "trips": 304,
+   "shapes": 258,
+   "trips_with_shape": 304,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261120",
+   "service_end": "20270519",
+   "source": {
+    "name": "ASTC division timetables (astcbus.in/schedules, one PDF per division), built into GTFS by reclaim.city (astc_bus)",
+    "url": "https://astcbus.in/schedules",
+    "licence": null,
+    "detail": "Unofficial: ASTC publishes no open GTFS. Every service in the 9 division timetable PDFs linked from ASTC's Schedules page, each a list of stations with km, arrival and departure. Clock typos in the PDFs (AM/PM slips, a departure before its arrival) are repaired against the timetable km. Towns geocoded (built-in gazetteer for the trunk towns and Guwahati's terminals, else Nominatim checked against the timetable km; villages it does not know are placed on the road at their km) and joined by OSRM's road. Stop times are the PDFs' own (timepoint=1; halts listed without a time are interpolated, timepoint=0). Every service runs daily (the PDFs give no day pattern). Schedule only, no live positions. Read Nov 2026."
+   },
+   "note": "Unofficial: the PDFs' own times; stop positions are town or stand level (some villages approximate, on the road at their timetable km).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 77,858 -> 70,013 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 540929,
+   "sha256": "74da1983f0e6048fe1edaf3e82f2e0a7d5389500e3b9beb98265b8be55440b1d"
+  },
+  {
+   "id": "guwahati",
+   "name": "Guwahati",
+   "state": "Assam",
+   "path": "assam/guwahati/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/assam/guwahati/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/guwahati.zip",
+   "map": "https://maps.reclaim.city/guwahati/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "ASTC",
+    "GTA",
+    "POB"
+   ],
+   "routes": 522,
+   "stops": 2283,
+   "trips": 4272,
+   "shapes": 322,
+   "trips_with_shape": 2628,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "275 stops served only by those routes moved with them",
+    "168 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 2628 of 4272 trips that had none: the map's road-snapped line for the route (326 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 81,773 -> 70,329 shape points"
+   ],
+   "routes_without_timetable": "assam/guwahati/bus.routes_without_timetable.csv",
+   "bytes": 1325680,
+   "sha256": "789a16a79c52cf3eba56f10520336b62cd609cab8b4f3b7d017afe4e76e38c87"
+  },
+  {
+   "id": "bsrtc",
+   "name": "BSRTC (Bihar State Road Transport Corporation)",
+   "state": "Bihar",
+   "path": "bihar/bsrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/bihar/bsrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bsrtc.zip",
+   "map": "https://maps.reclaim.city/bsrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Bihar State Road Transport Corporation"
+   ],
+   "routes": 85,
+   "stops": 72,
+   "trips": 524,
+   "shapes": 167,
+   "trips_with_shape": 522,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261128",
+   "service_end": "20270527",
+   "source": {
+    "name": "BSRTC's e-ticketing site (bsrtc.bihar.gov.in, its open bus search and masters) and depot timetables (bsrtc.co.in/schedules, one PDF per depot), merged into GTFS by reclaim.city (bsrtc_bus)",
+    "url": "https://bsrtc.bihar.gov.in/",
+    "licence": null,
+    "detail": "Unofficial: BSRTC publishes no open GTFS. Two sources, every trip tagged with its own (service_id site / pdf, and a source column in trips.txt). (1) BSRTC's e-ticketing site bsrtc.bihar.gov.in: every bookable departure from its public bus search (read for 29 Nov to 5 Dec 2026), with BSRTC's own departure and arrival time at each town it sells tickets to (timepoint=1) and the seat fare from the first town (fare_attributes / fare_rules, zone = stop); stands placed by name near their depot and checked against their fares, BSRTC's own coordinates used where they agree (many are missing or wrong); 23 trips to seven village stands that could not be placed are left out. (2) The 12 depot timetable PDFs linked from bsrtc.co.in/schedules (read 20 Nov 2026): origin, destination, departure, and where given BSRTC's service id and bus type; kept where the site has no trip from the same town within 30 minutes to the same destination (271 of 323), the arrival an estimate from the road (timepoint=0). Shapes are the road (OSRM, else Valhalla) between stands; a leg with no road (past the Nepal border, to Kathmandu) has no shape, never a straight line. Schedule only, no live positions."
+   },
+   "note": "Unofficial: the site's trips carry BSRTC's own times and fares; the PDF trips are origin and destination only, their arrival an estimate (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "270 routes the source lists with no timetable (no bus scheduled) listed in routes_without_timetable.csv",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 44,823 -> 29,515 shape points"
+   ],
+   "routes_without_timetable": "bihar/bsrtc/bus.routes_without_timetable.csv",
+   "bytes": 283910,
+   "sha256": "551ef4bb204bd2d10d1037b4c2417f05f874a8240857c13fb1881d576e7a250f"
+  },
+  {
+   "id": "patna",
+   "name": "Patna",
+   "state": "Bihar",
+   "path": "bihar/patna/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/bihar/patna/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/patna.zip",
+   "map": "https://maps.reclaim.city/patna/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "BSRTC",
+    "KMRL",
+    "PVT BUS PATNA"
+   ],
+   "routes": 54,
+   "stops": 356,
+   "trips": 577,
+   "shapes": 45,
+   "trips_with_shape": 500,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "355 stops served only by those routes moved with them",
+    "92 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 500 of 577 trips that had none: the map's road-snapped line for the route (45 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,251 -> 5,439 shape points"
+   ],
+   "routes_without_timetable": "bihar/patna/bus.routes_without_timetable.csv",
+   "bytes": 118825,
+   "sha256": "1f9a8da13072d88bbaf65f5cea57f363038a38ba6e1d9871f9cd4745d992b6c3"
+  },
+  {
+   "id": "patna-india-metro",
+   "name": "Patna Metro (PMRCL)",
+   "state": "Bihar",
+   "path": "bihar/patna/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/bihar/patna/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/patna-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Patna Metro Rail Corporation Limited"
+   ],
+   "routes": 1,
+   "stops": 4,
+   "trips": 6,
+   "shapes": 2,
+   "trips_with_shape": 6,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 92 -> 44 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 3449,
+   "sha256": "1c0c189da1a1c927a264a47021a771d00754ab58a647dfb1f1444a07db161bd5"
+  },
+  {
+   "id": "tricity",
+   "name": "Chandigarh tricity (CTU: Chandigarh, Mohali, Panchkula)",
+   "state": "Chandigarh",
+   "path": "chandigarh/tricity/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/chandigarh/tricity/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/tricity.zip",
+   "map": "https://maps.reclaim.city/tricity/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Chandigarh Transport Undertaking"
+   ],
+   "routes": 69,
+   "stops": 558,
+   "trips": 3938,
+   "shapes": 118,
+   "trips_with_shape": 3938,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261117",
+   "service_end": "20271117",
+   "source": {
+    "name": "CTU's published timetables and its trycityBUS tracker, built into GTFS by reclaim.city",
+    "url": "https://ctucitybus.com/",
+    "licence": null,
+    "detail": "Unofficial: CTU publishes no GTFS. Routes and stops from CTU's trycityBUS backend (Amnex): its route list and route lines, stops in order from the trips its buses run, stop places from the GPS of buses standing at them and CTU's station list (chandigarh_bus/network.py). Trips from CTU's timetable of local and tricity routes as on 25 Jul 2026 (each direction's first and last bus and frequency; departures between are spread evenly) and the airport shuttles 38 AS (timetable board at ISBT-17) and 36 AS (May 2024 timetable). Only the first stop's time is published: later stops are estimated from CTU's running time for the route or the city speed for the hour (timepoint=0). Route directions CTU gives no times for, and its inter-state buses, are left out (chandigarh_bus/gtfs_build.py)."
+   },
+   "note": "Unofficial: built from CTU's timetable PDF and live tracker; times after the first stop are estimates (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 23,377 -> 23,085 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 811389,
+   "sha256": "260bc4a93f67e6e222b63066a7f018b2869b33777f3b2fda95fd5a8f605b9d93",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/tricity/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/tricity/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/tricity/rt/status.json"
+   }
+  },
+  {
+   "id": "delhi",
+   "name": "Delhi (DTC and cluster buses)",
+   "state": "Delhi",
+   "path": "delhi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/delhi.zip",
+   "map": "https://maps.reclaim.city/delhi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Delhi Transport Corporation",
+    "Department of Transport"
+   ],
+   "routes": 2554,
+   "stops": 6812,
+   "trips": 65322,
+   "shapes": 2525,
+   "trips_with_shape": 65322,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20250101",
+   "service_end": "20400101",
+   "source": {
+    "name": "Delhi Transport Department / DTC, Delhi bus static GTFS v1 (Open Transit Data Delhi)",
+    "url": "https://otd.delhi.gov.in/",
+    "licence": "OTD Delhi terms"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 765,633 -> 319,888 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 20792041,
+   "sha256": "32ce0d8465b479e8454ed2060ca3289519fdf39365b660eaf5baeca425ace988",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/delhi/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/delhi/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/delhi/rt/status.json"
+   }
+  },
+  {
+   "id": "delhi-metro",
+   "name": "Delhi Metro (DMRC, incl. Airport Express and Rapid Metro Gurugram)",
+   "state": "Delhi",
+   "path": "delhi/metro-dmrc.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/metro-dmrc.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/delhi-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Delhi Metro Rail Corporation"
+   ],
+   "routes": 36,
+   "stops": 262,
+   "trips": 5438,
+   "shapes": 36,
+   "trips_with_shape": 5438,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20190101",
+   "service_end": "20251231",
+   "source": {
+    "name": "DMRC static GTFS v1 (Open Transit Data Delhi)",
+    "url": "https://otd.delhi.gov.in/",
+    "licence": "OTD Delhi terms"
+   },
+   "note": "The official feed's calendar ended on 31 Dec 2025; republished as it is (the times are the current timetable pattern).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,643 -> 3,493 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 1093613,
+   "sha256": "e39010572ee86ace785d43cb4fd1b74b7115101c63a9e36f124139af73b7e544"
+  },
+  {
+   "id": "delhi-india-metro",
+   "name": "Delhi NCR metro (DMRC, Noida Metro, Rapid Metro Gurugram, Namo Bharat)",
+   "state": "Delhi",
+   "path": "delhi/metro-india-metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/metro-india-metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/delhi-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro",
+    "rail"
+   ],
+   "agencies": [
+    "Delhi Metro Rail Corporation",
+    "Delhi Metro Rail Corporation (Airport Express)",
+    "Noida Metro Rail Corporation",
+    "Rapid Metro Gurugram (operated by DMRC)",
+    "National Capital Region Transport Corporation"
+   ],
+   "routes": 17,
+   "stops": 348,
+   "trips": 2772,
+   "shapes": 34,
+   "trips_with_shape": 2772,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 7,640 -> 3,662 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 555571,
+   "sha256": "80ae0c4905e4f06c6ee1e61cb3583eca6c1811d6ddfef63e12c854efa15c76e3",
+   "realtime": {
+    "service_alerts": "https://metro.reclaim.city/rt/delhi/service_alerts.pb",
+    "service_alerts_status": "https://metro.reclaim.city/rt/delhi/status.json"
+   }
+  },
+  {
+   "id": "delhi-rrts",
+   "name": "Namo Bharat RRTS (NCRTC, Delhi-Meerut)",
+   "state": "Delhi",
+   "path": "delhi/rrts-namo-bharat.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/rrts-namo-bharat.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/delhi-rrts.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "National Capital Region Transport Corporation (NCRTC)"
+   ],
+   "routes": 2,
+   "stops": 16,
+   "trips": 130,
+   "shapes": 2,
+   "trips_with_shape": 130,
+   "files": [
+    "agency.txt",
+    "attributions.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20240101",
+   "service_end": "20290101",
+   "source": {
+    "name": "NCRTC static GTFS v1 (Open Transit Data Delhi)",
+    "url": "https://otd.delhi.gov.in/",
+    "licence": "OTD Delhi terms"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route_type corrected on 2 routes (rail)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 419 -> 160 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 11805,
+   "sha256": "3ebe3435a7fb1a52e0c2d8c109226de7e4e237acd0509cb0d7339726e0f22e61"
+  },
+  {
+   "id": "delhi-suburban",
+   "name": "Delhi NCR suburban rail (Northern Railway EMU/MEMU)",
+   "state": "Delhi",
+   "path": "delhi/suburban-rail.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/suburban-rail.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/delhi-suburban.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "Northern Railway (Delhi suburban EMU/MEMU)"
+   ],
+   "routes": 14,
+   "stops": 140,
+   "trips": 400,
+   "shapes": 67,
+   "trips_with_shape": 400,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261204",
+   "service_end": "20271204",
+   "source": {
+    "name": "National Indian Railways GTFS (github.com/Neo2308), cut to the Delhi suburban lines by India Metro's suburban map; built by tools/suburban_gtfs.py",
+    "url": "https://github.com/Neo2308",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 11,105 -> 2,288 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 47570,
+   "sha256": "481e16f714e20ff0540d7b31b9bbdf65cd2396a1c22870b138a6336ed1f31731"
+  },
+  {
+   "id": "goa",
+   "name": "Goa (Kadamba Transport Corporation)",
+   "state": "Goa",
+   "path": "goa/ktcl-bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/goa/ktcl-bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/goa.zip",
+   "map": "https://maps.reclaim.city/goa/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Kadamba"
+   ],
+   "routes": 476,
+   "stops": 3255,
+   "trips": 3130,
+   "shapes": 457,
+   "trips_with_shape": 1927,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20230901",
+   "service_end": "20250801",
+   "source": {
+    "name": "Goa Transport Department: KTCL GTFS",
+    "url": "https://goatransport.gov.in/GTFS",
+    "licence": null,
+    "detail": "GTFS for Kadamba Transport Corporation: 476 routes, 3,255 stops, 3,130 trips (some frequency-based), fares. Files dated 17 Jan 2025; the calendar runs 1 Sep 2023 to 1 Aug 2025 and has not been extended, so these are the last published times, not a current guarantee. Route ids carry the depot: MRG Margao, PRV Porvorim, PNJ Panaji, VSD Vasco; single-letter routes are Panaji city services. Includes interstate services to Karnataka and Maharashtra. Read 3 Nov 2026."
+   },
+   "note": "The official feed's calendar ended on 1 Aug 2025; republished as it is.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "calendar_dates.txt left out (header only, no rows)",
+    "feed_info.txt left out (header only, no rows)",
+    "shapes.txt left out (header only, no rows)",
+    "transfers.txt left out (header only, no rows)",
+    "shapes for 1927 of 3130 trips that had none: the map's road-snapped line for the route (464 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 337,241 -> 292,540 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 6083094,
+   "sha256": "76317c750c2d375733297f8d70a6193e475f8eb7ce102fd17937ef9c425080d4"
+  },
+  {
+   "id": "ahmedabad",
+   "name": "Ahmedabad (AMTS, Janmarg BRTS, Gandhinagar GTSL)",
+   "state": "Gujarat",
+   "path": "gujarat/ahmedabad/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/gujarat/ahmedabad/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ahmedabad.zip",
+   "map": "https://maps.reclaim.city/amts/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Ahmedabad Municipal Transport Services",
+    "Ahmedabad Janmarg Limited",
+    "Gandhinagar Transport Services Limited"
+   ],
+   "routes": 975,
+   "stops": 6638,
+   "trips": 14459,
+   "shapes": 679,
+   "trips_with_shape": 12998,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260930",
+   "service_end": "20271123",
+   "source": {
+    "name": "AMTS and Janmarg's own timetables and tracker (Amdavad ONE, amcitms.in), built into GTFS by reclaim.city; Gandhinagar GTSL from croyla/amd-gtfs",
+    "url": "https://amdavadone.in/amts/bus-tracking",
+    "licence": null,
+    "detail": "Unofficial: AMTS and Ahmedabad Janmarg publish no GTFS. Everything for AMTS and Janmarg comes from the operators' own backend behind the Amdavad ONE app (Amnex ITMS, mobileapi.amcitms.in): the route list (a route id is one direction), each route's stations in order and their places, every trip of the timetable and each stop's scheduled time on it (GetScheduelByRoute, GetScheduelDetail), and the route's road line for shapes (GetRoutePathData, cut from the first stop to the last; no shape where the stops do not fit a line). A stop of the route a trip passes without a time of its own is timed by distance between its timed neighbours (timepoint=0). Ids are the live map's (route_id = the tracker's route id, stop_id s<station id>), so the GTFS-Realtime feed and maps.reclaim.city/amts use them too. Gandhinagar GTSL's 16 routes, not on this backend, are croyla/amd-gtfs's (MIT), as before (ahmedabad_bus/server/timetable.py, gtfs_build.py)."
+   },
+   "note": "Unofficial: built from AMTS and Janmarg's own timetable and tracker (Amdavad ONE). Service is every day; the timetable has no calendar.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 592,379 -> 159,273 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 5464692,
+   "sha256": "962a8f86fe6357809e85ad4ab2cb40953158f2cba4e85bce49c53c65bb4bcb89",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/amts/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/amts/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/amts/rt/status.json"
+   }
+  },
+  {
+   "id": "ahmedabad-india-metro",
+   "name": "Ahmedabad and Gandhinagar Metro (GMRC)",
+   "state": "Gujarat",
+   "path": "gujarat/ahmedabad/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/gujarat/ahmedabad/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ahmedabad-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Gujarat Metro Rail Corporation"
+   ],
+   "routes": 4,
+   "stops": 59,
+   "trips": 1316,
+   "shapes": 8,
+   "trips_with_shape": 1316,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,102 -> 514 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 157786,
+   "sha256": "7f8831f783730f6c1beb35c7cdd79422cbd01ce7cc28956b03752eeb2cf7da70"
+  },
+  {
+   "id": "gsrtc",
+   "name": "GSRTC intercity (Gujarat State Road Transport Corporation)",
+   "state": "Gujarat",
+   "path": "gujarat/gsrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/gujarat/gsrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/gsrtc.zip",
+   "map": null,
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Gujarat State Road Transport Corporation"
+   ],
+   "routes": 2258,
+   "stops": 218,
+   "trips": 5788,
+   "shapes": 2249,
+   "trips_with_shape": 5788,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261120",
+   "service_end": "20270519",
+   "source": {
+    "name": "GSRTC public booking timetables (gsrtc.in OPRS), built into GTFS by reclaim.city (gsrtc_bus)",
+    "url": "https://gsrtc.in/",
+    "licence": null,
+    "detail": "Unofficial: GSRTC publishes no open GTFS. Routes are the state intercity corridors returned by the public booking site's from/to search (origin, the via towns, destination, by place code), towns geocoded (built-in gazetteer, else Nominatim) and joined by OSRM's road; departures and classes from the same search. Schedule only - no live positions (the live app is device-attestation gated). Stop times are OSRM driving time from the origin (timepoint=0). Read Nov 2026."
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 613,113 -> 611,889 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 4503734,
+   "sha256": "a363138a79aa83f7dbdb625f1448db29f56aee64871123cbc015dc18415382d4"
+  },
+  {
+   "id": "rajkot",
+   "name": "Rajkot (RRL BRTS + city)",
+   "state": "Gujarat",
+   "path": "gujarat/rajkot/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/gujarat/rajkot/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/rajkot.zip",
+   "map": "https://maps.reclaim.city/rajkot/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Rajkot Rajpath Limited"
+   ],
+   "routes": 271,
+   "stops": 760,
+   "trips": 3168,
+   "shapes": 257,
+   "trips_with_shape": 3168,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261016",
+   "service_end": "20270414",
+   "source": {
+    "name": "croyla/rrl-gtfs",
+    "url": "https://github.com/croyla/rrl-gtfs",
+    "licence": "MIT-0"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes for 3168 of 3168 trips that had none: the map's road-snapped line for the route (265 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 136,419 -> 43,097 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 804601,
+   "sha256": "620a94c9e5f45c012299169a2c2ec5bd709f2dce25c51697bdeb14264f5bf269"
+  },
+  {
+   "id": "vapi",
+   "name": "Vapi (VCBS)",
+   "state": "Gujarat",
+   "path": "gujarat/vapi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/gujarat/vapi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/vapi.zip",
+   "map": "https://maps.reclaim.city/vapi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Vapi City Bus Service"
+   ],
+   "routes": 22,
+   "stops": 91,
+   "trips": 461,
+   "shapes": 22,
+   "trips_with_shape": 461,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260101",
+   "service_end": "20271231",
+   "source": {
+    "name": "shubhamvelani/VapiGTFS",
+    "url": "https://github.com/shubhamvelani/VapiGTFS",
+    "licence": null,
+    "detail": "Community GTFS for Vapi City Bus Service (Katch Mobility), release v1.0.0, feed valid 1 Jan 2026 to 31 Dec 2027, with OSRM-made shapes; 22 routes, 91 stops, 461 trips. No licence stated. Read 3 Nov 2026."
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 2,336 -> 1,052 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 39159,
+   "sha256": "8b88c3ed69979a6a7f1a3c927c6bca90b6670e72f229e709aba8d3639d6b535a"
+  },
+  {
+   "id": "gurugram",
+   "name": "Gurugram (GMCBL)",
+   "state": "Haryana",
+   "path": "haryana/gurugram/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/haryana/gurugram/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/gurugram.zip",
+   "map": null,
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Gurugram Metropolitan City Bus Ltd"
+   ],
+   "routes": 148,
+   "stops": 1117,
+   "trips": 3124,
+   "shapes": 147,
+   "trips_with_shape": 3124,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271101",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com, the backend of GMCBL's Gurugaman app): every route's details (stops in order, its line, every trip on a Monday and a Sunday, frequency windows expanded), Nov 2026, built into GTFS by reclaim.city (ncr_bus pipeline/routedetails_gtfs.py; times between the ends spread by distance, timepoint=0)",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 29,012 -> 13,507 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 729464,
+   "sha256": "beba4d26f0e73fa86421bca70295de0c5c5b11c851b919769bd604a61e68fc16",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/gurugram/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/gurugram/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/gurugram/rt/status.json"
+   }
+  },
+  {
+   "id": "hr",
+   "name": "Haryana Roadways (Haryana, statewide)",
+   "state": "Haryana",
+   "path": "haryana/haryana-roadways.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/haryana/haryana-roadways.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/hr.zip",
+   "map": "https://maps.reclaim.city/hr/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Haryana Roadways"
+   ],
+   "routes": 420,
+   "stops": 238,
+   "trips": 10447,
+   "shapes": 548,
+   "trips_with_shape": 10447,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261117",
+   "service_end": "20271117",
+   "source": {
+    "name": "Haryana Roadways' depot timetables (hartrans.gov.in) and its live tracking, built into GTFS by reclaim.city",
+    "url": "https://hartrans.gov.in/bus-time-table-depot-wise/",
+    "licence": null,
+    "detail": "Unofficial: Haryana Roadways publishes no GTFS, no stops and no route lines. Routes and stops from the route labels its buses carry on its live tracking (the official Haryana app's backend): each label read into its towns in order, placed by bus-stand aliases and OpenStreetMap place names, joined by OSRM's road (haryana_bus/places.py, network.py). Trips from the 25 official depot timetables (last updated 2 Dec 2024): every departure whose From and To are a route's two ends. Only the departure time is published: later towns are estimated from OSRM's driving time x 1.25 plus 3 min at each town (timepoint=0). Corridors with no timetabled departure, and private (kilometre scheme) and other states' departures with no live Haryana Roadways route, are left out (haryana_bus/gtfs_build.py)."
+   },
+   "note": "Unofficial: built from Haryana Roadways' depot timetables and live tracking; stops are towns and bus stands, times after the first are estimates (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 69,408 -> 69,402 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 855906,
+   "sha256": "1a96dc3d07eb53ebd4a81861788da0dffca19e7ff91d5cd75368aae1b051edb2",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/hr/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/hr/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/hr/rt/status.json"
+   }
+  },
+  {
+   "id": "hrtc",
+   "name": "HRTC (Himachal Road Transport Corporation)",
+   "state": "Himachal Pradesh",
+   "path": "himachal-pradesh/hrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/himachal-pradesh/hrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/hrtc.zip",
+   "map": "https://maps.reclaim.city/hrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Himachal Road Transport Corporation"
+   ],
+   "routes": 313,
+   "stops": 8294,
+   "trips": 614,
+   "shapes": 611,
+   "trips_with_shape": 614,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "HRTC's public booking site (online.hrtchp.com, OPRS guest search and Service Route Details), built into GTFS by reclaim.city (hrtc_bus)",
+    "url": "https://online.hrtchp.com/oprs-web/guest/home.do",
+    "licence": null,
+    "detail": "Unofficial: HRTC publishes no open GTFS. Every service bookable online for one weekday (25 Nov 2026), found by searching between HRTC's booking stations, each with its Service Route Details: every stop in order with HRTC's scheduled time (timepoint=1). The booking site carries the reserved long-distance and inter-state services (Shimla, Delhi, Chandigarh, Haridwar, Jammu, Manali...), not the many local and village services sold only on the bus. Stops have no coordinates at source: each is matched to an OpenStreetMap place, bus stop or bus station, choosing among same-name places by consistency with the trip's times, snapped to the road; stops with no match are put on the road between placed neighbours at the timetable's fraction. Joined by OSRM's road. One all-week calendar (one weekday read). Schedule only, no live positions. Read Nov 2026."
+   },
+   "note": "Unofficial: HRTC's own stop times for the services sold online; local village services are not on the booking site. Some stop positions are approximate (on the road between neighbours).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 735,508 -> 733,178 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 6852357,
+   "sha256": "58be90cb58f8c17517f2ee9a689953268df75a706d18e6a6a6705f8eca3a9147"
+  },
+  {
+   "id": "indian-railways",
+   "name": "Indian Railways (all-India trains, incl. EMU/MEMU)",
+   "state": "India",
+   "path": "india/indian-railways.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/india/indian-railways.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/indian-railways.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "Indian Railways"
+   ],
+   "routes": 10389,
+   "stops": 8550,
+   "trips": 10389,
+   "shapes": 7136,
+   "trips_with_shape": 10389,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20250101",
+   "service_end": "20991231",
+   "source": {
+    "name": "Community GTFS of Indian Railways by P. Radha Krishna (github.com/Neo2308)",
+    "url": "https://github.com/Neo2308",
+    "licence": null
+   },
+   "note": "One trip per train number; covers long-distance and some EMU/MEMU, not the Mumbai or Chennai local timetables.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "205 trips with a service_id in no calendar (they never run) left out",
+    "205 shapes no trip uses left out",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 204,155 -> 151,449 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 3647930,
+   "sha256": "69dea85654b37462385d617fa0b904e61a9ba03817db297510beee7ba3ef1b48"
+  },
+  {
+   "id": "jammu",
+   "name": "Jammu",
+   "state": "Jammu and Kashmir",
+   "path": "jammu-and-kashmir/jammu/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/jammu-and-kashmir/jammu/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jammu.zip",
+   "map": "https://maps.reclaim.city/jammu/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CITY BUS JAMMU"
+   ],
+   "routes": 248,
+   "stops": 850,
+   "trips": 1880,
+   "shapes": 221,
+   "trips_with_shape": 1804,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 1804 of 1880 trips that had none: the map's road-snapped line for the route (240 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 43,442 -> 37,214 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 637702,
+   "sha256": "b0bd401f5e3da26d3d01fdd192b26759373f4b2536c7f9ca784235a37df8c9ff"
+  },
+  {
+   "id": "jksrtc",
+   "name": "JKRTC (Jammu & Kashmir Road Transport Corporation)",
+   "state": "Jammu and Kashmir",
+   "path": "jammu-and-kashmir/jksrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/jammu-and-kashmir/jksrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jksrtc.zip",
+   "map": "https://maps.reclaim.city/jkrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Jammu & Kashmir Road Transport Corporation"
+   ],
+   "routes": 112,
+   "stops": 111,
+   "trips": 442,
+   "shapes": 210,
+   "trips_with_shape": 442,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "JKRTC division timetables (jksrtc.co.in, the Jammu and Kashmir division PDFs, Dec 2021), built into GTFS by reclaim.city (ne_states_bus)",
+    "url": "https://jksrtc.co.in/timetable.php",
+    "licence": null,
+    "detail": "Unofficial: JKRTC publishes no open GTFS. Its two scanned division timetables (timejammu.pdf, timekashmirr.pdf, dated December 2021) transcribed by hand: interstate services from General Bus Stand Jammu, the Jammu e-bus city schedules, Doda/Ramban/Kishtwar stations, the Jammu District Services Division, Tourist Services (TRC Srinagar), the Kashmir depots and the Srinagar city services. Only rows the PDFs mark operational; obvious AM/PM slips corrected (noted in ne_states_bus ops/jksrtc_timetable.txt). Places from OpenStreetMap (settlements, bus stations; Photon for a few), each section's places looked up inside its own area; 442 of 500 operating trips placed (17 small places could not be). Departure times are the PDFs' (and arrivals where given; timepoint=1); other times are OSRM driving time x 1.35 (timepoint=0). Daily calendar. Schedule only, no live positions. Read Nov 2026. Road lines: OSRM over OpenStreetMap; legs where OSRM had to move a stop over 800 m onto its network follow OSM's own ways instead (gaps under 1 km bridged)."
+   },
+   "note": "Unofficial: JKRTC's Dec 2021 timetables (times may have changed); stops are bus stands and town or locality points.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 59,244 -> 59,236 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 694226,
+   "sha256": "ea3982cdae27e374a31d435ee17a92dcdefa4baa57fb19d42ff082d8c1b3a2f8"
+  },
+  {
+   "id": "srinagar",
+   "name": "Srinagar",
+   "state": "Jammu and Kashmir",
+   "path": "jammu-and-kashmir/srinagar/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/jammu-and-kashmir/srinagar/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/srinagar.zip",
+   "map": "https://maps.reclaim.city/srinagar/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CITY BUS SRINAGAR"
+   ],
+   "routes": 168,
+   "stops": 1065,
+   "trips": 2404,
+   "shapes": 165,
+   "trips_with_shape": 2404,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "1 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 2404 of 2404 trips that had none: the map's road-snapped line for the route (168 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 27,538 -> 23,459 shape points"
+   ],
+   "routes_without_timetable": "jammu-and-kashmir/srinagar/bus.routes_without_timetable.csv",
+   "bytes": 771180,
+   "sha256": "a1d54a66f548b3a755a1902fe7e38c4eb74420b7b617602ff736124169b8f4c6"
+  },
+  {
+   "id": "belgaum",
+   "name": "Belagavi",
+   "state": "Karnataka",
+   "path": "karnataka/belagavi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/belagavi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/belgaum.zip",
+   "map": "https://maps.reclaim.city/belgaum/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "NWKRTC"
+   ],
+   "routes": 33,
+   "stops": 242,
+   "trips": 331,
+   "shapes": 33,
+   "trips_with_shape": 331,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "121 stops served only by those routes moved with them",
+    "30 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 331 of 331 trips that had none: the map's road-snapped line for the route (33 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,832 -> 2,613 shape points"
+   ],
+   "routes_without_timetable": "karnataka/belagavi/bus.routes_without_timetable.csv",
+   "bytes": 64178,
+   "sha256": "9c8eb921939209e3f30d4428b67ac32dd508f19a7625043cde7074ddf9d97864"
+  },
+  {
+   "id": "bengaluru",
+   "name": "Bengaluru (BMTC)",
+   "state": "Karnataka",
+   "path": "karnataka/bengaluru/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/bengaluru/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bengaluru.zip",
+   "map": "https://maps.reclaim.city/bengaluru/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "BMTC"
+   ],
+   "routes": 5359,
+   "stops": 10165,
+   "trips": 76675,
+   "shapes": 9242,
+   "trips_with_shape": 76675,
+   "files": [
+    "agency.txt",
+    "attributions.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261109",
+   "service_end": "20271109",
+   "source": {
+    "name": "Vonter/bmtc-gtfs, plus the routes only BMTC's own app has (reclaim.city)",
+    "url": "https://github.com/Vonter/bmtc-gtfs",
+    "licence": "ODbL",
+    "detail": "Unofficial GTFS for BMTC built from the official Namma BMTC app (Vonter/bmtc-gtfs, feed version 9 Nov 2026, Mobility Database mdb-2595, ODbL; only routes with working live tracking in the app, whose timetables are known to be inaccurate), with 296 route parents it lacks added by reclaim.city from BMTC's own route data (Namma BMTC API, read 17 Nov 2026): route_id BMTC-API:<parent>, trip_id <working>:<HHMM>, BMTC's stations, path and one weekday's timetable (18 Nov 2026, stops between first and last timed by distance, timepoint=0), service bmtc-api. The five Namma Metro Pink Line feeders (MF-18J, MF-18JT, MF-18JP, MF-22HS, MF-18T, from 14 Nov 2026) run on BMTC's notice. Directions with no BMTC timetable, and KSRTC intercity services BMTC's API lists with placeholder run times, are left out (bengaluru_bus/pipeline/gtfs_plus.py)."
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 4,270,317 -> 1,626,526 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 59865680,
+   "sha256": "dbd654f2307d3cb3c246a6115a936bae11086fb6466b0f280051e170027f279c",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/bengaluru/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/bengaluru/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/bengaluru/rt/status.json"
+   }
+  },
+  {
+   "id": "bengaluru-india-metro",
+   "name": "Bengaluru Namma Metro (BMRCL)",
+   "state": "Karnataka",
+   "path": "karnataka/bengaluru/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/bengaluru/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bengaluru-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Bangalore Metro Rail Corporation Limited"
+   ],
+   "routes": 4,
+   "stops": 94,
+   "trips": 1966,
+   "shapes": 8,
+   "trips_with_shape": 1966,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,780 -> 934 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 395272,
+   "sha256": "b2838ada7786628a6ad78c02889310071b5f2e927b6132fde60490b232873c81",
+   "realtime": {
+    "service_alerts": "https://metro.reclaim.city/rt/bengaluru/service_alerts.pb",
+    "service_alerts_status": "https://metro.reclaim.city/rt/bengaluru/status.json"
+   }
+  },
+  {
+   "id": "davangere",
+   "name": "Davangere (KSRTC city)",
+   "state": "Karnataka",
+   "path": "karnataka/davangere/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/davangere/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/davangere.zip",
+   "map": "https://maps.reclaim.city/davangere/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Karnataka State Road Transport Corporation"
+   ],
+   "routes": 93,
+   "stops": 146,
+   "trips": 586,
+   "shapes": 14,
+   "trips_with_shape": 586,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260602",
+   "service_end": "20261129",
+   "source": {
+    "name": "croyla/dvg-gtfs",
+    "url": "https://github.com/croyla/dvg-gtfs",
+    "licence": "MIT-0",
+    "detail": "Community GTFS for KSRTC city buses in Davangere; feed 2 Jun to 29 Nov 2026 (it ends this month); MIT-0. 93 routes but only 14 have trips; 120 trips have times going backwards in the source. Read 3 Nov 2026."
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 120 trips: 0 past-midnight times written past 24:00, 417 intermediate times that ran backwards cleared (timepoint=0), 0 departures before their own arrival set to the arrival",
+    "shapes for 586 of 586 trips that had none: the map's road-snapped line for the route (14 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,315 -> 1,203 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 114732,
+   "sha256": "8d11df1cbedcfdb16914aebb43612acf7d8e4c3d4066454820684fd0d4739c14"
+  },
+  {
+   "id": "hubballi",
+   "name": "Hubballi-Dharwad (HDBRTS + city)",
+   "state": "Karnataka",
+   "path": "karnataka/hubballi-dharwad/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/hubballi-dharwad/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/hubballi.zip",
+   "map": "https://maps.reclaim.city/hubballi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Hubli-Dharwad Bus Rapid Transit System Company Limited"
+   ],
+   "routes": 632,
+   "stops": 2332,
+   "trips": 8669,
+   "shapes": 626,
+   "trips_with_shape": 8669,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260824",
+   "service_end": "20270220",
+   "source": {
+    "name": "croyla/hdbrts-gtfs",
+    "url": "https://github.com/croyla/hdbrts-gtfs",
+    "licence": "MIT-0"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes for 8669 of 8669 trips that had none: the map's road-snapped line for the route (630 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 171,203 -> 63,584 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 1792023,
+   "sha256": "f8727682894c454845dce9eefa92e08933b85df4e82470f4b78c61e0fa653790"
+  },
+  {
+   "id": "ksrtc",
+   "name": "KSRTC + NWKRTC + KKRTC intercity (Karnataka state transport)",
+   "state": "Karnataka",
+   "path": "karnataka/ksrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/ksrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ksrtc.zip",
+   "map": "https://maps.reclaim.city/ksrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Kalyana Karnataka Road Transport Corporation",
+    "Karnataka State Road Transport Corporation",
+    "North Western Karnataka Road Transport Corporation"
+   ],
+   "routes": 748,
+   "stops": 522,
+   "trips": 1850,
+   "shapes": 1169,
+   "trips_with_shape": 1850,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "detail": "Unofficial: KSRTC, NWKRTC and KKRTC publish no open GTFS. Trips are the reserved services the public booking site (www.ksrtc.in, an open JSON API at ksrtcapi.iamgds.com; no auth) lists for Wed 25 Nov 2026: every ordered pair of the 60 busiest places in its city graph, then a cover pass over pairs no trip served yet (searchRoutesV4), and for each trip its summary of every boarding and alighting point with its time (APIMSTripsSummaryPkpDrp), which is the trip's run of towns and its timetable. One agency per corporation, from the trip's depot (NWKRTC: Dharwad, Belagavi, Uttara Kannada, Gadag, Haveri, Bagalkot; KKRTC: Kalaburagi, Bidar, Raichur, Koppal, Ballari, Vijayanagara, Yadgir, Vijayapura; KSRTC: the rest). Towns placed by a gazetteer, Nominatim and OpenStreetMap place names, chosen by their trip neighbours; joined by OSRM's road. Daily calendar. Schedule only: there is no open live tracking. Only reserved services are on the booking site, not unreserved ordinary services. Read Nov 2026.",
+    "licence": null,
+    "name": "KSRTC public booking site timetables (www.ksrtc.in), built into GTFS by reclaim.city (ksrtc_ka_bus)",
+    "url": "https://www.ksrtc.in/"
+   },
+   "note": "Unofficial: built from the reserved services on the KSRTC public booking site (ksrtc.in) for one weekday; stops are towns, times as published by the site.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 590,489 -> 583,858 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 5527845,
+   "sha256": "3e92516440752e51e50e2e2ae409893b6645ad3aeee4af3b8221b7704b6d6e87"
+  },
+  {
+   "id": "mangaluru",
+   "name": "Mangaluru",
+   "state": "Karnataka",
+   "path": "karnataka/mangaluru/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/mangaluru/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mangaluru.zip",
+   "map": "https://maps.reclaim.city/mangaluru/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CCM",
+    "COASTAL ZONE",
+    "DKBOA",
+    "KCT",
+    "KSRTC",
+    "MLORE SERVICE BUSES",
+    "ROUTE 42-44",
+    "SBCR",
+    "SERVICE POLALI"
+   ],
+   "routes": 208,
+   "stops": 1394,
+   "trips": 2079,
+   "shapes": 198,
+   "trips_with_shape": 2026,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "1355 stops served only by those routes moved with them",
+    "514 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 2026 of 2079 trips that had none: the map's road-snapped line for the route (198 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 88,770 -> 76,633 shape points"
+   ],
+   "routes_without_timetable": "karnataka/mangaluru/bus.routes_without_timetable.csv",
+   "bytes": 962718,
+   "sha256": "1c04e32e3600c8df92af771bfb72b23456af67b77902c08c124e5fe878619f41"
+  },
+  {
+   "id": "udupi",
+   "name": "Udupi",
+   "state": "Karnataka",
+   "path": "karnataka/udupi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/karnataka/udupi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/udupi.zip",
+   "map": "https://maps.reclaim.city/udupi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CITYBUS",
+    "DIGITAL BUS",
+    "SAACHI TRAVELS",
+    "SRI LAKSHMI EXPRESS",
+    "USB"
+   ],
+   "routes": 191,
+   "stops": 1392,
+   "trips": 2561,
+   "shapes": 172,
+   "trips_with_shape": 2318,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "459 stops served only by those routes moved with them",
+    "114 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 2318 of 2561 trips that had none: the map's road-snapped line for the route (174 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 84,291 -> 69,870 shape points"
+   ],
+   "routes_without_timetable": "karnataka/udupi/bus.routes_without_timetable.csv",
+   "bytes": 994391,
+   "sha256": "d43093bff5182178e89ef40538e864641060af82a9e905e41cde5544df37389c"
+  },
+  {
+   "id": "kannur",
+   "name": "Kannur",
+   "state": "Kerala",
+   "path": "kerala/kannur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kannur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kannur.zip",
+   "map": "https://maps.reclaim.city/kannur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KANNUR PVT BUS",
+    "KSRTC"
+   ],
+   "routes": 510,
+   "stops": 1808,
+   "trips": 2995,
+   "shapes": 487,
+   "trips_with_shape": 2995,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "33 stops served only by those routes moved with them",
+    "13 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 2995 of 2995 trips that had none: the map's road-snapped line for the route (510 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 126,278 -> 103,146 shape points"
+   ],
+   "routes_without_timetable": "kerala/kannur/bus.routes_without_timetable.csv",
+   "bytes": 1436216,
+   "sha256": "e61ca8ea6ac5312a3de97c575f37ea96b2ae43418a769a4d990fa6dda458b2b8"
+  },
+  {
+   "id": "kasaragod",
+   "name": "Kasaragod",
+   "state": "Kerala",
+   "path": "kerala/kasaragod/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kasaragod/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kasaragod.zip",
+   "map": "https://maps.reclaim.city/kasaragod/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KSRTC",
+    "PVT BUS KASARAGOD"
+   ],
+   "routes": 302,
+   "stops": 1920,
+   "trips": 1760,
+   "shapes": 299,
+   "trips_with_shape": 1760,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "80 stops served only by those routes moved with them",
+    "8 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 1760 of 1760 trips that had none: the map's road-snapped line for the route (302 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 123,256 -> 106,552 shape points"
+   ],
+   "routes_without_timetable": "kerala/kasaragod/bus.routes_without_timetable.csv",
+   "bytes": 1333993,
+   "sha256": "1da1abf33d0528f8ddfae9c28b0e89a46c2dc36194bfaadc9f708db02cfd2fb5"
+  },
+  {
+   "id": "kochi",
+   "name": "Kochi",
+   "state": "Kerala",
+   "path": "kerala/kochi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kochi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kochi.zip",
+   "map": "https://maps.reclaim.city/kochi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "DIGITAL BUS",
+    "KANJOOR CENTER",
+    "KMRL",
+    "KSRTC"
+   ],
+   "routes": 1005,
+   "stops": 548,
+   "trips": 3528,
+   "shapes": 699,
+   "trips_with_shape": 3528,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "59 stops served only by those routes moved with them",
+    "370 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 3528 of 3528 trips that had none: the map's road-snapped line for the route (1005 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 99,377 -> 63,309 shape points"
+   ],
+   "routes_without_timetable": "kerala/kochi/bus.routes_without_timetable.csv",
+   "bytes": 1045899,
+   "sha256": "46a134b4384bfd517d5f86be0850ee3c9082654bec4eaebc8061688a3d111bfe"
+  },
+  {
+   "id": "kochi-india-metro",
+   "name": "Kochi Metro (KMRL)",
+   "state": "Kerala",
+   "path": "kerala/kochi/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kochi/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kochi-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Kochi Metro Rail Limited"
+   ],
+   "routes": 1,
+   "stops": 25,
+   "trips": 728,
+   "shapes": 2,
+   "trips_with_shape": 728,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 506 -> 344 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 134633,
+   "sha256": "bf5c69d5bace18e7f77f4fe19348d7d2b88b682cd1a84d3bd106f01a8eeeb248"
+  },
+  {
+   "id": "kottayam",
+   "name": "Kottayam",
+   "state": "Kerala",
+   "path": "kerala/kottayam/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kottayam/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kottayam.zip",
+   "map": "https://maps.reclaim.city/kottayam/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KBA",
+    "KSRTC"
+   ],
+   "routes": 1380,
+   "stops": 2063,
+   "trips": 9512,
+   "shapes": 1287,
+   "trips_with_shape": 9497,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "12 stops served only by those routes moved with them",
+    "27 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 9497 of 9512 trips that had none: the map's road-snapped line for the route (1379 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 339,787 -> 269,909 shape points"
+   ],
+   "routes_without_timetable": "kerala/kottayam/bus.routes_without_timetable.csv",
+   "bytes": 3609610,
+   "sha256": "4a09562e54adde2799d0c0cd0354590d1047f3d5f6de3520464acc2d148694f7"
+  },
+  {
+   "id": "kozhikode",
+   "name": "Kozhikode",
+   "state": "Kerala",
+   "path": "kerala/kozhikode/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/kozhikode/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kozhikode.zip",
+   "map": "https://maps.reclaim.city/kozhikode/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KOZHIKODE PVT BUS",
+    "KSRTC"
+   ],
+   "routes": 1103,
+   "stops": 2144,
+   "trips": 7331,
+   "shapes": 1054,
+   "trips_with_shape": 7331,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "52 stops served only by those routes moved with them",
+    "27 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 7331 of 7331 trips that had none: the map's road-snapped line for the route (1103 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 270,018 -> 220,275 shape points"
+   ],
+   "routes_without_timetable": "kerala/kozhikode/bus.routes_without_timetable.csv",
+   "bytes": 2920543,
+   "sha256": "8652e3b7df1c8673bd770bc074d1688f7fe5620ee12c9a047e818f01d0ae4db5"
+  },
+  {
+   "id": "kerala-ksrtc",
+   "name": "Kerala KSRTC (intercity and mofussil)",
+   "state": "Kerala",
+   "path": "kerala/ksrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/ksrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kerala-ksrtc.zip",
+   "map": "https://maps.reclaim.city/kerala/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Kerala State Road Transport Corporation"
+   ],
+   "routes": 6784,
+   "stops": 56325,
+   "trips": 20533,
+   "shapes": 6696,
+   "trips_with_shape": 20533,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20271231",
+   "source": {
+    "name": "busz, the Kerala state journey planner (klotp2.busz.in OTP GTFS, kl.busz.in), KSRTC services only, built into GTFS by reclaim.city (kerala_bus)",
+    "url": "https://www.keralartc.com/",
+    "licence": null,
+    "detail": "Unofficial: Kerala KSRTC publishes no open GTFS of its own. Routes, stops, stop patterns and timetables are the KSRTC services in busz (the official Kerala journey planner): its OpenTripPlanner 2.11 GTFS GraphQL endpoint (klotp2.busz.in) gives every route, its ordered stops and its scheduled departures; the private operators busz also carries are excluded. One GTFS route per KSRTC service pattern; one trip per listed departure, stop times from the pattern's per-stop offsets. Road lines joined by OSRM. Daily calendar. Schedule only; KSRTC live positions are a separate feed. Read Nov 2026."
+   },
+   "note": "Unofficial: KSRTC services from the busz journey planner; private operators excluded; daily calendar.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 6672 trips: 0 past-midnight times written past 24:00, 0 intermediate times that ran backwards cleared (timepoint=0), 363177 departures before their own arrival set to the arrival",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 2,246,563 -> 2,232,030 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 32884608,
+   "sha256": "1ba3f2e56ea8247eadf4743fac21064d419beff9fd53af5f14dbdea0ddcc4483"
+  },
+  {
+   "id": "thiruvananthapuram",
+   "name": "Thiruvananthapuram",
+   "state": "Kerala",
+   "path": "kerala/thiruvananthapuram/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/thiruvananthapuram/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/thiruvananthapuram.zip",
+   "map": "https://maps.reclaim.city/thiruvananthapuram/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KSRTC"
+   ],
+   "routes": 3247,
+   "stops": 2579,
+   "trips": 26519,
+   "shapes": 2909,
+   "trips_with_shape": 26519,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "239 stops served only by those routes moved with them",
+    "135 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 26519 of 26519 trips that had none: the map's road-snapped line for the route (3247 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 346,989 -> 276,615 shape points"
+   ],
+   "routes_without_timetable": "kerala/thiruvananthapuram/bus.routes_without_timetable.csv",
+   "bytes": 5816786,
+   "sha256": "297425638c67b609c1cd253eee7d7f17a9b56e3516f95b9955e2044612568702"
+  },
+  {
+   "id": "thrissur",
+   "name": "Thrissur",
+   "state": "Kerala",
+   "path": "kerala/thrissur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/thrissur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/thrissur.zip",
+   "map": "https://maps.reclaim.city/thrissur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KSRTC",
+    "MALAPPURAM PVT BUS"
+   ],
+   "routes": 1571,
+   "stops": 2122,
+   "trips": 11209,
+   "shapes": 1399,
+   "trips_with_shape": 11209,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "50 stops served only by those routes moved with them",
+    "26 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 11209 of 11209 trips that had none: the map's road-snapped line for the route (1571 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 348,350 -> 270,278 shape points"
+   ],
+   "routes_without_timetable": "kerala/thrissur/bus.routes_without_timetable.csv",
+   "bytes": 3495815,
+   "sha256": "ff2b79d95c43f9b48c7abc78c37ac5ab389c8e7c7f2b40f03ef2f91298d13558"
+  },
+  {
+   "id": "wayanad",
+   "name": "Wayanad",
+   "state": "Kerala",
+   "path": "kerala/wayanad/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/kerala/wayanad/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/wayanad.zip",
+   "map": "https://maps.reclaim.city/wayanad/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KOZHIKODE PVT BUS",
+    "KSRTC"
+   ],
+   "routes": 969,
+   "stops": 4483,
+   "trips": 6895,
+   "shapes": 947,
+   "trips_with_shape": 6895,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "88 stops served only by those routes moved with them",
+    "30 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 6895 of 6895 trips that had none: the map's road-snapped line for the route (969 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 558,656 -> 479,706 shape points"
+   ],
+   "routes_without_timetable": "kerala/wayanad/bus.routes_without_timetable.csv",
+   "bytes": 5835759,
+   "sha256": "00eaf85dc2fc43a75318d63e4a5fee560aa73c06420f670b7788812bb0bb3c2e"
+  },
+  {
+   "id": "bhopal",
+   "name": "Bhopal",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/bhopal/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/bhopal/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bhopal.zip",
+   "map": "https://maps.reclaim.city/bhopal/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "BCLL",
+    "DIGITAL BUS",
+    "INTERCITY",
+    "MAA ASSOCIATES"
+   ],
+   "routes": 32,
+   "stops": 492,
+   "trips": 598,
+   "shapes": 27,
+   "trips_with_shape": 502,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "386 stops served only by those routes moved with them",
+    "37 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 502 of 598 trips that had none: the map's road-snapped line for the route (28 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 16,067 -> 13,677 shape points"
+   ],
+   "routes_without_timetable": "madhya-pradesh/bhopal/bus.routes_without_timetable.csv",
+   "bytes": 250576,
+   "sha256": "aa3edfad5b2aa714a21eb210d2d98b0605d67d6b044ba6b9e17a16bd6982a96e"
+  },
+  {
+   "id": "bhopal-india-metro",
+   "name": "Bhopal Metro (MPMRCL)",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/bhopal/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/bhopal/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bhopal-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Madhya Pradesh Metro Rail Corporation Limited"
+   ],
+   "routes": 1,
+   "stops": 8,
+   "trips": 124,
+   "shapes": 2,
+   "trips_with_shape": 124,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 118 -> 62 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 9466,
+   "sha256": "d3533af582b86ddb5e466d599461ea1e28e3c28b9e132814cb1b92d6f0e2fcff"
+  },
+  {
+   "id": "indore",
+   "name": "Indore",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/indore/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/indore/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/indore.zip",
+   "map": "https://maps.reclaim.city/indore/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Aictsl"
+   ],
+   "routes": 45,
+   "stops": 919,
+   "trips": 796,
+   "shapes": 45,
+   "trips_with_shape": 796,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "175 stops served only by those routes moved with them",
+    "18 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 796 of 796 trips that had none: the map's road-snapped line for the route (45 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 8,132 -> 7,106 shape points"
+   ],
+   "routes_without_timetable": "madhya-pradesh/indore/bus.routes_without_timetable.csv",
+   "bytes": 279842,
+   "sha256": "ea944f7d12c5bc93f6f5282b98aafef7c615909149e709c14c34afe7d6dae8ed"
+  },
+  {
+   "id": "indore-india-metro",
+   "name": "Indore Metro (MPMRCL)",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/indore/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/indore/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/indore-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Madhya Pradesh Metro Rail Corporation Limited"
+   ],
+   "routes": 1,
+   "stops": 16,
+   "trips": 292,
+   "shapes": 2,
+   "trips_with_shape": 292,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 268 -> 108 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 33745,
+   "sha256": "dbea3a464b8754d75397f3ad9cd93c0006309c45e055f90d55f544312ba19fcf"
+  },
+  {
+   "id": "jabalpur",
+   "name": "Jabalpur",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/jabalpur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/jabalpur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jabalpur.zip",
+   "map": "https://maps.reclaim.city/jabalpur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "JCTSL",
+    "JCTSL INTERCITY",
+    "PVT MARKET JABALPUR"
+   ],
+   "routes": 43,
+   "stops": 445,
+   "trips": 880,
+   "shapes": 41,
+   "trips_with_shape": 850,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "446 stops served only by those routes moved with them",
+    "79 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 850 of 880 trips that had none: the map's road-snapped line for the route (41 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 7,820 -> 6,705 shape points"
+   ],
+   "routes_without_timetable": "madhya-pradesh/jabalpur/bus.routes_without_timetable.csv",
+   "bytes": 232231,
+   "sha256": "68a84ed122de6101e0648b7bc6c4eeac7559a7b4c83913318412e0b6cff0fa46"
+  },
+  {
+   "id": "ujjain",
+   "name": "Ujjain",
+   "state": "Madhya Pradesh",
+   "path": "madhya-pradesh/ujjain/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/madhya-pradesh/ujjain/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ujjain.zip",
+   "map": "https://maps.reclaim.city/ujjain/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "UCTSL"
+   ],
+   "routes": 3,
+   "stops": 26,
+   "trips": 45,
+   "shapes": 3,
+   "trips_with_shape": 45,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 45 of 45 trips that had none: the map's road-snapped line for the route (3 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 2,128 -> 769 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 12516,
+   "sha256": "eb0c40dbc315a29b77ad58d46386a605adc3a00fb6c0c2be3f5a1f9b9c9781de"
+  },
+  {
+   "id": "msrtc",
+   "name": "MSRTC (Maharashtra State Road Transport Corporation)",
+   "state": "Maharashtra",
+   "path": "maharashtra/msrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/msrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/msrtc.zip",
+   "map": "https://maps.reclaim.city/msrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Maharashtra State Road Transport Corporation"
+   ],
+   "routes": 2800,
+   "stops": 1050,
+   "trips": 13497,
+   "shapes": 2890,
+   "trips_with_shape": 13497,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "MSRTC bus-stand timetable boards (msrtc.maharashtra.gov.in Timetable PDFs), read by OCR and built into GTFS by reclaim.city (msrtc_bus)",
+    "url": "https://msrtc.maharashtra.gov.in/GeneralPages/Timetabel.aspx",
+    "licence": null,
+    "detail": "Unofficial: MSRTC publishes no open GTFS. Its Timetable page links one PDF per division (31 divisions, 614 pages); every page is an image of a bus stand's departure board in Marathi (outgoing times, destination, incoming times). Read by OCR (OpenCV table cells, Tesseract Marathi): 319 pages were legible (the rest are photographs of painted boards too small to read), giving 20,624 departures; destination and stand names matched to OpenStreetMap places (name:mr, else transliteration weighted by distance from the stand), 13,906 placed. One trip per departure on each stand -> destination corridor, both ends a town or its OSM bus station, joined by OSRM's road; times after the first stop are OSRM driving time x 1.3 (timepoint=0). Daily calendar. OCR can misread an odd time or town. Schedule only: MSRTC's vehicle tracking is not open. Read Nov 2026."
+   },
+   "note": "Unofficial: read by OCR from MSRTC's published bus-stand timetable boards; stops are towns and bus stands, times after the first are estimates (timepoint=0), and an odd time or town may be misread.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 540,806 -> 540,598 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 4648134,
+   "sha256": "21afd67b762380becaa4e74cfb35b2d88b463470ccf4bf171a138ff2e8a51d14"
+  },
+  {
+   "id": "mumbai",
+   "name": "Mumbai region bus (BEST, TMT, KDMT, VVMT)",
+   "state": "Maharashtra",
+   "path": "maharashtra/mumbai/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/mumbai/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mumbai.zip",
+   "map": "https://maps.reclaim.city/mumbai/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Kalyan Dombivali Municipal Transport",
+    "Thane Municipal Transport",
+    "Brihanmumbai Electric Supply and Transport",
+    "Vasai-Virar Municipal Transport"
+   ],
+   "routes": 1609,
+   "stops": 10279,
+   "trips": 99080,
+   "shapes": 1110,
+   "trips_with_shape": 98878,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260819",
+   "service_end": "20270215",
+   "source": {
+    "name": "croyla/mumbai-gtfs (BLRTransit)",
+    "url": "https://github.com/croyla/mumbai-gtfs",
+    "licence": "MIT-0"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes for 98878 of 99080 trips that had none: the map's road-snapped line for the route (1115 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 488,755 -> 172,645 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 14879546,
+   "sha256": "d5b4a7df54a773fa2c42709dd69153286ab326304ff26ea8e0aab8341fe6cd02",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/mumbai/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/mumbai/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/mumbai/rt/status.json"
+   }
+  },
+  {
+   "id": "mumbai-india-metro",
+   "name": "Mumbai Metro (Lines 1, 2A, 2B, 3, 7) and Navi Mumbai Metro",
+   "state": "Maharashtra",
+   "path": "maharashtra/mumbai/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/mumbai/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mumbai-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro",
+    "monorail"
+   ],
+   "agencies": [
+    "Mumbai Metro One Private Limited",
+    "Maha Mumbai Metro Operation Corporation Limited",
+    "Mumbai Metro Rail Corporation Limited",
+    "CIDCO (Navi Mumbai Metro)"
+   ],
+   "routes": 7,
+   "stops": 110,
+   "trips": 1367,
+   "shapes": 14,
+   "trips_with_shape": 1367,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 2,132 -> 1,207 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 138111,
+   "sha256": "d7ce43408c8848e1c9c0d6aaac2cd4a3b9ff8881bff2f85c489660a6ba868de1",
+   "realtime": {
+    "service_alerts": "https://metro.reclaim.city/rt/mumbai/service_alerts.pb",
+    "service_alerts_status": "https://metro.reclaim.city/rt/mumbai/status.json"
+   }
+  },
+  {
+   "id": "mumbai-suburban",
+   "name": "Mumbai suburban rail (Western, Central, Harbour, Trans-Harbour, Uran)",
+   "state": "Maharashtra",
+   "path": "maharashtra/mumbai/suburban-rail.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/mumbai/suburban-rail.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mumbai-suburban.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "Western Railway and Central Railway (Mumbai Suburban)"
+   ],
+   "routes": 9,
+   "stops": 123,
+   "trips": 3721,
+   "shapes": 208,
+   "trips_with_shape": 3721,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261204",
+   "service_end": "20271204",
+   "source": {
+    "name": "Rush Hour's Mumbai timetable (railway working timetables: WR Feb 2026, Harbour Oct 2024, Trans-Harbour Jan 2024, Port line Dec 2025), via India Metro's suburban map; built by tools/suburban_gtfs.py",
+    "url": "https://git.sr.ht/~sphericalkat/rush-hour",
+    "licence": "MIT"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 138,760 -> 14,409 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 459466,
+   "sha256": "364c152ab8d329056bbbc7c582a5d96ba8e2705dd7396aecbd8b65362170f039"
+  },
+  {
+   "id": "nagpur",
+   "name": "Nagpur",
+   "state": "Maharashtra",
+   "path": "maharashtra/nagpur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/nagpur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/nagpur.zip",
+   "map": "https://maps.reclaim.city/nagpur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "NMPL"
+   ],
+   "routes": 900,
+   "stops": 3896,
+   "trips": 8619,
+   "shapes": 895,
+   "trips_with_shape": 8618,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261103",
+   "service_end": "20271103",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "124 stops served only by those routes moved with them",
+    "115 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 8618 of 8619 trips that had none: the map's road-snapped line for the route (899 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 107,909 -> 94,895 shape points"
+   ],
+   "routes_without_timetable": "maharashtra/nagpur/bus.routes_without_timetable.csv",
+   "bytes": 3063922,
+   "sha256": "935d26dddbb637551eb368c81ffbbb7e54650f39102c0ca7cc61f41beb526b3d"
+  },
+  {
+   "id": "nagpur-india-metro",
+   "name": "Nagpur Metro (Maha Metro)",
+   "state": "Maharashtra",
+   "path": "maharashtra/nagpur/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/nagpur/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/nagpur-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Maharashtra Metro Rail Corporation Limited"
+   ],
+   "routes": 2,
+   "stops": 39,
+   "trips": 1044,
+   "shapes": 4,
+   "trips_with_shape": 1044,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 656 -> 300 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 128327,
+   "sha256": "8d3930aa936a0d7a15f296270caf5f65f5e4f13b1b43c748a0533d3444073248"
+  },
+  {
+   "id": "pune",
+   "name": "Pune (PMPML)",
+   "state": "Maharashtra",
+   "path": "maharashtra/pune/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/pune/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/pune.zip",
+   "map": "https://maps.reclaim.city/pune/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Pune Mahanagar Parivahan Mahamandal Limited"
+   ],
+   "routes": 689,
+   "stops": 7011,
+   "trips": 9738,
+   "shapes": 689,
+   "trips_with_shape": 9738,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261114",
+   "service_end": "20270513",
+   "source": {
+    "name": "croyla/pmpml-gtfs",
+    "url": "https://github.com/croyla/pmpml-gtfs",
+    "licence": "MIT-0"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 281,078 -> 115,983 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 3828034,
+   "sha256": "ab98579897126127c1abcad979120f807a115bfa4943fbac318ca62f28aa1733"
+  },
+  {
+   "id": "pune-india-metro",
+   "name": "Pune Metro (Maha Metro, PMRDA Line 3)",
+   "state": "Maharashtra",
+   "path": "maharashtra/pune/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/maharashtra/pune/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/pune-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Maharashtra Metro Rail Corporation Limited",
+    "Pune IT City Metro Rail Limited"
+   ],
+   "routes": 3,
+   "stops": 47,
+   "trips": 1602,
+   "shapes": 6,
+   "trips_with_shape": 1602,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 990 -> 550 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 153571,
+   "sha256": "a3d47c4055903ad53501e92b9657775f360e230363798aa1cee0b22d8a0932c1"
+  },
+  {
+   "id": "manipur-mst",
+   "name": "Manipur State Transport (MST)",
+   "state": "Manipur",
+   "path": "manipur/mst/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/manipur/mst/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/manipur-mst.zip",
+   "map": "https://maps.reclaim.city/manipur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Manipur State Transport"
+   ],
+   "routes": 2,
+   "stops": 17,
+   "trips": 6,
+   "shapes": 4,
+   "trips_with_shape": 6,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "Manipur State Transport online timetable (manipurstatetransport.mn.gov.in, NIC StarBus), built into GTFS by reclaim.city (ne_states_bus)",
+    "url": "https://manipurstatetransport.mn.gov.in/timetable.aspx",
+    "licence": null,
+    "detail": "Unofficial: MST publishes no open GTFS. Every service the public timetable page lists for the routes on its Routes page, both directions, with each service's stops and (approximate) times from its Show Route view; no login. Of the 10 listed routes only Imphal ISBT-Chandel and Imphal ISBT-Moirang have timetabled services. Stops from OpenStreetMap (3 small stops it lacks are left out), roads by OSRM. Stop times are the site's (timepoint=1). Daily calendar. Schedule only. Read Nov 2026."
+   },
+   "note": "Unofficial: the site's own (approximate) stop times.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 6536,
+   "sha256": "764c0c0b0a1d6af3aae85b39d78d53197c69be13cd5c5ca2465eea70cba52e0a"
+  },
+  {
+   "id": "mizoram-mst",
+   "name": "Mizoram State Transport (MST)",
+   "state": "Mizoram",
+   "path": "mizoram/mst/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/mizoram/mst/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mizoram-mst.zip",
+   "map": "https://maps.reclaim.city/mizoram/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Mizoram State Transport"
+   ],
+   "routes": 7,
+   "stops": 18,
+   "trips": 18,
+   "shapes": 10,
+   "trips_with_shape": 18,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261209",
+   "service_end": "20270607",
+   "source": {
+    "name": "Mizoram Transport Department: MST office orders and daily detailment sheets (transport.mizoram.gov.in), built into GTFS by reclaim.city (ne_states_bus)",
+    "url": "https://transport.mizoram.gov.in/page/mst-bus-services",
+    "licence": null,
+    "detail": "Unofficial: MST publishes no GTFS or timetable list. Built from the Transport Department's own scans and photos, read by hand: the Aizawl (Transport Complex, Chaltlang) - Sairang railway station order dt. 12-11-2026 (departures by weekday, Rs 80), and for the outstation routes from Aizawl the daily detailment sheets on the 'MST Bus services' page (21 and 23 Nov 2026, and archived sheets of Sep 2024, Apr and May 2025) plus the office orders on its posts archive (Mimbung resumed Mondays out / Tuesdays back from 9-12-2024; Khuangthing Thursdays out / Fridays back from 12-12-2024, normal running again from 2026; Farkawn). Routes: Sairang, Lunglei (daily), N. Hlimen (Mon, Thu), Marpara, Farkawn, Mimbung (Mon), Khuangthing (Thu), all 06:00 from Aizawl. Only published runs are built, so Lunglei, Marpara, N. Hlimen and Farkawn have no return trip. Villages on the Mimbung and Khuangthing roads are the village councils the orders were copied to (Dilkawn and Hrianghmun not placed). First departures are the published times (timepoint=1); the rest are OSRM road time x 2 (hill roads). Places: OpenStreetMap and Photon. The sheets also name drivers and conductors: not copied. A dated history of routes, timings and fares (2017-2026) is in mizoram/mst/history.json (each entry links the Transport Department file it was read from). Read Nov 2026."
+   },
+   "note": "Unofficial: from the Transport Department orders and daily duty sheets; outstation routes one way where no return is published; weekday calendars.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 138541,
+   "sha256": "f99ee40821d6d76b02b6699a01dba82d51966573882a1fa56815a73544e6118a"
+  },
+  {
+   "id": "rourkela",
+   "name": "Rourkela",
+   "state": "Odisha",
+   "path": "odisha/rourkela/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/odisha/rourkela/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/rourkela.zip",
+   "map": "https://maps.reclaim.city/rourkela/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CRUT"
+   ],
+   "routes": 160,
+   "stops": 1081,
+   "trips": 1042,
+   "shapes": 113,
+   "trips_with_shape": 966,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 966 of 1042 trips that had none: the map's road-snapped line for the route (142 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 22,508 -> 15,043 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 532092,
+   "sha256": "d6655d310656a26f13db28dee91b3740387c341a322efc9dbe565475dc7a450a"
+  },
+  {
+   "id": "osrtc",
+   "name": "OSRTC (Odisha, statewide)",
+   "state": "Odisha",
+   "path": null,
+   "download": "https://maps.reclaim.city/osrtc/rt/gtfs.zip",
+   "mirror": "https://maps.reclaim.city/osrtc/rt/gtfs.zip",
+   "map": "https://maps.reclaim.city/osrtc/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "OSRTC Track a Bus, as seen by the reclaim.city live poller",
+    "url": "https://osrtc.org/",
+    "licence": null
+   },
+   "note": "Built live, rebuilt hourly from the services the tracker has shown (OSRTC publishes no GTFS); stop order exact, times indicative.",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/osrtc/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/osrtc/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/osrtc/rt/status.json"
+   }
+  },
+  {
+   "id": "pepsu",
+   "name": "PRTC (PEPSU Road Transport Corporation)",
+   "state": "Punjab",
+   "path": "punjab/pepsu/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/punjab/pepsu/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/pepsu.zip",
+   "map": "https://maps.reclaim.city/pepsu/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "PEPSU Road Transport Corporation"
+   ],
+   "routes": 8,
+   "stops": 12,
+   "trips": 26,
+   "shapes": 15,
+   "trips_with_shape": 26,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "PRTC online booking timetable (pepsuonline.com), built into GTFS by reclaim.city (pepsu_bus)",
+    "url": "https://www.pepsuonline.com/",
+    "licence": null,
+    "detail": "Unofficial: PRTC publishes no open GTFS. Every trip sold online on pepsuonline.com for one weekday (Tue 24 Nov 2026), from the site's public town catalog and from/to search (no auth): every bookable pair in the site's catalog (173). A trip searched between several pairs of its towns gives the operator's time at each, so trips are ordered runs of towns with published times (timepoint=1). Towns are bus stands / town centres (OSM gazetteer + overrides), joined by OSRM's road. Only online-sold trips (almost all AC / Volvo): ordinary buses are not sold online and are absent. Schedule only, no live positions. Read Nov 2026."
+   },
+   "note": "Unofficial: online-sold trips only (mostly AC / Volvo), times as published at each town; ordinary buses absent.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 21816,
+   "sha256": "a668b175d72e2a05cf884d8ae115b6bde633ca3137ab84634b4bab1873651f2b"
+  },
+  {
+   "id": "punbus",
+   "name": "PUNBUS / Punjab Roadways",
+   "state": "Punjab",
+   "path": "punjab/punbus/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/punjab/punbus/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/punbus.zip",
+   "map": "https://maps.reclaim.city/pepsu/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "PUNBUS / Punjab Roadways"
+   ],
+   "routes": 19,
+   "stops": 32,
+   "trips": 63,
+   "shapes": 36,
+   "trips_with_shape": 63,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "PUNBUS online booking timetable (punbusonline.com), built into GTFS by reclaim.city (pepsu_bus)",
+    "url": "https://www.punbusonline.com/",
+    "licence": null,
+    "detail": "Unofficial: PUNBUS publishes no open GTFS. Every trip sold online on punbusonline.com for one weekday (Tue 24 Nov 2026), from the site's public town catalog and from/to search (no auth): every ordered pair of its 56 towns (3080). A trip searched between several pairs of its towns gives the operator's time at each, so trips are ordered runs of towns with published times (timepoint=1). Towns are bus stands / town centres (OSM gazetteer + overrides), joined by OSRM's road. Only online-sold trips (almost all AC / Volvo): ordinary buses are not sold online and are absent. Schedule only, no live positions. Read Nov 2026."
+   },
+   "note": "Unofficial: online-sold trips only (mostly AC / Volvo), times as published at each town; ordinary buses absent.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,617 -> 6,615 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 55699,
+   "sha256": "28e8edb0050548f97420521c891170bb4a4a07d8b87ed0cadef4c85f046012a6"
+  },
+  {
+   "id": "amritsar",
+   "name": "Amritsar",
+   "state": "Punjab",
+   "path": null,
+   "download": null,
+   "mirror": null,
+   "map": "https://maps.reclaim.city/amritsar/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": "No timetable: the source holds routes and stops only, so there is no GTFS feed; the routes and their stops are in the CSV.",
+   "routes_without_timetable": "punjab/amritsar/bus.routes_without_timetable.csv",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "75 stops served only by those routes moved with them",
+    "6 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)"
+   ]
+  },
+  {
+   "id": "jaipur",
+   "name": "Jaipur",
+   "state": "Rajasthan",
+   "path": "rajasthan/jaipur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/rajasthan/jaipur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jaipur.zip",
+   "map": "https://maps.reclaim.city/jaipur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Jctsl"
+   ],
+   "routes": 60,
+   "stops": 903,
+   "trips": 1421,
+   "shapes": 59,
+   "trips_with_shape": 1421,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "97 stops served only by those routes moved with them",
+    "14 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes for 1307 of 1307 trips that had none: the map's road-snapped line for the route (53 shapes)",
+    "1 shapes no trip uses left out",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 13,698 -> 8,850 shape points"
+   ],
+   "routes_without_timetable": "rajasthan/jaipur/bus.routes_without_timetable.csv",
+   "bytes": 444994,
+   "sha256": "249c8350dc23d43fcb279d345eadb867101039f033ae6660d49d5d7f2478ea55"
+  },
+  {
+   "id": "jaipur-india-metro",
+   "name": "Jaipur Metro (JMRC)",
+   "state": "Rajasthan",
+   "path": "rajasthan/jaipur/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/rajasthan/jaipur/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jaipur-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Jaipur Metro Rail Corporation"
+   ],
+   "routes": 1,
+   "stops": 11,
+   "trips": 600,
+   "shapes": 2,
+   "trips_with_shape": 600,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 210 -> 122 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 41287,
+   "sha256": "4aa4a01a0b0f8d42e32f9160058b64b2903d3f9e4c022e3c661927898a41ce8c"
+  },
+  {
+   "id": "rjrtc",
+   "name": "RSRTC (Rajasthan State Road Transport Corporation, intercity)",
+   "state": "Rajasthan",
+   "path": "rajasthan/rsrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/rajasthan/rsrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/rjrtc.zip",
+   "map": "https://maps.reclaim.city/rjrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Rajasthan State Road Transport Corporation"
+   ],
+   "routes": 1964,
+   "stops": 2000,
+   "trips": 96,
+   "shapes": 79,
+   "trips_with_shape": 94,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20271231",
+   "source": {
+    "name": "RSRTC's Intalia VTS tracker (vts.intaliatech.com): its route catalogue and the schedule tuples its buses carry, built into GTFS by reclaim.city (rajasthan_bus)",
+    "url": "https://rsrtc.rajasthan.gov.in/",
+    "licence": null,
+    "detail": "Unofficial and partial: RSRTC publishes no open GTFS and no downloadable timetable. The route network (route names 'A TO B VIA C' and depots) is from RSRTC's Intalia VTS backend (vts.intaliatech.com); stop places are the route ends, joined by OSRM's road. Trips and times are observed, not published: every RSRTC bus on the live tracker carries its own scheduled run (service no., schedule no., trip no., scheduled start and end, source, destination, via), and the distinct scheduled trips seen across archived snapshots are emitted as GTFS trips (origin -> destination, scheduled start and end times; no published intermediate times). Only the trips observed so far are present, so the trip set is a small sample of the catalogued network. Daily calendar. Schedule only; live positions are login-gated. Read Nov 2026."
+   },
+   "note": "Unofficial and partial: the routes are RSRTC's whole intercity catalogue, but trips are only the scheduled runs observed on the live tracker so far (origin to destination, with start and end times).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 13 trips: 2 past-midnight times written past 24:00, 0 intermediate times that ran backwards cleared (timepoint=0), 11 departures before their own arrival set to the arrival",
+    "1864 shapes no trip uses left out",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 47,563 -> 39,251 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 391375,
+   "sha256": "bdfde72fdc2d050a994463feb42145d038f7da6c466f136ab8578658c16b585f"
+  },
+  {
+   "id": "udaipur",
+   "name": "Udaipur",
+   "state": "Rajasthan",
+   "path": "rajasthan/udaipur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/rajasthan/udaipur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/udaipur.zip",
+   "map": "https://maps.reclaim.city/udaipur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "UCTSL"
+   ],
+   "routes": 28,
+   "stops": 243,
+   "trips": 303,
+   "shapes": 28,
+   "trips_with_shape": 303,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 303 of 303 trips that had none: the map's road-snapped line for the route (28 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 17,899 -> 6,610 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 125577,
+   "sha256": "4bb0a13a1fd6c325185c1e0a12299750fbcb3ca926b407a19a43dabdacd5ebf7"
+  },
+  {
+   "id": "bhilwara",
+   "name": "Bhilwara (city e-buses, PM e-Bus Sewa)",
+   "state": "Rajasthan",
+   "path": null,
+   "download": null,
+   "mirror": null,
+   "map": "https://maps.reclaim.city/rjrtc/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+    "url": "https://katchapp.in/bus_tracking",
+    "licence": null,
+    "detail": "Unofficial: the PM e-Bus Sewa city operators publish no GTFS. Routes, stops in order and route lines from the route maps (KML) each city publishes on Katch's tracking pages (katch_bus/network_eb.py); departures from the buses seen starting each route on the live tracking, later stops timed from the median running times seen (timepoint=0); routes with no departure seen yet are listed without a timetable (katch_bus/gtfs_katch.py)."
+   },
+   "note": "No timetable: the source holds routes and stops only, so there is no GTFS feed; the routes and their stops are in the CSV.",
+   "routes_without_timetable": "rajasthan/bhilwara/bus.routes_without_timetable.csv",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "145 stops served only by those routes moved with them",
+    "11 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "11 shapes no trip uses left out",
+    "feed_info.txt added (none in the source)"
+   ]
+  },
+  {
+   "id": "bikaner",
+   "name": "Bikaner (BCTSL city e-buses, PM e-Bus Sewa)",
+   "state": "Rajasthan",
+   "path": null,
+   "download": null,
+   "mirror": null,
+   "map": "https://maps.reclaim.city/rjrtc/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+    "url": "https://katchapp.in/bus_tracking",
+    "licence": null,
+    "detail": "Unofficial: the PM e-Bus Sewa city operators publish no GTFS. Routes, stops in order and route lines from the route maps (KML) each city publishes on Katch's tracking pages (katch_bus/network_eb.py); departures from the buses seen starting each route on the live tracking, later stops timed from the median running times seen (timepoint=0); routes with no departure seen yet are listed without a timetable (katch_bus/gtfs_katch.py)."
+   },
+   "note": "No timetable: the source holds routes and stops only, so there is no GTFS feed; the routes and their stops are in the CSV.",
+   "routes_without_timetable": "rajasthan/bikaner/bus.routes_without_timetable.csv",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "70 stops served only by those routes moved with them",
+    "7 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "7 shapes no trip uses left out",
+    "feed_info.txt added (none in the source)"
+   ]
+  },
+  {
+   "id": "jodhpur",
+   "name": "Jodhpur (JBSL city e-buses, PM e-Bus Sewa)",
+   "state": "Rajasthan",
+   "path": null,
+   "download": null,
+   "mirror": null,
+   "map": "https://maps.reclaim.city/rjrtc/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+    "url": "https://katchapp.in/bus_tracking",
+    "licence": null,
+    "detail": "Unofficial: the PM e-Bus Sewa city operators publish no GTFS. Routes, stops in order and route lines from the route maps (KML) each city publishes on Katch's tracking pages (katch_bus/network_eb.py); departures from the buses seen starting each route on the live tracking, later stops timed from the median running times seen (timepoint=0); routes with no departure seen yet are listed without a timetable (katch_bus/gtfs_katch.py)."
+   },
+   "note": "No timetable: the source holds routes and stops only, so there is no GTFS feed; the routes and their stops are in the CSV.",
+   "routes_without_timetable": "rajasthan/jodhpur/bus.routes_without_timetable.csv",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "108 stops served only by those routes moved with them",
+    "5 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "5 shapes no trip uses left out",
+    "feed_info.txt added (none in the source)"
+   ]
+  },
+  {
+   "id": "kota",
+   "name": "Kota (KBSL city e-buses, PM e-Bus Sewa)",
+   "state": "Rajasthan",
+   "path": null,
+   "download": null,
+   "mirror": null,
+   "map": "https://maps.reclaim.city/rjrtc/",
+   "modes": [
+    "bus"
+   ],
+   "source": {
+    "name": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+    "url": "https://katchapp.in/bus_tracking",
+    "licence": null,
+    "detail": "Unofficial: the PM e-Bus Sewa city operators publish no GTFS. Routes, stops in order and route lines from the route maps (KML) each city publishes on Katch's tracking pages (katch_bus/network_eb.py); departures from the buses seen starting each route on the live tracking, later stops timed from the median running times seen (timepoint=0); routes with no departure seen yet are listed without a timetable (katch_bus/gtfs_katch.py)."
+   },
+   "note": "No timetable: the source holds routes and stops only, so there is no GTFS feed; the routes and their stops are in the CSV.",
+   "routes_without_timetable": "rajasthan/kota/bus.routes_without_timetable.csv",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "166 stops served only by those routes moved with them",
+    "8 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "8 shapes no trip uses left out",
+    "feed_info.txt added (none in the source)"
+   ]
+  },
+  {
+   "id": "snt",
+   "name": "SNT (Sikkim Nationalised Transport)",
+   "state": "Sikkim",
+   "path": "sikkim/snt/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/sikkim/snt/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/snt.zip",
+   "map": "https://maps.reclaim.city/sikkim/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Sikkim Nationalised Transport (Transport Department, Government of Sikkim)"
+   ],
+   "routes": 10,
+   "stops": 9,
+   "trips": 23,
+   "shapes": 8,
+   "trips_with_shape": 23,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261120",
+   "service_end": "20270519",
+   "source": {
+    "name": "Sikkim Transport Department's published bus schedule and SNT's fare notification (Sikkim Government Gazette No. 325, 24 Jun 2024), built into GTFS by reclaim.city (sikkim_bus)",
+    "url": "https://transportdepartment.sikkim.gov.in/visitors/busschedules",
+    "licence": null,
+    "detail": "Unofficial: SNT publishes no GTFS. Departures (time, bus type) from the Transport Department's Bus Schedule page: SNT's services between Siliguri and Gangtok (Ordinary and A/C), Namchi, Jorethang and Pelling. Halts and fares from SNT's fare notification (Gazette No. 325, Annexure-A): the Gangtok buses stop at its fare stages Ranipool, Singtam, Rangpo and Melli (timed in proportion to its km), and fares are its stage fares by zone (fare_rules by route, origin and destination); the page's fares all equal the gazette's. Arrivals use SNT's own published journey times (timepoint=0). Stands from OpenStreetMap, joined by OSRM's road. Schedule only, no live positions. Read Nov 2026."
+   },
+   "note": "Unofficial: inter-state services to and from Siliguri only; Namchi, Jorethang and Pelling services are ends only, as published; times past the first stop are estimates (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 3,148 -> 2,436 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 20773,
+   "sha256": "9efb44be353a8e55c4043c62325ae28590e4e0ec9cc2d6dcbb8a43fdce19e9fe"
+  },
+  {
+   "id": "chennai-metro",
+   "name": "Chennai Metro (CMRL)",
+   "state": "Tamil Nadu",
+   "path": "tamil-nadu/chennai/metro-cmrl.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/tamil-nadu/chennai/metro-cmrl.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/chennai-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Chennai Metro Rail Limited"
+   ],
+   "routes": 3,
+   "stops": 294,
+   "trips": 749,
+   "shapes": 34,
+   "trips_with_shape": 749,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "pathways.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260101",
+   "service_end": "20271231",
+   "source": {
+    "name": "reclaimchennai/ChennaiGTFS, Chennai One CMRL feed",
+    "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+    "licence": "ODbL"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 4,787 -> 2,621 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 139709,
+   "sha256": "66670912e1e42533485993795e6504bd849618e60ec05132e5ee4cb6bcd97805"
+  },
+  {
+   "id": "chennai-india-metro",
+   "name": "Chennai Metro (CMRL), with the MRTS",
+   "state": "Tamil Nadu",
+   "path": "tamil-nadu/chennai/metro-india-metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/tamil-nadu/chennai/metro-india-metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/chennai-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro",
+    "rail"
+   ],
+   "agencies": [
+    "Chennai Metro Rail Limited",
+    "Southern Railway"
+   ],
+   "routes": 4,
+   "stops": 327,
+   "trips": 1267,
+   "shapes": 39,
+   "trips_with_shape": 1267,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "pathways.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 5,526 -> 3,069 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 213788,
+   "sha256": "ff6be66e4d16eb45b0f4b4087542702907f7632cf084f2d8b03525c94137835d",
+   "realtime": {
+    "service_alerts": "https://metro.reclaim.city/rt/chennai/service_alerts.pb",
+    "service_alerts_status": "https://metro.reclaim.city/rt/chennai/status.json"
+   }
+  },
+  {
+   "id": "mtc",
+   "name": "Chennai MTC",
+   "state": "Tamil Nadu",
+   "path": "tamil-nadu/chennai/mtc-bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/tamil-nadu/chennai/mtc-bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mtc.zip",
+   "map": "https://maps.reclaim.city/mapsv2/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Metropolitan Transport Corporation (Chennai)"
+   ],
+   "routes": 1135,
+   "stops": 3834,
+   "trips": 51743,
+   "shapes": 4430,
+   "trips_with_shape": 51743,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260101",
+   "service_end": "20271231",
+   "source": {
+    "name": "reclaimchennai/ChennaiGTFS, Chennai One MTC feed",
+    "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,018,795 -> 562,925 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 14500760,
+   "sha256": "7f0ab891de62bf1ab0829b08634b4e1257a3fc60a50a68338ecf015e07e384f8",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/mapsv2/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/mapsv2/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/mapsv2/rt/status.json"
+   }
+  },
+  {
+   "id": "chennai-suburban",
+   "name": "Chennai suburban rail and MRTS (Southern Railway)",
+   "state": "Tamil Nadu",
+   "path": "tamil-nadu/chennai/suburban-rail-mrts.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/tamil-nadu/chennai/suburban-rail-mrts.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/chennai-suburban.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "Southern Railway (Chennai Suburban)"
+   ],
+   "routes": 753,
+   "stops": 388,
+   "trips": 756,
+   "shapes": 107,
+   "trips_with_shape": 756,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "pathways.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260101",
+   "service_end": "20271231",
+   "source": {
+    "name": "reclaimchennai/ChennaiGTFS, Chennai One suburban feed (stations from CUMTA, Government Open Data Licence - India)",
+    "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+    "licence": "ODbL"
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 160,847 -> 13,748 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 188588,
+   "sha256": "9cbc5e6687a4c6f183631ea582df425c957b1432f06227cdeb59a56edbdd6e47"
+  },
+  {
+   "id": "tnstc",
+   "name": "TNSTC + SETC intercity (Tamil Nadu state transport)",
+   "state": "Tamil Nadu",
+   "path": "tamil-nadu/tnstc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/tamil-nadu/tnstc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/tnstc.zip",
+   "map": "https://maps.reclaim.city/tnstc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "State Express Transport Corporation Tamil Nadu Ltd",
+    "Tamil Nadu State Transport Corporation (Coimbatore) Ltd",
+    "Tamil Nadu State Transport Corporation (Kumbakonam) Ltd",
+    "Tamil Nadu State Transport Corporation (Madurai) Ltd",
+    "Tamil Nadu State Transport Corporation (Salem) Ltd",
+    "Tamil Nadu State Transport Corporation (Tirunelveli) Ltd",
+    "Tamil Nadu State Transport Corporation (Villupuram) Ltd"
+   ],
+   "routes": 940,
+   "stops": 171,
+   "trips": 3424,
+   "shapes": 1095,
+   "trips_with_shape": 3424,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "TNSTC / SETC public booking timetables (tnstc.in OTRSOnline), built into GTFS by reclaim.city (tnstc_bus)",
+    "url": "https://www.tnstc.in/",
+    "licence": null,
+    "detail": "Unofficial: TNSTC and SETC publish no open GTFS. Trips are the reserved services the public booking site's from/to search returns between 53 hub towns for one weekday (place catalog LoadFromPlaceList, availability SearchService; no auth), one agency per corporation (SETC and the six TNSTC regional corporations). Each trip's towns are its origin (trip code), the hub towns it was searched at (with their times), its via towns and its terminus (start plus journey hours); towns geocoded (built-in gazetteer, else Nominatim) and joined by OSRM's road. Observed times are timepoints; towns between them are interpolated by driving time (timepoint=0). Daily calendar. Schedule only: there is no public live tracking. Only reserved services are on the booking site, not short unreserved town services. Read Nov 2026."
+   },
+   "note": "Unofficial: built from the TNSTC/SETC public booking timetables; stops are towns and bus stands, times between the searched hub towns are estimates (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 472,333 -> 453,666 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 4343099,
+   "sha256": "7365f06a469ae813b43563eff2aec6ad1aeaa475e67a3f555f7981707511885b"
+  },
+  {
+   "id": "hyderabad",
+   "name": "Hyderabad (TGSRTC city, official open data)",
+   "state": "Telangana",
+   "path": "telangana/hyderabad/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/telangana/hyderabad/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/hyderabad.zip",
+   "map": "https://maps.reclaim.city/hyderabad/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Telangana State Road Transport Corporation"
+   ],
+   "routes": 1031,
+   "stops": 5028,
+   "trips": 44892,
+   "shapes": 981,
+   "trips_with_shape": 16691,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260201",
+   "service_end": "20310201",
+   "source": {
+    "name": "TGSRTC buses GTFS, Open Data Telangana (via OpenCity)",
+    "url": "https://data.opencity.in/dataset/hyderabad-bus-stops",
+    "licence": null,
+    "detail": "Official open data: telangana_opendata_gtfs_tgsrtc_08_february_2026.zip, feed valid 1 Feb 2026 to 1 Feb 2031; 1,031 routes, 5,028 stops, 44,892 trips. Route numbers only (no route names in the feed); no shapes. Read 3 Nov 2026."
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes for 16691 of 44892 trips that had none: the map's road-snapped line for the route (1008 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 222,016 -> 188,338 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 12026431,
+   "sha256": "136ce91d0e114f60c2b39d36f6c77d80a37c15f1a85a65eb7d788db0b112e914"
+  },
+  {
+   "id": "hyderabad-india-metro",
+   "name": "Hyderabad Metro (L&T Metro Rail)",
+   "state": "Telangana",
+   "path": "telangana/hyderabad/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/telangana/hyderabad/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/hyderabad-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "L&T Metro Rail (Hyderabad) Limited"
+   ],
+   "routes": 3,
+   "stops": 63,
+   "trips": 2758,
+   "shapes": 6,
+   "trips_with_shape": 2758,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,228 -> 726 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 507730,
+   "sha256": "4a4ed2b3971d9c6ab63d2d851c04da77ba073380847272ce909b4c14d86fa2d8",
+   "realtime": {
+    "service_alerts": "https://metro.reclaim.city/rt/hyderabad/service_alerts.pb",
+    "service_alerts_status": "https://metro.reclaim.city/rt/hyderabad/status.json"
+   }
+  },
+  {
+   "id": "tgsrtc",
+   "name": "TGSRTC (Telangana, statewide)",
+   "state": "Telangana",
+   "path": "telangana/tgsrtc.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/telangana/tgsrtc.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/tgsrtc.zip",
+   "map": "https://maps.reclaim.city/tgsrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Telangana State Road Transport Corporation"
+   ],
+   "routes": 7881,
+   "stops": 14811,
+   "trips": 56977,
+   "shapes": 6589,
+   "trips_with_shape": 56975,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20260901",
+   "service_end": "20310901",
+   "source": {
+    "name": "reclaimchennai/tgsrtc",
+    "url": "https://github.com/reclaimchennai/tgsrtc",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 20 trips: 0 past-midnight times written past 24:00, 12 intermediate times that ran backwards cleared (timepoint=0), 13 departures before their own arrival set to the arrival",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 5,568,409 -> 1,534,112 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 25841270,
+   "sha256": "11b1164914ad1d6480df7911d68a04f05e9e16788ab048547feb38343edc0c9c",
+   "realtime": {
+    "vehicle_positions": "https://maps.reclaim.city/tgsrtc/rt/vehicle_positions.pb",
+    "trip_updates": "https://maps.reclaim.city/tgsrtc/rt/trip_updates.pb",
+    "status": "https://maps.reclaim.city/tgsrtc/rt/status.json"
+   }
+  },
+  {
+   "id": "agra",
+   "name": "Agra",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/agra/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/agra/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/agra.zip",
+   "map": "https://maps.reclaim.city/agra/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "AMCTSL"
+   ],
+   "routes": 44,
+   "stops": 384,
+   "trips": 451,
+   "shapes": 44,
+   "trips_with_shape": 451,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "115 stops served only by those routes moved with them",
+    "12 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 451 of 451 trips that had none: the map's road-snapped line for the route (44 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 19,498 -> 5,502 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/agra/bus.routes_without_timetable.csv",
+   "bytes": 113626,
+   "sha256": "33d829c33e7cc29e9ee1b3cbe4e8e91a028478f23f031376990a58cb6fe45b97"
+  },
+  {
+   "id": "agra-india-metro",
+   "name": "Agra Metro (UPMRC)",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/agra/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/agra/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/agra-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Uttar Pradesh Metro Rail Corporation"
+   ],
+   "routes": 1,
+   "stops": 6,
+   "trips": 22,
+   "shapes": 2,
+   "trips_with_shape": 22,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 94 -> 58 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 4670,
+   "sha256": "d28dec0b86019cf8ce4494a02108431527f51d2606f098036859935478f0f595"
+  },
+  {
+   "id": "ayodhya",
+   "name": "Ayodhya",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/ayodhya/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/ayodhya/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ayodhya.zip",
+   "map": "https://maps.reclaim.city/ayodhya/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "CITY BUS AYODHYA"
+   ],
+   "routes": 10,
+   "stops": 123,
+   "trips": 150,
+   "shapes": 10,
+   "trips_with_shape": 150,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 150 of 150 trips that had none: the map's road-snapped line for the route (10 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,527 -> 1,642 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 38759,
+   "sha256": "f70dcdc6ec55c9b966d82941a0081f990cfe1820199a7f3e6c960dff6dd9fd69"
+  },
+  {
+   "id": "bareilly",
+   "name": "Bareilly",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/bareilly/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/bareilly/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/bareilly.zip",
+   "map": "https://maps.reclaim.city/bareilly/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "BCTSL"
+   ],
+   "routes": 6,
+   "stops": 125,
+   "trips": 70,
+   "shapes": 6,
+   "trips_with_shape": 70,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 70 of 70 trips that had none: the map's road-snapped line for the route (6 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,833 -> 613 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 23053,
+   "sha256": "238041e9995f8ee89b99a75a516429ac2c19fcc85d2a0bec1be1da287c86dc20"
+  },
+  {
+   "id": "ghaziabad",
+   "name": "Ghaziabad",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/ghaziabad/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/ghaziabad/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/ghaziabad.zip",
+   "map": null,
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Ghaziabad City Transport Services Ltd"
+   ],
+   "routes": 32,
+   "stops": 224,
+   "trips": 471,
+   "shapes": 0,
+   "trips_with_shape": 0,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261001",
+   "service_end": "20271001",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 65660,
+   "sha256": "c152a2badba4a07c0b830c492bbdbfb23e898ea7da359f25a049a59857e8e80a"
+  },
+  {
+   "id": "gorakhpur",
+   "name": "Gorakhpur",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/gorakhpur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/gorakhpur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/gorakhpur.zip",
+   "map": "https://maps.reclaim.city/gorakhpur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "GCTSL"
+   ],
+   "routes": 8,
+   "stops": 155,
+   "trips": 60,
+   "shapes": 8,
+   "trips_with_shape": 60,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 60 of 60 trips that had none: the map's road-snapped line for the route (8 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 4,514 -> 1,287 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 32958,
+   "sha256": "12054859a7bb42ca4da95c049700b970de8d7d210237b91c65adbb48345e49ef"
+  },
+  {
+   "id": "jhansi",
+   "name": "Jhansi",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/jhansi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/jhansi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/jhansi.zip",
+   "map": "https://maps.reclaim.city/jhansi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "JCTSL"
+   ],
+   "routes": 21,
+   "stops": 82,
+   "trips": 260,
+   "shapes": 20,
+   "trips_with_shape": 260,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 260 of 260 trips that had none: the map's road-snapped line for the route (21 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 8,968 -> 2,168 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 41972,
+   "sha256": "1de01adfd4f36a597e882528c8e43f138f38eb2d9d7c4612815a6c50bd8e3485"
+  },
+  {
+   "id": "kanpur",
+   "name": "Kanpur",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/kanpur/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/kanpur/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kanpur.zip",
+   "map": "https://maps.reclaim.city/kanpur/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "KCTSL"
+   ],
+   "routes": 30,
+   "stops": 752,
+   "trips": 328,
+   "shapes": 15,
+   "trips_with_shape": 151,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "397 stops served only by those routes moved with them",
+    "81 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 151 of 328 trips that had none: the map's road-snapped line for the route (15 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 3,141 -> 2,747 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/kanpur/bus.routes_without_timetable.csv",
+   "bytes": 167883,
+   "sha256": "da91c5dec9dce243225be1c34f52dbf6355be03fc1a6be573fd1707135199b60"
+  },
+  {
+   "id": "kanpur-india-metro",
+   "name": "Kanpur Metro (UPMRC)",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/kanpur/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/kanpur/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kanpur-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Uttar Pradesh Metro Rail Corporation"
+   ],
+   "routes": 1,
+   "stops": 14,
+   "trips": 26,
+   "shapes": 2,
+   "trips_with_shape": 26,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 262 -> 134 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 7359,
+   "sha256": "98a0b1572758114be58fb8525dea1200ebaa0ca379dbd662217d82ac3fc9f93e"
+  },
+  {
+   "id": "lucknow",
+   "name": "Lucknow",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/lucknow/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/lucknow/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/lucknow.zip",
+   "map": "https://maps.reclaim.city/lucknow/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "DIGITAL BUS",
+    "LCTSL"
+   ],
+   "routes": 32,
+   "stops": 707,
+   "trips": 444,
+   "shapes": 28,
+   "trips_with_shape": 250,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "129 stops served only by those routes moved with them",
+    "32 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 250 of 444 trips that had none: the map's road-snapped line for the route (28 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 6,482 -> 5,650 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/lucknow/bus.routes_without_timetable.csv",
+   "bytes": 186931,
+   "sha256": "f74c0d8082f9ef0207002ccc2dbeae29fcf686d859b7b8c7bcf315978eb2336c"
+  },
+  {
+   "id": "lucknow-india-metro",
+   "name": "Lucknow Metro (UPMRC)",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/lucknow/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/lucknow/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/lucknow-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Uttar Pradesh Metro Rail Corporation"
+   ],
+   "routes": 1,
+   "stops": 21,
+   "trips": 22,
+   "shapes": 2,
+   "trips_with_shape": 22,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 406 -> 192 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 9842,
+   "sha256": "c30d83a281ca15be4e69fc7f1eb3e2de3895e7814847172f7397cab4cac4c5bd"
+  },
+  {
+   "id": "mathura",
+   "name": "Mathura",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/mathura/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/mathura/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/mathura.zip",
+   "map": "https://maps.reclaim.city/mathura/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "AMCTSL"
+   ],
+   "routes": 24,
+   "stops": 220,
+   "trips": 302,
+   "shapes": 24,
+   "trips_with_shape": 302,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "192 stops served only by those routes moved with them",
+    "18 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 302 of 302 trips that had none: the map's road-snapped line for the route (24 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 17,170 -> 4,594 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/mathura/bus.routes_without_timetable.csv",
+   "bytes": 88641,
+   "sha256": "f233acfe7728941437591034508ee89990ddd01ec2e5e2dfca6336f26e10b62d"
+  },
+  {
+   "id": "meerut",
+   "name": "Meerut",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/meerut/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/meerut/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/meerut.zip",
+   "map": null,
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Meerut City Transport Services Ltd"
+   ],
+   "routes": 28,
+   "stops": 260,
+   "trips": 293,
+   "shapes": 0,
+   "trips_with_shape": 0,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261001",
+   "service_end": "20271001",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "192 stops served only by those routes moved with them",
+    "51 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": "uttar-pradesh/meerut/bus.routes_without_timetable.csv",
+   "bytes": 49219,
+   "sha256": "86b103945485631ec63591b86cdab8b1cd4ffea3320e15fa53252c19b75e0091"
+  },
+  {
+   "id": "meerut-india-metro",
+   "name": "Meerut Metro (NCRTC)",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/meerut/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/meerut/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/meerut-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "National Capital Region Transport Corporation"
+   ],
+   "routes": 1,
+   "stops": 12,
+   "trips": 30,
+   "shapes": 2,
+   "trips_with_shape": 30,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 332 -> 146 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 8240,
+   "sha256": "26ba80e9b73bed18829296e88ea9dc8606ecd4ca6e8253280d62c979044fd467"
+  },
+  {
+   "id": "noida",
+   "name": "Noida",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/noida/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/noida/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/noida.zip",
+   "map": null,
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Noida e-bus (Noida Authority / UPSRTC, reported)",
+    "NMRC feeder bus",
+    "UPSRTC Noida region"
+   ],
+   "routes": 24,
+   "stops": 34,
+   "trips": 330,
+   "shapes": 0,
+   "trips_with_shape": 0,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261001",
+   "service_end": "20271001",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "24 stops served only by those routes moved with them",
+    "5 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "calendar.txt added (the build wrote none): the daily service of its sibling NCR feeds",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": "uttar-pradesh/noida/bus.routes_without_timetable.csv",
+   "bytes": 11580,
+   "sha256": "39642bad503891cfe2d24455eab8e650f0b9d7b815241f9d5bc26e18bed2df8c"
+  },
+  {
+   "id": "prayagraj",
+   "name": "Prayagraj",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/prayagraj/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/prayagraj/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/prayagraj.zip",
+   "map": "https://maps.reclaim.city/prayagraj/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "ACTSL"
+   ],
+   "routes": 15,
+   "stops": 238,
+   "trips": 115,
+   "shapes": 15,
+   "trips_with_shape": 115,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "672 stops served only by those routes moved with them",
+    "95 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 115 of 115 trips that had none: the map's road-snapped line for the route (15 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 3,407 -> 2,946 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/prayagraj/bus.routes_without_timetable.csv",
+   "bytes": 66499,
+   "sha256": "1a7e0a901fca8c4d68e2e34705601bb8b4330751cbd0c7f84bc1463729b013c2"
+  },
+  {
+   "id": "upsrtc",
+   "name": "UPSRTC (Uttar Pradesh State Road Transport Corporation, intercity)",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/upsrtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/upsrtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/upsrtc.zip",
+   "map": "https://maps.reclaim.city/upsrtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Uttar Pradesh State Road Transport Corporation"
+   ],
+   "routes": 7230,
+   "stops": 7936,
+   "trips": 50789,
+   "shapes": 6926,
+   "trips_with_shape": 50789,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20271231",
+   "source": {
+    "name": "UPSRTC's Margdarshi tracking backend (margdarshi.upsrtcvlt.com): its line list and route timetables, built into GTFS by reclaim.city (up_bus)",
+    "url": "https://www.upsrtc.com/",
+    "licence": null,
+    "detail": "Unofficial: UPSRTC publishes no open GTFS. Lines, stop patterns and every scheduled trip with per-stop times come from the Margdarshi VLT backend (margdarshi.upsrtcvlt.com: getLineList, getRouteTimetable; no login, Referer + X-Requested-With only). One GTFS route per line's stop pattern; trips are the timetabled vehicle journeys with their published stop times. Stop places are Margdarshi's, with coordinates the running times make impossible dropped and re-placed from OpenStreetMap (up_bus/network.py). Daily calendar. Schedule only; live GPS is a separate feed. Read Nov 2026."
+   },
+   "note": "Unofficial: UPSRTC's own Margdarshi route timetables; daily calendar.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "stop times in 18431 trips: 7 past-midnight times written past 24:00, 99 intermediate times that ran backwards cleared (timepoint=0), 211984 departures before their own arrival set to the arrival",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 839,321 -> 819,084 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 14128525,
+   "sha256": "858ab1da769734a7f40a19a1c13790a163940edbd87288754383482ebbfa0f00"
+  },
+  {
+   "id": "varanasi",
+   "name": "Varanasi",
+   "state": "Uttar Pradesh",
+   "path": "uttar-pradesh/varanasi/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/varanasi/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/varanasi.zip",
+   "map": "https://maps.reclaim.city/varanasi/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "VCTL"
+   ],
+   "routes": 123,
+   "stops": 358,
+   "trips": 688,
+   "shapes": 113,
+   "trips_with_shape": 688,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261102",
+   "service_end": "20271102",
+   "source": {
+    "name": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+    "url": "https://chalo.com/",
+    "licence": null
+   },
+   "note": null,
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "58 stops served only by those routes moved with them",
+    "26 routes with no timetable (one placeholder trip at midnight each) moved to routes_without_timetable.csv",
+    "shapes.txt left out (header only, no rows)",
+    "shapes for 688 of 688 trips that had none: the map's road-snapped line for the route (123 shapes)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 15,728 -> 12,741 shape points"
+   ],
+   "routes_without_timetable": "uttar-pradesh/varanasi/bus.routes_without_timetable.csv",
+   "bytes": 206272,
+   "sha256": "0926d4979d99f87360ec1a06e1e5340dde15e038e255d9b541929e74374b451d"
+  },
+  {
+   "id": "utc",
+   "name": "UTC (Uttarakhand Transport Corporation)",
+   "state": "Uttarakhand",
+   "path": "uttarakhand/utc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttarakhand/utc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/utc.zip",
+   "map": "https://maps.reclaim.city/utc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "Uttarakhand Transport Corporation"
+   ],
+   "routes": 135,
+   "stops": 860,
+   "trips": 730,
+   "shapes": 285,
+   "trips_with_shape": 730,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261127",
+   "service_end": "20270526",
+   "source": {
+    "name": "UTC's public online timetable (utconline.uk.gov.in/timetable.aspx), built into GTFS by reclaim.city (utc_bus)",
+    "url": "https://utconline.uk.gov.in/timetable.aspx",
+    "licence": null,
+    "detail": "Unofficial: UTC publishes no open GTFS. Every origin x destination pair of the timetable's 64 origins and 83 destinations was searched (station page method searchStations, service search by ASP.NET postback; no auth): each service's code and class, departure at the origin, arrival at the destination, and its Show Route stop list. Termini are hand-placed bus stands; other stops are matched to OpenStreetMap places and GeoNames (else Nominatim) along OSRM's road between the termini, ordered and snapped on that road, and joined by OSRM. Stops that could not be placed are left out (about 62% of listed stop calls are kept). Departure and arrival are UTC's (timepoint=1); times between are interpolated by road distance (timepoint=0). Daily calendar. Schedule only: UTC's Track My Bus needs a ticket PNR and a captcha, so there is no open live feed. Read Nov 2026."
+   },
+   "note": "Unofficial: services between the timetable's 83 stations only; stops between the ends are placed by name and timed by distance (timepoint=0).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 283,884 -> 200,257 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 1881894,
+   "sha256": "cc4c550efe72a3bebb6066caa02404ea70e8185dd849f7fc38691f1c704aca8d"
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata (bus, metro, suburban rail, ferry)",
+   "state": "West Bengal",
+   "path": "west-bengal/kolkata/all-modes.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/kolkata/all-modes.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kolkata.zip",
+   "map": "https://maps.reclaim.city/kolkata/",
+   "modes": [
+    "bus",
+    "ferry",
+    "metro",
+    "rail"
+   ],
+   "agencies": [
+    "West Bengal Transport Corporation",
+    "Private route buses (Kolkata)",
+    "Private minibuses (Kolkata)",
+    "Other bus operators (as named in the Chalo app)",
+    "West Bengal Transport Corporation (Calcutta Tramways)",
+    "State transport routes (WBTC / SBSTC / NBSTC, community list)",
+    "Hooghly river ferries",
+    "Indian Railways suburban services (Eastern and South Eastern Railway)",
+    "Metro Railway, Kolkata"
+   ],
+   "routes": 2449,
+   "stops": 9208,
+   "trips": 6646,
+   "shapes": 2577,
+   "trips_with_shape": 6558,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271031",
+   "source": null,
+   "note": "Unofficial (no Kolkata operator publishes GTFS). Trams: the timetables are placeholders and most routes are suspended, so they are listed without times.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "71 stops served only by those routes moved with them",
+    "21 routes with no timetable (placeholder times, tram routes) moved to routes_without_timetable.csv",
+    "shapes for 1064 of 1152 trips that had none: the map's road-snapped line for the route (1064 shapes)",
+    "43 shapes no trip uses left out",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 935,796 -> 498,125 shape points",
+    "feed_info.txt added (none in the source)"
+   ],
+   "routes_without_timetable": "west-bengal/kolkata/all-modes.routes_without_timetable.csv",
+   "bytes": 5596573,
+   "sha256": "c4f14ab0a6da671a1ffb2cf8d26790d8e457b68b7b843af5a4bf276da5215e76"
+  },
+  {
+   "id": "kolkata-ferry",
+   "name": "Kolkata Hooghly ferries",
+   "state": "West Bengal",
+   "path": "west-bengal/kolkata/ferry.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/kolkata/ferry.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kolkata-ferry.zip",
+   "map": null,
+   "modes": [
+    "ferry"
+   ],
+   "agencies": [
+    "Hooghly river ferries"
+   ],
+   "routes": 20,
+   "stops": 30,
+   "trips": 40,
+   "shapes": 40,
+   "trips_with_shape": 40,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "frequencies.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271031",
+   "source": null,
+   "note": "Unofficial: mostly headway-based services (frequencies.txt).",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 460 -> 450 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 7407,
+   "sha256": "c999ada44b63c4abbce57997af8e040183979d172a2dbb48a3514db6116a8b5d"
+  },
+  {
+   "id": "kolkata-india-metro",
+   "name": "Kolkata Metro (Metro Railway, KMRCL)",
+   "state": "West Bengal",
+   "path": "west-bengal/kolkata/metro-india-metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/kolkata/metro-india-metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kolkata-india-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Metro Railway, Kolkata"
+   ],
+   "routes": 5,
+   "stops": 59,
+   "trips": 1669,
+   "shapes": 10,
+   "trips_with_shape": 1669,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "fare_attributes.txt",
+    "fare_rules.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "transfers.txt",
+    "translations.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261207",
+   "service_end": "20271207",
+   "source": {
+    "name": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+    "url": "https://metro.reclaim.city/",
+    "licence": "ODbL (stations and track from OpenStreetMap)"
+   },
+   "note": "Unofficial. Lines whose operator publishes departures have one trip per train; others run on the operator's headways (frequencies.txt, exact_times=0). Fares are token fares between every pair of stations.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 1,196 -> 684 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 176428,
+   "sha256": "3f4abff7285b610453c4fd93515dac2e844cefe5246af442d5f9979491d15615"
+  },
+  {
+   "id": "kolkata-metro",
+   "name": "Kolkata Metro",
+   "state": "West Bengal",
+   "path": "west-bengal/kolkata/metro.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/kolkata/metro.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kolkata-metro.zip",
+   "map": null,
+   "modes": [
+    "metro"
+   ],
+   "agencies": [
+    "Metro Railway, Kolkata"
+   ],
+   "routes": 5,
+   "stops": 55,
+   "trips": 1704,
+   "shapes": 9,
+   "trips_with_shape": 1704,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271031",
+   "source": null,
+   "note": "Unofficial: real first and last trains and headways; times at later stations estimated from distance.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "frequencies.txt left out (header only, no rows)",
+    "1 shapes no trip uses left out"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 195405,
+   "sha256": "d0abac6bbe080dae1bd02a1b0de8ba5655b67f85379f60a23d44eeb294fc4d30"
+  },
+  {
+   "id": "kolkata-suburban",
+   "name": "Kolkata suburban rail (Eastern and South Eastern Railway)",
+   "state": "West Bengal",
+   "path": "west-bengal/kolkata/suburban-rail.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/kolkata/suburban-rail.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/kolkata-suburban.zip",
+   "map": null,
+   "modes": [
+    "rail"
+   ],
+   "agencies": [
+    "Indian Railways suburban services (Eastern and South Eastern Railway)"
+   ],
+   "routes": 25,
+   "stops": 406,
+   "trips": 2460,
+   "shapes": 355,
+   "trips_with_shape": 2460,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261101",
+   "service_end": "20271031",
+   "source": null,
+   "note": "Unofficial: built from the national Indian Railways GTFS.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "frequencies.txt left out (header only, no rows)",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 97,523 -> 20,134 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 397032,
+   "sha256": "a66c0b1958e40da551a82976231551535e7f6fc1f66f7cb213e15598fb4152e6"
+  },
+  {
+   "id": "wbtc",
+   "name": "WBTC (West Bengal Transport Corporation)",
+   "state": "West Bengal",
+   "path": "west-bengal/wbtc/bus.zip",
+   "download": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/west-bengal/wbtc/bus.zip",
+   "mirror": "https://maps.reclaim.city/gtfs/wbtc.zip",
+   "map": "https://maps.reclaim.city/wbtc/",
+   "modes": [
+    "bus"
+   ],
+   "agencies": [
+    "West Bengal Transport Corporation"
+   ],
+   "routes": 50,
+   "stops": 51,
+   "trips": 242,
+   "shapes": 83,
+   "trips_with_shape": 242,
+   "files": [
+    "agency.txt",
+    "calendar.txt",
+    "feed_info.txt",
+    "routes.txt",
+    "shapes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+   ],
+   "service_start": "20261121",
+   "service_end": "20270520",
+   "source": {
+    "name": "WBTC online booking site (wbtconline.in: route list and the departures sold from each boarding point), built into GTFS by reclaim.city (wbtc_bus)",
+    "url": "https://wbtconline.in/",
+    "licence": null,
+    "detail": "Unofficial: WBTC publishes no open GTFS. Every long-distance route on the booking site's route list (58 routes, 50 sold route codes) with its booking points in order; every ordered pair of booking points searched for one travel date, giving each bus's departure from each point it is sold from. Those times are published (timepoint=1); times at other points and the terminus arrival are estimates from OSRM driving time (timepoint=0). Booking points geocoded (built-in gazetteer, else Nominatim) and joined by OSRM's road. WBTC's Kolkata city routes are in the Kolkata feed. Schedule only: no open live positions (WB's bus tracking is inside the login-gated Yatri Sathi app). Read Nov 2026."
+   },
+   "note": "Unofficial: departures by boarding point as sold on wbtconline.in; arrivals and unsold points are estimates (timepoint=0). Long-distance only; city routes are in west-bengal/kolkata.",
+   "changes": [
+    "packaging: files at the zip root, GTFS reference files only",
+    "route lines thinned to within 4 m (scripts/simplify_shapes.py): 20,832 -> 17,277 shape points"
+   ],
+   "routes_without_timetable": null,
+   "bytes": 123474,
+   "sha256": "3922e7b3035520184330eee138e3e468706cf95de8ba051c3f657c1fc6bc75ea"
+  }
+ ]
+}

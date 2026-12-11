@@ -1,0 +1,13 @@
+# ZTransit API Research: Free vs. Paid Provider Comparison
+
+This document records the provider evaluation performed for ZTransit across transit feeds, journey planning, geocoding, map tiles, and weather telemetry.
+
+| Capability | Chosen Free / Open Option | Free Plan Limits | Paid / Commercial Alternative | Why ZTransit Chose This Option |
+| :--- | :--- | :--- | :--- | :--- |
+| **Chennai Static GTFS** | Reclaim Chennai (`mtc.zip`, `chennai-metro.zip`) | Unlimited archive downloads (cached by SHA-256 locally) | Commercial transit aggregators (Transitland Enterprise, Moovit API) | Directly covers Chennai MTC (1,135 routes) & CMRL Metro with `shapes.txt`, `calendar.txt`, and `service_tier` columns. |
+| **Live Bus GPS & TripUpdates** | Reclaim GTFS-Realtime (`vehicle_positions.pb`, `trip_updates.pb`, `vehicles_info.json`) | `max-age=10` edge cache; ~120 req/min on Transit API | Proprietary fleet telematics / Google Transit RT Partner | Only open verified feed delivering ~2,400 live Chennai MTC GPS fixes plus AC/Electric/Low-floor vehicle metadata. |
+| **Journey Planning** | Reclaim Transit API (`/transit/v1/plan`) | ~120 req/min per IP, `max-age=15` cache | Google Routes API ($5–$10 / 1,000 req), Mapbox Matrix, self-hosted OTP cluster | Zero cost, purpose-built for Chennai MTC stop-to-stop transfers, and OpenTripPlanner is out of scope. |
+| **Geocoding** | Local GTFS SQLite -> (Optional Geoapify/LocationIQ) -> OSM Nominatim | Nominatim: 1 req/sec, no autocomplete; Geoapify: 3,000 credits/day free; LocationIQ: 5,000 req/day free | Google Places / Geocoding API ($5 / 1,000 req) | Searching local GTFS stops first resolves 90%+ transit queries at 0 external latency; SQLite cache + 1 req/s limiter keeps Nominatim compliant. |
+| **Map Tiles** | CARTO Voyager (authenticated via `CARTO_API_KEY` server proxy or public ODbL) + Optional MapTiler (`MAPTILER_API_KEY`) | CARTO/OSM fair-use or free API key; MapTiler Free: 100,000 tile loads/month | Mapbox GL ($5 / 1,000 loads), Google Maps JS ($7 / 1,000 loads) | Works out-of-the-box with ODbL attribution and proxies authenticated CARTO (`CARTO_API_KEY`) or MapTiler (`MAPTILER_API_KEY`) tiles server-side without exposing keys to the browser. |
+| **Weather / Rain Advisory** | Open-Meteo Forecast API | 10,000 calls/day free (non-commercial, CC BY 4.0) | OpenWeatherMap One Call ($0.0015/call), Tomorrow.io | No API key required, fast (<1.1s), provides exact Chennai hourly precipitation probability. |
+| **Traffic & Metro Alerts** | Reclaim Chennai Traffic (`/transit/v1/alerts`) + CMRL `service_alerts.pb` | ~120 req/min, `max-age=15–30` | HERE Traffic API, TomTom Traffic API | Provides real Chennai Traffic Police / MTC diversion alerts and fleet-derived hourly road speeds (`km/h`). |
