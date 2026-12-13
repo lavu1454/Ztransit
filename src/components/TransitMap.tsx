@@ -5,10 +5,21 @@ import type {
   JourneyOption,
   LiveVehicle,
   LocationCandidate,
+  ParsedIncidentGeometry,
   RouteDirectionSummary,
   TransitAlert,
 } from '../../shared/types.ts';
 import { useTransit } from '../context/TransitContext.tsx';
+
+export interface MapIncidentOverlay {
+  id: string;
+  place: string;
+  agency?: string;
+  type: string;
+  text: string;
+  parsedGeometry: ParsedIncidentGeometry | null;
+  isReplay?: boolean;
+}
 
 interface MapConfig {
   tileUrl: string;
@@ -26,6 +37,7 @@ interface TransitMapProps {
   selectedStop?: CanonicalStop | null;
   vehicles?: LiveVehicle[];
   alerts?: TransitAlert[];
+  incidentGeometries?: MapIncidentOverlay[];
   showRealtime?: boolean;
   showAlerts?: boolean;
   onSelectStopId?: (stopId: string) => void;
@@ -52,6 +64,7 @@ export function TransitMap({
   selectedStop,
   vehicles = [],
   alerts = [],
+  incidentGeometries = [],
   showRealtime = true,
   showAlerts = true,
   onSelectStopId,
@@ -609,14 +622,52 @@ export function TransitMap({
     };
   }, [vehicles, showRealtime, reduceMotion]);
 
-  // Render Alerts Layer (Red reserved exclusively for disruption/alerts)
+  // Render Alerts & Incident Geometries Layer (Red reserved exclusively for disruption/alerts)
   useEffect(() => {
     const alertLayer = layersRef.current.alerts;
     if (!alertLayer) return;
     alertLayer.clearLayers();
     if (!showAlerts) return;
 
+    const plottedIds = new Set<string>();
+
+    for (const inc of incidentGeometries) {
+      if (!inc.parsedGeometry) continue;
+      plottedIds.add(inc.id);
+      const replayTag = inc.isReplay ? ' · <strong>REPLAY — not live</strong>' : '';
+      const popupHtml = `<div style="font-size:13px;max-width:260px;line-height:1.45">
+        <strong>${escapeHtml(inc.type.replace(/_/g, ' '))}${replayTag}</strong><br/>
+        <em>${escapeHtml(inc.place)}</em><br/>
+        ${escapeHtml(inc.text.slice(0, 220))}${inc.text.length > 220 ? '...' : ''}
+      </div>`;
+
+      for (const line of inc.parsedGeometry.lines) {
+        if (line.length < 2) continue;
+        L.polyline(line, {
+          color: '#B42318',
+          weight: 6,
+          opacity: 0.85,
+          dashArray: '8 5',
+        })
+          .bindPopup(popupHtml)
+          .addTo(alertLayer);
+      }
+
+      for (const [lat, lon] of inc.parsedGeometry.points) {
+        L.circleMarker([lat, lon], {
+          radius: 9,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: '#B42318',
+          fillOpacity: 0.92,
+        })
+          .bindPopup(popupHtml)
+          .addTo(alertLayer);
+      }
+    }
+
     for (const a of alerts) {
+      if (plottedIds.has(a.id)) continue;
       if (a.lat == null || a.lon == null) continue;
       const m = L.circleMarker([a.lat, a.lon], {
         radius: 9,
@@ -633,7 +684,7 @@ export function TransitMap({
       );
       m.addTo(alertLayer);
     }
-  }, [alerts, showAlerts]);
+  }, [alerts, incidentGeometries, showAlerts]);
 
   return (
     <div className="cw-card overflow-hidden">

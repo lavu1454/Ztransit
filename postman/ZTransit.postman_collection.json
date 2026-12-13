@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "a7f23108-6d3c-4e82-9a14-120820260001",
-    "name": "ZTransit Chennai APIs (Upstream + Backend)",
+    "name": "ZTransit Chennai APIs (Upstream + Backend + Incident Monitoring)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -17,7 +17,7 @@
               "script": {
                 "exec": [
                   "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('GTFS populated', () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.stopsCount).to.be.above(3000); pm.expect(j.routesCount).to.be.above(1000); });"
+                  "pm.test('GTFS populated & replay flag exposed', () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.stopsCount).to.be.above(3000); pm.expect(j.routesCount).to.be.above(1000); pm.expect(j).to.have.property('replayEnabled'); });"
                 ]
               }
             }
@@ -336,8 +336,279 @@
       ]
     },
     {
+      "name": "Incident Store, Route Mapping & Journey Monitoring",
+      "item": [
+        {
+          "name": "Incident Feed Freshness (5 Indicators)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/incidents/feed-status?city=chennai" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has 5 freshness indicators & attribution', () => { const j = pm.response.json(); pm.expect(['CURRENT', 'STALE', 'UNAVAILABLE']).to.include(j.feedStatus); pm.expect(j).to.have.property('providerOk'); pm.expect(j).to.have.property('sourceUpdatedTs'); pm.expect(j).to.have.property('providerFetchedTs'); pm.expect(j).to.have.property('lastSuccessfulPollIso'); pm.expect(j.attribution).to.include('Greater Chennai Traffic Police'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Stored Incidents",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/incidents?city=chennai&include_cleared=true&include_events=true&limit=50" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has incidents array & attribution', () => { const j = pm.response.json(); pm.expect(j.incidents).to.be.an('array'); pm.expect(j.attribution).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Route Mapping Coverage Diagnostics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/route-mapping" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has mapping summary & unmappedRoutes', () => { const j = pm.response.json(); pm.expect(j.summary).to.be.an('object'); pm.expect(j.unmappedRoutes).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Re-sync Route Mapping",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/admin/route-mapping/sync" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has mapping summary', () => pm.expect(pm.response.json().summary).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Start Journey Monitoring (Explicit Consent)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"consentAccepted\":true,\"journeyId\":\"{{lastJourneyId}}\",\"isReplay\":false}"
+            },
+            "url": "{{baseUrl}}/api/monitor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test('Returns random token & journey snapshot', () => { pm.expect(j.token).to.be.a('string').and.have.lengthOf(64); pm.expect(j.journey).to.be.an('object'); });",
+                  "pm.environment.set('monitorToken', j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Monitored Journey Impacts",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/monitor/{{monitorToken}}/impacts" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has impacts & feedStatus', () => { const j = pm.response.json(); pm.expect(j.impacts).to.be.an('array'); pm.expect(j.feedStatus).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check Verified Rerouting Alternatives",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/api/monitor/{{monitorToken}}/alternatives"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has verified & rejected lists', () => { const j = pm.response.json(); pm.expect(j.alternatives).to.be.an('array'); pm.expect(j.uncertainAlternatives).to.be.an('array'); pm.expect(j.rejectedReasons).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark Leg Boarded",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"legIndex\":0}" },
+            "url": "{{baseUrl}}/api/monitor/{{monitorToken}}/boarded"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Boarded state updated', () => pm.expect(pm.response.json().ok).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pause Monitoring",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/monitor/{{monitorToken}}/pause" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('State PAUSED', () => pm.expect(pm.response.json().journey.state).to.eql('PAUSED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resume Monitoring",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/monitor/{{monitorToken}}/resume" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Resumed state', () => pm.expect(['ACTIVE', 'PLANNED']).to.include(pm.response.json().journey.state));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Monitored Journey (Hard Delete)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/monitor/{{monitorToken}}" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Deleted', () => pm.expect(pm.response.json().deleted).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Seed Replay Demo Fixtures (ENABLE_REPLAY=true only)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"city\":\"chennai\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[80.2812,13.0628]},\"properties\":{\"id\":\"chennai_x:2131366029582557251\",\"city\":\"chennai\",\"agency\":\"Greater Chennai Traffic Police\",\"type\":\"diversion\",\"place\":\"Victoria Hostel Road (Chepauk)\",\"text\":\"REPLAY sample: Traffic diversion near Chepauk\",\"route_ids\":[\"21G\"]}}]}"
+            },
+            "url": "{{baseUrl}}/api/dev/replay"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 when ENABLE_REPLAY=true or 403 when gated', () => pm.expect([200, 403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Clear Replay Demo Fixtures",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/dev/replay?city=chennai" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 when ENABLE_REPLAY=true or 403 when gated', () => pm.expect([200, 403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Upstream APIs (Verified)",
       "item": [
+        {
+          "name": "Reclaim Traffic v1 Chennai Alerts (Active)",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/traffic/v1/chennai/alerts" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has FeatureCollection & freshness block', () => { const j = pm.response.json(); pm.expect(j.type).to.eql('FeatureCollection'); pm.expect(j.freshness).to.be.an('object'); pm.expect(j.features).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Traffic v1 Chennai Alerts (state=all)",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/traffic/v1/chennai/alerts?state=all" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has features array', () => pm.expect(pm.response.json().features).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reclaim Traffic v1 Chennai Alerts History",
+          "request": { "method": "GET", "url": "{{reclaimApi}}/traffic/v1/chennai/alerts/history?since=2026-07-01&limit=10" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has historical features', () => pm.expect(pm.response.json().features).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "Reclaim GTFS Catalogue",
           "request": { "method": "GET", "url": "{{reclaimMaps}}/gtfs/feeds.json" },
@@ -512,6 +783,41 @@
     {
       "name": "Error Handling Tests (400 / 404)",
       "item": [
+        {
+          "name": "ZTransit Monitor Missing Consent (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"consentAccepted\":false,\"journeyId\":\"{{lastJourneyId}}\"}" },
+            "url": "{{baseUrl}}/api/monitor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Consent error returned', () => pm.expect(pm.response.json().error).to.include('consent'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ZTransit Monitor Bad Token (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/monitor/invalid-token-000/impacts" },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Has error message', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "ZTransit Geocode Missing Query (400)",
           "request": { "method": "GET", "url": "{{baseUrl}}/api/geocode" },

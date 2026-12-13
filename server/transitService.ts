@@ -26,6 +26,7 @@ import {
   parseGtfsTime,
   toServiceDateYmd,
 } from './gtfs.ts';
+import { parseIncidentGeometry } from './incidents.ts';
 import { attachProcessedSummary, fetchUpstream } from './inspector.ts';
 import { fetchCmrlAlerts, getRealtimeSnapshot } from './realtime.ts';
 
@@ -1071,7 +1072,10 @@ export async function getAllAlerts(): Promise<{
   if (reclaimRes.ok && reclaimRes.data?.features) {
     for (const f of reclaimRes.data.features) {
       const p = f.properties || {};
+      const parsedGeom = parseIncidentGeometry(f.geometry);
       const coords = f.geometry?.coordinates;
+      const fallbackLon = coords && coords.length >= 2 ? Number(coords[0]) : null;
+      const fallbackLat = coords && coords.length >= 2 ? Number(coords[1]) : null;
       alerts.push({
         id: String(p.id || randomUUID()),
         source: 'Reclaim Chennai Traffic & MTC Alerts',
@@ -1085,8 +1089,8 @@ export async function getAllAlerts(): Promise<{
         startIso: p.start ? new Date(p.start * 1000).toISOString() : null,
         endIso: p.end ? new Date(p.end * 1000).toISOString() : null,
         sourceUrl: p.source_url || null,
-        lon: coords && coords.length >= 2 ? Number(coords[0]) : null,
-        lat: coords && coords.length >= 2 ? Number(coords[1]) : null,
+        lon: parsedGeom?.centroidLon ?? fallbackLon,
+        lat: parsedGeom?.centroidLat ?? fallbackLat,
         routeIds: Array.isArray(p.route_ids) ? p.route_ids : [],
         dataStatus: 'LIVE',
       });

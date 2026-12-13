@@ -66,6 +66,26 @@ export const COPY: Record<
       motionEnabled: string;
       motionReduced: string;
     };
+    monitor: {
+      consentTitle: string;
+      consentExplain: string;
+      startMonitoring: string;
+      startReplayDemo: string;
+      replayLabel: string;
+      pauseMonitoring: string;
+      resumeMonitoring: string;
+      deleteJourney: string;
+      boardedLeg: string;
+      viewAlternatives: string;
+      keepOriginal: string;
+      dismiss: string;
+      acceptAlternative: string;
+      checkingAlternatives: string;
+      detailsToggle: string;
+      delayUnknown: string;
+      mapRelevantOnly: string;
+      mapAllAlerts: string;
+    };
   }
 > = {
   en: {
@@ -132,6 +152,26 @@ export const COPY: Record<
       motionEnabled: 'Motion on',
       motionReduced: 'Reduced motion',
     },
+    monitor: {
+      consentTitle: 'Monitor this journey for traffic disruptions',
+      consentExplain: 'ZTransit stores only this route, travel window, and a random private token in your browser for up to 24 hours after travel. No name, phone number, or account is stored. Clearing browser storage loses access to this session.',
+      startMonitoring: 'Monitor this journey for disruptions',
+      startReplayDemo: 'Replay Demo Monitor (REPLAY — not live)',
+      replayLabel: 'REPLAY — not live',
+      pauseMonitoring: 'Pause monitoring',
+      resumeMonitoring: 'Resume monitoring',
+      deleteJourney: 'Delete journey',
+      boardedLeg: "I've boarded",
+      viewAlternatives: 'View alternatives',
+      keepOriginal: 'Keep original',
+      dismiss: 'Dismiss',
+      acceptAlternative: 'Accept alternative',
+      checkingAlternatives: 'Checking candidate alternatives against reported incidents...',
+      detailsToggle: 'Freshness & evidence details',
+      delayUnknown: 'Delay: unknown',
+      mapRelevantOnly: 'Relevant alerts only',
+      mapAllAlerts: 'All Chennai alerts',
+    },
   },
   ta: {
     nav: {
@@ -196,6 +236,26 @@ export const COPY: Record<
       darkTheme: 'இருள்',
       motionEnabled: 'அசைவு இயக்கத்தில்',
       motionReduced: 'குறைந்த அசைவு',
+    },
+    monitor: {
+      consentTitle: 'போக்குவரத்து இடையூறுகளுக்காக இந்தப் பயணத்தைக் கண்காணிக்கவும்',
+      consentExplain: 'பயண விவரமும் ஒரு தனிப்பட்ட குறியீடும் மட்டுமே 24 மணி நேரத்திற்கு சேமிக்கப்படும். பெயர் அல்லது தொலைபேசி எண் சேமிக்கப்படாது.',
+      startMonitoring: 'இடையூறுகளுக்குப் பயணத்தைக் கண்காணிக்கவும்',
+      startReplayDemo: 'மறுபதிவு சோதனை (REPLAY — நேரலை அல்ல)',
+      replayLabel: 'REPLAY — நேரலை அல்ல',
+      pauseMonitoring: 'கண்காணிப்பை இடைநிறுத்து',
+      resumeMonitoring: 'கண்காணிப்பைத் தொடர்க',
+      deleteJourney: 'பயணத்தை நீக்கு',
+      boardedLeg: 'ஏறிவிட்டேன்',
+      viewAlternatives: 'மாற்று வழிகள் பார்க்க',
+      keepOriginal: 'முந்தைய வழியே தொடர்க',
+      dismiss: 'மறை',
+      acceptAlternative: 'இந்த மாற்றை ஏற்றுக்கொள்',
+      checkingAlternatives: 'பதிவான இடையூறுகளுக்கு எதிராக மாற்று வழிகளைச் சரிபார்க்கிறது...',
+      detailsToggle: 'தரவு புதுப்பிப்பு மற்றும் சான்று விவரங்கள்',
+      delayUnknown: 'தாமதம்: தெரியவில்லை',
+      mapRelevantOnly: 'பயண எச்சரிக்கைகள் மட்டும்',
+      mapAllAlerts: 'அனைத்து சென்னை எச்சரிக்கைகள்',
     },
   },
 };

@@ -5,14 +5,73 @@ import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import type { LocationCandidate, LiveVehicle } from './shared/types.ts';
 import { getDb } from './server/db.ts';
+import { isReplayEnabled } from './server/env.ts';
 import {
   CHENNAI_GTFS_FEEDS,
   ensureAllChennaiFeedsIngested,
   getActiveFeedVersions,
   ingestGtfsFeedIfNeeded,
 } from './server/gtfs.ts';
+import {
+  clearReplayIncidents,
+  DEFAULT_TRAFFIC_CITY,
+  getIncidentFeedStatus,
+  ingestTrafficAlertsPoll,
+  listIncidentEvents,
+  listStoredIncidents,
+  REPLAY_TRAFFIC_PROVIDER,
+  startIncidentPoller,
+  stopIncidentPoller,
+  TRAFFIC_ATTRIBUTION,
+} from './server/incidents.ts';
 import { getInspectorLogs, listDataSources, seedDataSourceRegistry } from './server/inspector.ts';
+import {
+  getBusDeviationsStatus,
+  listActiveBusDeviations,
+  pollBusDeviationsOnce,
+  startBusDeviationMonitor,
+  stopBusDeviationMonitor,
+} from './server/busDeviations.ts';
+import { buildCoverageMatrix } from './server/coverage.ts';
+import {
+  createMonitoredJourney,
+  DEFAULT_MONITOR_ATTRIBUTION,
+  deleteMonitoredJourneyByToken,
+  dismissAssessmentByToken,
+  getMonitoredJourneyByToken,
+  getMonitoredJourneySnapshotByToken,
+  parseIstDateTimeToUnix,
+  registerMonitoringIncidentHooks,
+  registerSnapshotMultiSourceVerifier,
+  subscribeJourneyStream,
+  updateMonitoredJourneyControl,
+} from './server/monitoring.ts';
+import {
+  buildNormalizedSignals,
+  verifyItineraryConditions,
+} from './server/multiSource.ts';
 import { getRealtimeSnapshot, getRouteReliabilityFromObservations } from './server/realtime.ts';
+import {
+  acceptMonitoredAlternative,
+  generateAndVerifyAlternatives,
+} from './server/rerouting.ts';
+import {
+  getRouteMappingReport,
+  syncRouteMappingFromStoredIncidents,
+} from './server/routeMapping.ts';
+import {
+  fetchTrafficNear,
+  getOverpassStatus,
+  getRoadSpeedsStatus,
+  listOverpassConstructionWays,
+  listRoadSpeedAnomalies,
+  pollOverpassConstructionOnce,
+  pollTrafficSpeedsOnce,
+  startOverpassPoller,
+  startTrafficSpeedsPoller,
+  stopOverpassPoller,
+  stopTrafficSpeedsPoller,
+} from './server/trafficSpeeds.ts';
 import {
   geocodeOrResolveLocation,
   getAllAlerts,
@@ -32,11 +91,29 @@ const PORT = Number(process.env.PORT || 3000);
 async function bootstrap() {
   getDb();
   seedDataSourceRegistry();
+  registerMonitoringIncidentHooks();
+  registerSnapshotMultiSourceVerifier((journey, nowSec) =>
+    verifyItineraryConditions({
+      option: journey.itinerary,
+      serviceDate: journey.serviceDate,
+      plannedDepartureTs: journey.plannedDepartureTs,
+      isReplay: journey.isReplay,
+      nowSec,
+      rtStatus: getBusDeviationsStatus().status,
+    })
+  );
+  startIncidentPoller();
+  startTrafficSpeedsPoller();
+  startOverpassPoller();
 
   let gtfsReady = false;
   const gtfsReadyPromise = ensureAllChennaiFeedsIngested()
     .then((feeds) => {
       gtfsReady = feeds.length > 0;
+      if (gtfsReady) {
+        syncRouteMappingFromStoredIncidents();
+        startBusDeviationMonitor();
+      }
     })
     .catch((err) => {
       console.error('[ZTransit] Initial GTFS ingestion warning:', err);
@@ -62,6 +139,7 @@ async function bootstrap() {
       feedsCount: feeds.length,
       stopsCount: stopCount,
       routesCount: routeCount,
+      replayEnabled: isReplayEnabled(),
     });
   });
 
@@ -307,13 +385,36 @@ async function bootstrap() {
     }
 
     try {
-      const plan = await planJourney({
-        from: { ...body.from, lat: Number(body.from.lat), lon: Number(body.from.lon) },
-        to: { ...body.to, lat: Number(body.to.lat), lon: Number(body.to.lon) },
-        date: body.date,
-        time: body.time,
+      const [plan, rtSnap] = await Promise.all([
+        planJourney({
+          from: { ...body.from, lat: Number(body.from.lat), lon: Number(body.from.lon) },
+          to: { ...body.to, lat: Number(body.to.lat), lon: Number(body.to.lon) },
+          date: body.date,
+          time: body.time,
+        }),
+        getRealtimeSnapshot(false).catch(() => ({ feedStatus: 'UNAVAILABLE' as const })),
+      ]);
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      const verifiedOptions = plan.options.map((opt) => {
+        const depTs = parseIstDateTimeToUnix(plan.serviceDate, opt.leaveTime || plan.requestedTime);
+        return {
+          ...opt,
+          routeVerification: verifyItineraryConditions({
+            option: opt,
+            serviceDate: plan.serviceDate,
+            plannedDepartureTs: depTs,
+            isReplay: false,
+            nowSec,
+            rtStatus: rtSnap.feedStatus,
+          }),
+        };
       });
-      res.json(plan);
+
+      res.json({
+        ...plan,
+        options: verifiedOptions,
+      });
     } catch (err) {
       res.status(503).json({
         error: err instanceof Error ? err.message : 'Journey planning failed',
@@ -464,7 +565,522 @@ async function bootstrap() {
     res.json(features);
   });
 
-  // 9. Mandatory API Inspector Endpoint (§15)
+  // 9. Phase 1 Traffic Incident Store, Feed Status & Gated Replay
+  app.get('/api/incidents/feed-status', (req, res) => {
+    const city =
+      typeof req.query.city === 'string' && req.query.city.trim()
+        ? req.query.city.trim().toLowerCase()
+        : DEFAULT_TRAFFIC_CITY;
+    res.json(getIncidentFeedStatus(city));
+  });
+
+  app.get('/api/incidents', (req, res) => {
+    const city =
+      typeof req.query.city === 'string' && req.query.city.trim()
+        ? req.query.city.trim().toLowerCase()
+        : DEFAULT_TRAFFIC_CITY;
+    const state = typeof req.query.state === 'string' ? req.query.state : undefined;
+    const type = typeof req.query.type === 'string' ? req.query.type : undefined;
+    const bbox = typeof req.query.bbox === 'string' ? req.query.bbox : undefined;
+    const includeCleared = req.query.include_cleared === 'true';
+    const includeReplay = req.query.include_replay === 'true' && isReplayEnabled();
+    const includeEvents = req.query.include_events === 'true';
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : 100;
+
+    const incidents = listStoredIncidents({
+      city,
+      state,
+      type,
+      bbox,
+      includeCleared,
+      includeReplay,
+      limit: Number.isFinite(limit) ? limit : 100,
+    });
+
+    const payload = includeEvents
+      ? incidents.map((inc) => ({
+          ...inc,
+          events: listIncidentEvents(inc.id),
+        }))
+      : incidents;
+
+    res.json({
+      city,
+      count: incidents.length,
+      feedStatus: getIncidentFeedStatus(city),
+      attribution: TRAFFIC_ATTRIBUTION,
+      incidents: payload,
+    });
+  });
+
+  app.post('/api/dev/replay', (req, res) => {
+    if (!isReplayEnabled()) {
+      res.status(403).json({
+        error: 'Replay mode is disabled in production unless ENABLE_REPLAY=true is explicitly configured',
+      });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      city?: string;
+      clearMissedPolls?: number;
+      type?: string;
+      freshness?: { ok?: boolean; source_updated?: number | null; fetched?: number | null };
+      features?: unknown[];
+      payload?: unknown;
+    };
+
+    const city =
+      typeof body.city === 'string' && body.city.trim()
+        ? body.city.trim().toLowerCase()
+        : DEFAULT_TRAFFIC_CITY;
+    const clearMissedPolls =
+      typeof body.clearMissedPolls === 'number' && Number.isFinite(body.clearMissedPolls)
+        ? body.clearMissedPolls
+        : undefined;
+
+    let rawPayload: unknown = body.payload ?? body;
+    if (
+      rawPayload &&
+      typeof rawPayload === 'object' &&
+      !Array.isArray(rawPayload) &&
+      (rawPayload as { type?: unknown }).type !== 'FeatureCollection' &&
+      Array.isArray((rawPayload as { features?: unknown[] }).features)
+    ) {
+      const nowSec = Math.floor(Date.now() / 1000);
+      rawPayload = {
+        type: 'FeatureCollection',
+        city,
+        freshness: body.freshness && typeof body.freshness.ok === 'boolean'
+          ? body.freshness
+          : { ok: true, source_updated: nowSec, fetched: nowSec },
+        features: (rawPayload as { features: unknown[] }).features,
+      };
+    }
+
+    const summary = ingestTrafficAlertsPoll({
+      provider: REPLAY_TRAFFIC_PROVIDER,
+      city,
+      endpoint: '/api/dev/replay',
+      httpStatus: 200,
+      fetchOk: true,
+      rawPayload,
+      isReplay: true,
+      clearMissedPolls,
+    });
+
+    if (!summary.pollOk) {
+      res.status(400).json({
+        ok: false,
+        error: summary.error || 'Invalid replay FeatureCollection payload',
+      });
+      return;
+    }
+
+    const replayIncidents = listStoredIncidents({
+      city,
+      includeCleared: true,
+      includeReplay: true,
+      limit: 200,
+    }).filter((inc) => inc.isReplay);
+
+    res.json({
+      ok: true,
+      isReplay: true,
+      replayLabel: 'REPLAY — not live',
+      city,
+      summary,
+      incidents: replayIncidents,
+    });
+  });
+
+  app.delete('/api/dev/replay', (req, res) => {
+    if (!isReplayEnabled()) {
+      res.status(403).json({
+        error: 'Replay mode is disabled in production unless ENABLE_REPLAY=true is explicitly configured',
+      });
+      return;
+    }
+    const city =
+      typeof req.query.city === 'string' && req.query.city.trim()
+        ? req.query.city.trim().toLowerCase()
+        : undefined;
+    const deleted = clearReplayIncidents(city);
+    res.json({ ok: true, deleted });
+  });
+
+  // 10. Phase 2 Route Mapping Diagnostics
+  app.get('/api/admin/route-mapping', async (_req, res) => {
+    await gtfsReadyPromise;
+    res.json(getRouteMappingReport());
+  });
+
+  app.post('/api/admin/route-mapping/sync', async (_req, res) => {
+    await gtfsReadyPromise;
+    res.json(syncRouteMappingFromStoredIncidents());
+  });
+
+  // 11. Phase 3 Journey Monitoring, Privacy & Impact Matcher
+  app.post('/api/monitor', async (req, res) => {
+    await gtfsReadyPromise;
+    const body = (req.body || {}) as {
+      consentAccepted?: boolean;
+      origin?: LocationCandidate;
+      destination?: LocationCandidate;
+      option?: import('./shared/types.ts').JourneyOption;
+      journeyId?: string;
+      serviceDate?: string;
+      isReplay?: boolean;
+    };
+
+    if (body.consentAccepted !== true) {
+      res.status(400).json({
+        error: 'Explicit passenger consent (consentAccepted: true) is required before monitoring a journey',
+      });
+      return;
+    }
+
+    const isReplay = Boolean(body.isReplay);
+    if (isReplay && !isReplayEnabled()) {
+      res.status(403).json({
+        error: 'Replay monitoring is disabled in production unless ENABLE_REPLAY=true is configured',
+      });
+      return;
+    }
+
+    let origin = body.origin;
+    let destination = body.destination;
+    let option = body.option;
+    let serviceDate = body.serviceDate;
+
+    if (!option && typeof body.journeyId === 'string' && body.journeyId.trim()) {
+      const stored = getJourneyOptionById(body.journeyId.trim());
+      if (stored.option) {
+        option = stored.option;
+        origin = origin || stored.origin;
+        destination = destination || stored.destination;
+        serviceDate = serviceDate || stored.serviceDate;
+      }
+    }
+
+    if (
+      !option ||
+      !Array.isArray(option.legs) ||
+      !origin ||
+      !destination ||
+      !Number.isFinite(Number(origin.lat)) ||
+      !Number.isFinite(Number(origin.lon)) ||
+      !Number.isFinite(Number(destination.lat)) ||
+      !Number.isFinite(Number(destination.lon))
+    ) {
+      res.status(400).json({
+        error: 'Valid origin, destination, and itinerary option (or journeyId) are required',
+      });
+      return;
+    }
+
+    const resolvedDate =
+      typeof serviceDate === 'string' && serviceDate.trim()
+        ? serviceDate.trim()
+        : new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          }).format(new Date());
+
+    try {
+      const { token, snapshot } = createMonitoredJourney({
+        origin,
+        destination,
+        option,
+        serviceDate: resolvedDate,
+        consentAccepted: true,
+        isReplay,
+      });
+      res.status(201).json({
+        token,
+        attribution: DEFAULT_MONITOR_ATTRIBUTION,
+        ...snapshot,
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to start journey monitoring',
+      });
+    }
+  });
+
+  app.get('/api/monitor/:token', async (req, res) => {
+    await gtfsReadyPromise;
+    const snap = getMonitoredJourneySnapshotByToken(req.params.token);
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({
+      attribution: DEFAULT_MONITOR_ATTRIBUTION,
+      ...snap,
+    });
+  });
+
+  app.delete('/api/monitor/:token', (req, res) => {
+    const deleted = deleteMonitoredJourneyByToken(req.params.token);
+    if (!deleted) {
+      res.status(404).json({ error: 'Monitored journey not found or already deleted' });
+      return;
+    }
+    res.json({ ok: true, deleted: true });
+  });
+
+  app.post('/api/monitor/:token/boarded', (req, res) => {
+    const body = (req.body || {}) as { legIndex?: number; lat?: number; lon?: number };
+    const snap = updateMonitoredJourneyControl(req.params.token, 'boarded', {
+      legIndex: typeof body.legIndex === 'number' ? body.legIndex : undefined,
+      lat: typeof body.lat === 'number' ? body.lat : undefined,
+      lon: typeof body.lon === 'number' ? body.lon : undefined,
+    });
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({ ok: true, ...snap });
+  });
+
+  app.post('/api/monitor/:token/pause', (req, res) => {
+    const snap = updateMonitoredJourneyControl(req.params.token, 'pause');
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({ ok: true, ...snap });
+  });
+
+  app.post('/api/monitor/:token/resume', (req, res) => {
+    const snap = updateMonitoredJourneyControl(req.params.token, 'resume');
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({ ok: true, ...snap });
+  });
+
+  app.post('/api/monitor/:token/cancel', (req, res) => {
+    const snap = updateMonitoredJourneyControl(req.params.token, 'cancel');
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({ ok: true, ...snap });
+  });
+
+  app.post('/api/monitor/:token/dismiss', (req, res) => {
+    const body = (req.body || {}) as { assessmentId?: string };
+    const snap = dismissAssessmentByToken(
+      req.params.token,
+      typeof body.assessmentId === 'string' ? body.assessmentId : undefined
+    );
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({ ok: true, ...snap });
+  });
+
+  app.get('/api/monitor/:token/impacts', async (req, res) => {
+    await gtfsReadyPromise;
+    const snap = getMonitoredJourneySnapshotByToken(req.params.token);
+    if (!snap) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    const passengerImpacts = snap.impacts.filter((im) => im.confidence !== 'LOW');
+    res.json({
+      journey: snap.journey,
+      feedStatus: snap.feedStatus,
+      activeAlertCount: snap.activeAlertCount,
+      highestConfidence: snap.highestConfidence,
+      consolidatedBanner: snap.consolidatedBanner,
+      impacts: passengerImpacts,
+      lowConfidenceDiagnosticsCount: snap.impacts.length - passengerImpacts.length,
+      attribution: DEFAULT_MONITOR_ATTRIBUTION,
+    });
+  });
+
+  app.post('/api/monitor/:token/alternatives', async (req, res) => {
+    await gtfsReadyPromise;
+    const body = (req.body || {}) as { lat?: number; lon?: number };
+    const result = await generateAndVerifyAlternatives(req.params.token, {
+      userLat: typeof body.lat === 'number' ? body.lat : undefined,
+      userLon: typeof body.lon === 'number' ? body.lon : undefined,
+    });
+    if (!result) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.json({
+      ...result,
+      attribution: DEFAULT_MONITOR_ATTRIBUTION,
+    });
+  });
+
+  app.post('/api/monitor/:token/accept', async (req, res) => {
+    await gtfsReadyPromise;
+    const body = (req.body || {}) as {
+      option?: import('./shared/types.ts').JourneyOption;
+    };
+    if (!body.option || !Array.isArray(body.option.legs)) {
+      res.status(400).json({ error: 'Valid alternative option object is required to accept' });
+      return;
+    }
+    const result = acceptMonitoredAlternative(req.params.token, body.option);
+    if (!result) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+    res.status(201).json({
+      ok: true,
+      token: result.token,
+      previousJourneyId: result.previousJourneyId,
+      attribution: DEFAULT_MONITOR_ATTRIBUTION,
+      ...result.snapshot,
+    });
+  });
+
+  app.get('/api/monitor/:token/stream', async (req, res) => {
+    await gtfsReadyPromise;
+    const rawToken = req.params.token;
+    const journey = getMonitoredJourneyByToken(rawToken);
+    if (!journey) {
+      res.status(404).json({ error: 'Monitored journey not found or expired' });
+      return;
+    }
+
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders?.();
+
+    const snap = getMonitoredJourneySnapshotByToken(rawToken);
+    const connectedPayload = {
+      type: 'connected',
+      journeyId: journey.id,
+      at: new Date().toISOString(),
+      data: snap,
+    };
+    res.write(`event: connected\ndata: ${JSON.stringify(connectedPayload)}\n\n`);
+
+    const unsubscribe = subscribeJourneyStream(journey.id, (evt) => {
+      if (res.writableEnded) return;
+      res.write(`event: ${evt.type}\ndata: ${JSON.stringify(evt)}\n\n`);
+    });
+
+    const heartbeat = setInterval(() => {
+      if (res.writableEnded) return;
+      res.write(`: heartbeat ${Date.now()}\n\n`);
+    }, 25_000);
+    heartbeat.unref?.();
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      unsubscribe();
+      if (!res.writableEnded) {
+        res.end();
+      }
+    });
+  });
+
+  // 12. Multi-Source Road Speeds, Bus GPS Deviations, Overpass Construction & Coverage Matrix
+  app.get('/api/traffic/speeds', async (req, res) => {
+    if (req.query.force === 'true') {
+      await pollTrafficSpeedsOnce({ force: true });
+    }
+    const severity =
+      req.query.severity === 'SEVERE' || req.query.severity === 'MODERATE'
+        ? req.query.severity
+        : undefined;
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : 250;
+    const status = getRoadSpeedsStatus();
+    const anomalies = listRoadSpeedAnomalies({
+      severity,
+      limit: Number.isFinite(limit) ? limit : 250,
+    });
+    res.json({
+      status,
+      anomaliesCount: anomalies.length,
+      anomalies,
+    });
+  });
+
+  app.get('/api/traffic/near', async (req, res) => {
+    const lat = Number(req.query.lat);
+    const lon = Number(req.query.lon);
+    const radius = req.query.radius !== undefined ? Number(req.query.radius) : 1200;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      res.status(400).json({ error: 'Valid numeric lat and lon query parameters are required' });
+      return;
+    }
+    const result = await fetchTrafficNear(lat, lon, Number.isFinite(radius) ? radius : 1200);
+    if (!result.ok) {
+      res.status(503).json({
+        ok: false,
+        error: result.error || 'Upstream /traffic/v1/near unavailable',
+      });
+      return;
+    }
+    res.json(result.data);
+  });
+
+  app.get('/api/deviations', async (req, res) => {
+    await gtfsReadyPromise;
+    if (req.query.force === 'true') {
+      await pollBusDeviationsOnce();
+    }
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : 100;
+    res.json({
+      status: getBusDeviationsStatus(),
+      deviations: listActiveBusDeviations(Number.isFinite(limit) ? limit : 100),
+    });
+  });
+
+  app.get('/api/construction', async (req, res) => {
+    if (req.query.force === 'true') {
+      await pollOverpassConstructionOnce({ force: true });
+    }
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : 200;
+    res.json({
+      status: getOverpassStatus(),
+      ways: listOverpassConstructionWays(Number.isFinite(limit) ? limit : 200),
+    });
+  });
+
+  app.get('/api/disruptions', async (req, res) => {
+    await gtfsReadyPromise;
+    const includeReplay = req.query.include_replay === 'true' && isReplayEnabled();
+    const { alerts } = await getAllAlerts().catch(() => ({ alerts: [] }));
+    const cmrlAlerts = alerts.filter((a) => a.agency === 'CMRL');
+    const signals = buildNormalizedSignals({
+      includeReplay,
+      cmrlAlerts,
+    });
+    res.json({
+      generatedAtIso: new Date().toISOString(),
+      feedStatus: getIncidentFeedStatus(DEFAULT_TRAFFIC_CITY),
+      speedsStatus: getRoadSpeedsStatus(),
+      deviationsStatus: getBusDeviationsStatus(),
+      overpassStatus: getOverpassStatus(),
+      count: signals.length,
+      signals,
+    });
+  });
+
+  app.get('/api/coverage', async (_req, res) => {
+    await gtfsReadyPromise;
+    const matrix = await buildCoverageMatrix();
+    res.json(matrix);
+  });
+
+  // 13. Mandatory API Inspector Endpoint (§15)
   app.get('/api/inspector/logs', (req, res) => {
     const feature = typeof req.query.feature === 'string' ? req.query.feature : 'all';
     res.json({
@@ -475,6 +1091,20 @@ async function bootstrap() {
 
   app.all('/api/*', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found' });
+  });
+
+  app.get('/download-recovery', (_req, res) => {
+    const filePath = path.resolve(process.cwd(), 'ZTransit_Complete_Recovery.zip');
+    if (fs.existsSync(filePath)) {
+      res.download(filePath, 'ZTransit_Complete_Recovery.zip', (err) => {
+        if (err && !res.headersSent) {
+          console.error('[ZTransit] Download error:', err);
+          res.status(500).send('Error downloading recovery archive');
+        }
+      });
+    } else {
+      res.status(404).send('Recovery archive not found');
+    }
   });
 
   // Vite / Static frontend serving
@@ -497,6 +1127,20 @@ async function bootstrap() {
     }
   }
 
+  app.get('/download-recovery', (_req, res) => {
+    const filePath = path.resolve(process.cwd(), 'ZTransit_Complete_Recovery.zip');
+    if (fs.existsSync(filePath)) {
+      res.download(filePath, 'ZTransit_Complete_Recovery.zip', (err) => {
+        if (err && !res.headersSent) {
+          console.error('[ZTransit] Download error:', err);
+          res.status(500).send('Error downloading recovery archive');
+        }
+      });
+    } else {
+      res.status(404).send('Recovery archive not found');
+    }
+  });
+
   const httpServer = app.listen(PORT, '0.0.0.0', () => {
     console.log(`[ZTransit] Server listening on http://0.0.0.0:${PORT}`);
   });
@@ -504,6 +1148,20 @@ async function bootstrap() {
     console.error('[ZTransit] HTTP server error:', err);
   });
 }
+
+process.once('SIGTERM', () => {
+  stopIncidentPoller();
+  stopTrafficSpeedsPoller();
+  stopOverpassPoller();
+  stopBusDeviationMonitor();
+});
+
+process.once('SIGINT', () => {
+  stopIncidentPoller();
+  stopTrafficSpeedsPoller();
+  stopOverpassPoller();
+  stopBusDeviationMonitor();
+});
 
 process.on('unhandledRejection', (err) => {
   console.error('[ZTransit] Unhandled promise rejection:', err);

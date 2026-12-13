@@ -20,16 +20,19 @@ import { useId, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type {
   CanonicalStop,
+  ImpactAssessmentRecord,
   JourneyLeg,
   JourneyPlanResponse,
   LiveVehicle,
+  StoredIncidentRecord,
   TrafficSpeedSummary,
   TransitAlert,
   WeatherAdvisory,
 } from '../../shared/types.ts';
 import { StatusBadge } from '../components/DataStatusLabel.tsx';
+import { JourneyMonitorPanel } from '../components/JourneyMonitorPanel.tsx';
 import { LocationSearchInput } from '../components/LocationSearchInput.tsx';
-import { TransitMap } from '../components/TransitMap.tsx';
+import { type MapIncidentOverlay, TransitMap } from '../components/TransitMap.tsx';
 import { useTransit } from '../context/TransitContext.tsx';
 import { COPY } from '../i18n.ts';
 
@@ -91,6 +94,9 @@ export function PlannerPage() {
   const [rtStatusMessage, setRtStatusMessage] = useState<string>('');
   const [journeyAlerts, setJourneyAlerts] = useState<TransitAlert[]>([]);
   const [allAlerts, setAllAlerts] = useState<TransitAlert[]>([]);
+  const [storedIncidents, setStoredIncidents] = useState<StoredIncidentRecord[]>([]);
+  const [monitoredImpacts, setMonitoredImpacts] = useState<ImpactAssessmentRecord[]>([]);
+  const [showAllMapAlerts, setShowAllMapAlerts] = useState(false);
   const [weather, setWeather] = useState<WeatherAdvisory | null>(null);
   const [traffic, setTraffic] = useState<TrafficSpeedSummary | null>(null);
   const [followOpen, setFollowOpen] = useState(false);
@@ -98,7 +104,7 @@ export function PlannerPage() {
   const [selectedMapVehicle, setSelectedMapVehicle] = useState<LiveVehicle | null>(null);
   const [swapPulse, setSwapPulse] = useState(false);
 
-  // Load current Chennai weather & traffic speeds + active alerts on mount
+  // Load current Chennai weather & traffic speeds + active alerts + stored incident geometries on mount
   useEffect(() => {
     fetch('/api/weather')
       .then((r) => r.json())
@@ -110,6 +116,13 @@ export function PlannerPage() {
       .then((data: { alerts: TransitAlert[]; speeds: TrafficSpeedSummary }) => {
         setAllAlerts(data.alerts || []);
         setTraffic(data.speeds || null);
+      })
+      .catch(() => null);
+
+    fetch('/api/incidents?include_replay=true')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { incidents?: StoredIncidentRecord[] } | null) => {
+        if (data?.incidents) setStoredIncidents(data.incidents);
       })
       .catch(() => null);
   }, []);
@@ -273,6 +286,33 @@ export function PlannerPage() {
 
   const liveVehicleCount = visibleVehicles.filter((v) => v.status === 'LIVE').length;
   const staleVehicleCount = visibleVehicles.filter((v) => v.status === 'STALE').length;
+
+  const monitoredIncidentIds = new Set(
+    monitoredImpacts.filter((m) => m.confidence !== 'LOW').map((m) => m.incidentId)
+  );
+  const relevantAlertIds = new Set(journeyAlerts.map((a) => a.id));
+
+  const mapAlerts =
+    selectedJourney && !showAllMapAlerts
+      ? journeyAlerts
+      : allAlerts;
+
+  const mapIncidentGeometries: MapIncidentOverlay[] = (
+    selectedJourney && !showAllMapAlerts
+      ? storedIncidents.filter(
+          (inc) =>
+            monitoredIncidentIds.has(inc.id) || relevantAlertIds.has(inc.providerIncidentId)
+        )
+      : storedIncidents.filter((inc) => !inc.isReplay || monitoredIncidentIds.has(inc.id))
+  ).map((inc) => ({
+    id: inc.providerIncidentId,
+    place: inc.place,
+    agency: inc.agency,
+    type: inc.type,
+    text: inc.text,
+    parsedGeometry: inc.parsedGeometry,
+    isReplay: inc.isReplay,
+  }));
 
   return (
     <div className="space-y-4">
@@ -559,6 +599,40 @@ export function PlannerPage() {
               )}
             </section>
           )}
+
+          {/* Journey Disruption Monitor & Alternative Verification (§4.5–4.10) */}
+          <JourneyMonitorPanel
+            origin={origin}
+            destination={destination}
+            selectedJourney={selectedJourney}
+            serviceDate={serviceDate}
+            lang={lang}
+            onMonitorAlertsChange={(impacts) => {
+              setMonitoredImpacts(impacts);
+              if (
+                impacts.some((im) => !storedIncidents.some((inc) => inc.id === im.incidentId))
+              ) {
+                fetch('/api/incidents?include_replay=true')
+                  .then((r) => (r.ok ? r.json() : null))
+                  .then((data: { incidents?: StoredIncidentRecord[] } | null) => {
+                    if (data?.incidents) setStoredIncidents(data.incidents);
+                  })
+                  .catch(() => null);
+              }
+            }}
+            onAcceptedAlternative={(newOption) => {
+              setSelectedJourney(newOption);
+              if (journeyPlan) {
+                const exists = journeyPlan.options.some((o) => o.journeyId === newOption.journeyId);
+                if (!exists) {
+                  setJourneyPlan({
+                    ...journeyPlan,
+                    options: [newOption, ...journeyPlan.options],
+                  });
+                }
+              }
+            }}
+          />
 
           {/* Journey Results */}
           {planning ? (
@@ -996,6 +1070,22 @@ export function PlannerPage() {
               >
                 {t.common.lowFloorOnly}
               </button>
+
+              {selectedJourney ? (
+                <button
+                  type="button"
+                  aria-pressed={showAllMapAlerts}
+                  onClick={() => setShowAllMapAlerts((p) => !p)}
+                  style={
+                    showAllMapAlerts
+                      ? { backgroundColor: 'var(--error-bg)', color: 'var(--error)', borderColor: 'var(--error-border)' }
+                      : { backgroundColor: 'var(--surface-subtle)', color: 'var(--ink)', borderColor: 'var(--control-border)' }
+                  }
+                  className="min-h-[44px] px-3 rounded-lg border text-[13px] font-medium transition-colors"
+                >
+                  {showAllMapAlerts ? t.monitor.mapAllAlerts : t.monitor.mapRelevantOnly}
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -1004,7 +1094,8 @@ export function PlannerPage() {
             destination={destination}
             journey={selectedJourney}
             vehicles={visibleVehicles}
-            alerts={allAlerts}
+            alerts={mapAlerts}
+            incidentGeometries={mapIncidentGeometries}
             showRealtime={showRealtimeOverlay}
             showAlerts={true}
             onSelectStopId={(stopId) => {

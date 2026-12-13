@@ -1,9 +1,10 @@
-import { RefreshCw, RotateCcw } from 'lucide-react';
+import { GitCompareArrows, RefreshCw, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import type { ApiInspectorEntry } from '../../shared/types.ts';
+import type { ApiInspectorEntry, RouteMappingReport } from '../../shared/types.ts';
 
 const FEATURE_OPTIONS = [
   { id: 'all', label: 'All Captured Calls' },
+  { id: 'traffic_chennai_alerts', label: 'Chennai Traffic Alerts Poller' },
   { id: 'realtime_vehicle_positions', label: 'MTC VehiclePositions (.pb)' },
   { id: 'realtime_trip_updates', label: 'MTC TripUpdates (.pb)' },
   { id: 'realtime_vehicles_info', label: 'MTC Vehicles Info (JSON)' },
@@ -25,6 +26,13 @@ export function InspectorPage() {
   const [probing, setProbing] = useState(false);
   const [loadingLogs, setLoadingLogs] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Route Mapping Coverage panel state (§4.4)
+  const [mappingReport, setMappingReport] = useState<RouteMappingReport | null>(null);
+  const [mappingLoading, setMappingLoading] = useState(false);
+  const [syncingMapping, setSyncingMapping] = useState(false);
+  const [showAllUnmapped, setShowAllUnmapped] = useState(false);
+
   const selectedIdRef = useRef<string | null>(selectedId);
   selectedIdRef.current = selectedId;
 
@@ -48,9 +56,40 @@ export function InspectorPage() {
       .finally(() => setLoadingLogs(false));
   }, [feature]);
 
+  const loadRouteMapping = useCallback(() => {
+    setMappingLoading(true);
+    fetch('/api/admin/route-mapping')
+      .then(async (r) => {
+        if (!r.ok) return null;
+        return (await r.json()) as RouteMappingReport;
+      })
+      .then((report) => {
+        if (report) setMappingReport(report);
+      })
+      .catch(() => null)
+      .finally(() => setMappingLoading(false));
+  }, []);
+
   useEffect(() => {
     loadLogs();
   }, [loadLogs]);
+
+  useEffect(() => {
+    loadRouteMapping();
+  }, [loadRouteMapping]);
+
+  async function handleSyncRouteMapping() {
+    setSyncingMapping(true);
+    try {
+      const res = await fetch('/api/admin/route-mapping/sync', { method: 'POST' });
+      if (res.ok) {
+        const report = (await res.json()) as RouteMappingReport;
+        setMappingReport(report);
+      }
+    } finally {
+      setSyncingMapping(false);
+    }
+  }
 
   async function runLiveProbes() {
     setProbing(true);
@@ -59,6 +98,7 @@ export function InspectorPage() {
       await Promise.all([
         fetch('/api/realtime/vehicles?force=true&limit=5'),
         fetch('/api/alerts'),
+        fetch('/api/incidents/feed-status'),
         fetch('/api/weather'),
         fetch('/api/geocode?q=Marina%20Beach'),
         fetch('/api/geocode?q=T.%20Nagar'),
@@ -88,6 +128,7 @@ export function InspectorPage() {
         }),
       ]);
       loadLogs();
+      loadRouteMapping();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Live probe failed');
     } finally {
@@ -141,6 +182,111 @@ export function InspectorPage() {
             <span>{probing ? 'Probing Upstream...' : 'Run Live Probe'}</span>
           </button>
         </div>
+      </section>
+
+      {/* Route Mapping Coverage Panel (§4.4) */}
+      <section className="cw-card p-4 sm:p-5 space-y-3" aria-label="Provider route mapping coverage">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <GitCompareArrows style={{ color: 'var(--blue)' }} className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <div>
+              <h2 style={{ color: 'var(--ink)' }} className="text-base font-semibold">
+                Provider Route ID → GTFS Route Mapping Coverage
+              </h2>
+              <p style={{ color: 'var(--muted)' }} className="text-[13px]">
+                Only mapped routes may trigger HIGH-confidence disruption alerts; unmapped provider tokens never trigger HIGH alerts.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleSyncRouteMapping}
+            disabled={syncingMapping || mappingLoading}
+            className="cw-btn-secondary min-h-[40px] px-3.5 text-[13px] inline-flex items-center gap-1.5 shrink-0"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${syncingMapping ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span>{syncingMapping ? 'Syncing...' : 'Re-sync Mapping'}</span>
+          </button>
+        </div>
+
+        {mappingLoading && !mappingReport ? (
+          <div className="h-14 rounded animate-pulse" style={{ backgroundColor: 'var(--surface-subtle)' }} />
+        ) : mappingReport ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[13px]">
+              <div className="cw-surface-subtle p-3">
+                <div style={{ color: 'var(--muted)' }}>Mapped Percentage</div>
+                <div style={{ color: 'var(--live)' }} className="font-mono text-lg font-semibold tabular-nums mt-0.5">
+                  {mappingReport.summary.mappedPct !== null
+                    ? `${mappingReport.summary.mappedPct.toFixed(2)}%`
+                    : '--'}
+                </div>
+              </div>
+              <div className="cw-surface-subtle p-3">
+                <div style={{ color: 'var(--muted)' }}>Mapped Tokens / Total</div>
+                <div style={{ color: 'var(--ink)' }} className="font-mono text-lg font-semibold tabular-nums mt-0.5">
+                  {mappingReport.summary.mappedTokensCount} / {mappingReport.summary.totalDistinctTokens}
+                </div>
+              </div>
+              <div className="cw-surface-subtle p-3">
+                <div style={{ color: 'var(--muted)' }}>GTFS Route Links</div>
+                <div style={{ color: 'var(--ink)' }} className="font-mono text-lg font-semibold tabular-nums mt-0.5">
+                  {mappingReport.summary.totalGtfsMappingsCount}
+                </div>
+              </div>
+              <div className="cw-surface-subtle p-3">
+                <div style={{ color: 'var(--muted)' }}>Unmapped Tokens</div>
+                <div
+                  style={{
+                    color:
+                      mappingReport.summary.unmappedTokensCount > 0 ? 'var(--warn)' : 'var(--live)',
+                  }}
+                  className="font-mono text-lg font-semibold tabular-nums mt-0.5"
+                >
+                  {mappingReport.summary.unmappedTokensCount}
+                </div>
+              </div>
+            </div>
+
+            {mappingReport.unmappedRoutes.length > 0 && (
+              <div className="cw-surface-subtle p-3 space-y-2 text-[13px]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <strong style={{ color: 'var(--ink)' }}>
+                    Unmapped Provider Route Tokens ({mappingReport.unmappedRoutes.length})
+                  </strong>
+                  {mappingReport.unmappedRoutes.length > 12 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllUnmapped((p) => !p)}
+                      style={{ color: 'var(--blue)' }}
+                      className="text-[12px] font-medium hover:underline"
+                    >
+                      {showAllUnmapped ? 'Show fewer' : 'Show all'}
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5 font-mono text-[12px]">
+                  {(showAllUnmapped
+                    ? mappingReport.unmappedRoutes
+                    : mappingReport.unmappedRoutes.slice(0, 12)
+                  ).map((u) => (
+                    <span
+                      key={u.providerRouteId}
+                      style={{
+                        backgroundColor: 'var(--warn-bg)',
+                        color: 'var(--warn)',
+                        borderColor: 'var(--warn-border)',
+                      }}
+                      className="px-2 py-0.5 rounded border tabular-nums"
+                    >
+                      {u.providerRouteId} ({u.count}x)
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
       </section>
 
       {error && (

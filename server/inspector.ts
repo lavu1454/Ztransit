@@ -1,6 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import type { ApiInspectorEntry, DataSourceRecord } from '../shared/types.ts';
 import { getDb } from './db.ts';
+import {
+  getGoogleMapsApiKey,
+  getHereApiKey,
+  getTomTomApiKey,
+  getZTransitUserAgent,
+} from './env.ts';
 
 const MAX_INSPECTOR_LOGS = 80;
 const inspectorLogs: ApiInspectorEntry[] = [];
@@ -35,12 +41,14 @@ export interface UpstreamFetchResult<T> {
   latencyMs: number;
   data: T | null;
   headers: Record<string, string>;
+  cacheControl: string | null;
   error?: string;
   inspectorId: string;
 }
 
-const DEFAULT_USER_AGENT =
-  process.env.NOMINATIM_USER_AGENT || 'ZTransit-Chennai-Assistant/1.0 (https://reclaim.city)';
+function getDefaultUserAgent(): string {
+  return getZTransitUserAgent();
+}
 
 function extractRateLimitHeaders(headers: Headers): Record<string, string> {
   const keys = [
@@ -81,7 +89,7 @@ export async function fetchUpstream<T = unknown>(
     try {
       const res = await fetch(url, {
         headers: {
-          'User-Agent': DEFAULT_USER_AGENT,
+          'User-Agent': getDefaultUserAgent(),
           ...(opts.headers || {}),
         },
         signal: AbortSignal.timeout(timeoutMs),
@@ -117,7 +125,16 @@ export async function fetchUpstream<T = unknown>(
         };
         pushInspectorLog(entry);
         if (opts.sourceId) updateDataSourceHealth(opts.sourceId, false, lastError);
-        return { ok: false, status, latencyMs, data: null, headers: rateLimitHeaders, error: lastError, inspectorId: entry.id };
+        return {
+          ok: false,
+          status,
+          latencyMs,
+          data: null,
+          headers: rateLimitHeaders,
+          cacheControl,
+          error: lastError,
+          inspectorId: entry.id,
+        };
       }
 
       if (!res.ok) {
@@ -141,7 +158,16 @@ export async function fetchUpstream<T = unknown>(
         };
         pushInspectorLog(entry);
         if (opts.sourceId) updateDataSourceHealth(opts.sourceId, false, lastError);
-        return { ok: false, status, latencyMs, data: null, headers: rateLimitHeaders, error: lastError, inspectorId: entry.id };
+        return {
+          ok: false,
+          status,
+          latencyMs,
+          data: null,
+          headers: rateLimitHeaders,
+          cacheControl,
+          error: lastError,
+          inspectorId: entry.id,
+        };
       }
 
       let rawData: unknown;
@@ -195,6 +221,7 @@ export async function fetchUpstream<T = unknown>(
         latencyMs,
         data: rawData as T,
         headers: rateLimitHeaders,
+        cacheControl,
         inspectorId: entry.id,
       };
     } catch (err) {
@@ -225,7 +252,16 @@ export async function fetchUpstream<T = unknown>(
   };
   pushInspectorLog(failEntry);
   if (opts.sourceId) updateDataSourceHealth(opts.sourceId, false, lastError);
-  return { ok: false, status, latencyMs, data: null, headers: {}, error: lastError, inspectorId: failEntry.id };
+  return {
+    ok: false,
+    status,
+    latencyMs,
+    data: null,
+    headers: {},
+    cacheControl: null,
+    error: lastError,
+    inspectorId: failEntry.id,
+  };
 }
 
 export function attachProcessedSummary(inspectorId: string, summary: unknown): void {
@@ -344,6 +380,27 @@ export function seedDataSourceRegistry(): void {
       freshnessThresholdSec: 60,
     },
     {
+      id: 'reclaim_traffic_chennai',
+      name: 'Reclaim Chennai Traffic Alerts API',
+      provider: 'Reclaim City / Greater Chennai Traffic Police & MTC',
+      url: 'https://api.reclaim.city/traffic/v1/chennai/alerts',
+      dataType: 'traffic_api',
+      officialStatus: 'third_party',
+      licence: 'Each source keeps its owner terms; Tamil Nadu government publications republished via reclaimchennai.city',
+      attribution: 'Greater Chennai Traffic Police (@ChennaiTraffic), MTC (@MtcChennai) via reclaimchennai.city',
+      lastSuccessAt: null,
+      lastError: null,
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: 'VERIFIED',
+      coverageNotes: 'Chennai road diversions, closures, and standing traffic advisories as GeoJSON (Point / GeometryCollection)',
+      verifiedEndpoint: 'https://api.reclaim.city/traffic/v1/chennai/alerts',
+      rateLimitPolicy: '120 req/min/IP; Cache-Control max-age=30; background poll every 60s',
+      freshnessThresholdSec: 300,
+    },
+    {
       id: 'cumta_opendata',
       name: 'CUMTA Chennai Open Data Portal',
       provider: 'Chennai Unified Metropolitan Transport Authority',
@@ -426,6 +483,132 @@ export function seedDataSourceRegistry(): void {
       verifiedEndpoint: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       rateLimitPolicy: 'Browser tile cache; configurable provider',
       freshnessThresholdSec: 86400,
+    },
+    {
+      id: 'reclaim_road_speeds',
+      name: 'Reclaim Chennai Bus-Corridor Road Speeds',
+      provider: 'Reclaim City (MTC Bus GPS Probes)',
+      url: 'https://api.reclaim.city/traffic/v1/chennai/speeds',
+      dataType: 'traffic_api',
+      officialStatus: 'third_party',
+      licence: 'Public Transit/Traffic API (~120 req/min/IP, Cache-Control max-age=30)',
+      attribution: 'MTC fleet speed segments via api.reclaim.city',
+      lastSuccessAt: null,
+      lastError: null,
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: 'VERIFIED',
+      coverageNotes: '5,000 Chennai bus-corridor road segments with live km/h, typical km/h, free-flow km/h, and congestion index',
+      verifiedEndpoint: 'https://api.reclaim.city/traffic/v1/chennai/speeds?min_buses=2&limit=5000',
+      rateLimitPolicy: 'Cache-Control max-age=30; polled every 60s',
+      freshnessThresholdSec: 300,
+    },
+    {
+      id: 'mtc_bus_deviations',
+      name: 'MTC Bus GPS Operational Deviation Detector',
+      provider: 'ZTransit Analytics over Reclaim MTC GTFS-RT + Static GTFS',
+      url: 'https://maps.reclaim.city/mapsv2/rt/vehicle_positions.pb',
+      dataType: 'gtfs_realtime',
+      officialStatus: 'community_derived',
+      licence: 'Derived telemetry signal (INFERRED confidence tier)',
+      attribution: 'Derived from MTC GTFS-RT vehicle positions & GTFS shapes via Reclaim Chennai',
+      lastSuccessAt: null,
+      lastError: null,
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: 'VERIFIED',
+      coverageNotes: 'Detects INFERRED bus diversions via GPS displacement (>=35m), terminal exclusion (>300m), and >280m off-shape distance without relying on speed=0',
+      verifiedEndpoint: 'https://maps.reclaim.city/mapsv2/rt/vehicle_positions.pb',
+      rateLimitPolicy: 'Evaluated locally every 20s from cached GTFS-RT snapshot',
+      freshnessThresholdSec: 180,
+    },
+    {
+      id: 'osm_overpass_construction',
+      name: 'OpenStreetMap Overpass Construction Tags',
+      provider: 'OpenStreetMap / Overpass API',
+      url: 'https://overpass-api.de/api/interpreter',
+      dataType: 'traffic_api',
+      officialStatus: 'open_data',
+      licence: 'ODbL (© OpenStreetMap contributors)',
+      attribution: '© OpenStreetMap contributors via Overpass API',
+      lastSuccessAt: null,
+      lastError: null,
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: 'DEGRADED',
+      coverageNotes: 'Community-mapped road construction ways in Chennai; Overpass intermittently times out or returns HTTP 502 (cached 15m)',
+      verifiedEndpoint: 'https://overpass-api.de/api/interpreter',
+      rateLimitPolicy: 'Cached 15 minutes server-side; 8s hard timeout; degrades honestly to UNAVAILABLE',
+      freshnessThresholdSec: 3600,
+    },
+    {
+      id: 'tomtom_traffic',
+      name: 'TomTom Traffic Incidents & Flow v5 (Optional Keyed)',
+      provider: 'TomTom',
+      url: 'https://developer.tomtom.com/traffic-api/documentation/product-information/introduction',
+      dataType: 'traffic_api',
+      officialStatus: 'third_party',
+      licence: 'Commercial / Developer Free Tier (2,500 non-tile req/day)',
+      attribution: '© TomTom (requires TOMTOM_API_KEY)',
+      lastSuccessAt: null,
+      lastError: getTomTomApiKey() ? null : 'Not configured — TOMTOM_API_KEY not set',
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: getTomTomApiKey() ? 'VERIFIED' : 'UNAVAILABLE',
+      coverageNotes: 'Optional keyed source for lane closures & car-traffic speeds; disabled unless TOMTOM_API_KEY is supplied',
+      verifiedEndpoint: 'https://api.tomtom.com/traffic/services/5/incidentDetails',
+      rateLimitPolicy: '2,500 req/day free tier; short-lived cache only',
+      freshnessThresholdSec: 300,
+    },
+    {
+      id: 'here_traffic',
+      name: 'HERE Traffic API v7 (Optional Keyed)',
+      provider: 'HERE Technologies',
+      url: 'https://developer.here.com/documentation/traffic-api/dev_guide/index.html',
+      dataType: 'traffic_api',
+      officialStatus: 'third_party',
+      licence: 'HERE Freemium Base Plan (requires HERE_API_KEY)',
+      attribution: '© HERE Technologies (requires HERE_API_KEY)',
+      lastSuccessAt: null,
+      lastError: getHereApiKey() ? null : 'Not configured — HERE_API_KEY not set',
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: getHereApiKey() ? 'VERIFIED' : 'UNAVAILABLE',
+      coverageNotes: 'Optional keyed source for roadwork closures and jam factor; disabled unless HERE_API_KEY is supplied',
+      verifiedEndpoint: 'https://data.traffic.hereapi.com/v7/incidents',
+      rateLimitPolicy: 'Base free quota; no permanent hoarding',
+      freshnessThresholdSec: 300,
+    },
+    {
+      id: 'google_routes_traffic',
+      name: 'Google Maps Routes API Traffic (Optional Keyed)',
+      provider: 'Google Maps Platform',
+      url: 'https://developers.google.com/maps/documentation/routes',
+      dataType: 'traffic_api',
+      officialStatus: 'third_party',
+      licence: 'Google Maps Platform Terms ($200/mo free credit; caching restricted)',
+      attribution: 'Google Maps Platform (requires GOOGLE_MAPS_API_KEY)',
+      lastSuccessAt: null,
+      lastError: getGoogleMapsApiKey() ? null : 'Not configured — GOOGLE_MAPS_API_KEY not set',
+      feedVersion: null,
+      serviceStart: null,
+      serviceEnd: null,
+      checksum: null,
+      status: getGoogleMapsApiKey() ? 'VERIFIED' : 'UNAVAILABLE',
+      coverageNotes: 'Optional keyed live-traffic travel time check; Google TOS forbids caching route geometries/times',
+      verifiedEndpoint: 'https://routes.googleapis.com/directions/v2:computeRoutes',
+      rateLimitPolicy: 'Monthly credit capped; no persistent storage',
+      freshnessThresholdSec: 300,
     },
   ];
 
