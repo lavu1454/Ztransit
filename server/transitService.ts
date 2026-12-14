@@ -7,11 +7,13 @@ import type {
   JourneyOption,
   JourneyPlanResponse,
   LocationCandidate,
+  PlaceSuggestResponse,
   RouteDetailResponse,
   RouteDirectionSummary,
   RouteStopItem,
   StopDeparture,
   StopDeparturesResponse,
+  SuggestedPlace,
   TrafficSpeedSummary,
   TransitAlert,
   WeatherAdvisory,
@@ -26,6 +28,7 @@ import {
   parseGtfsTime,
   toServiceDateYmd,
 } from './gtfs.ts';
+import { parseIncidentGeometry } from './incidents.ts';
 import { attachProcessedSummary, fetchUpstream } from './inspector.ts';
 import { fetchCmrlAlerts, getRealtimeSnapshot } from './realtime.ts';
 
@@ -40,6 +43,162 @@ let nominatimQueue: Promise<unknown> = Promise.resolve();
 let cachedWeather: { fetchedAtMs: number; data: WeatherAdvisory } | null = null;
 let cachedTrafficAlerts: { fetchedAtMs: number; alerts: TransitAlert[] } | null = null;
 let cachedTrafficSpeeds: { fetchedAtMs: number; summary: TrafficSpeedSummary } | null = null;
+let cachedSuggestedPlaces: { cacheKey: string; places: SuggestedPlace[] } | null = null;
+
+function normalizeStopGroupName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\b(bus\s+stand|bus\s+terminus|b\s+t|r\s+s|rs|bt|depot|stop|metro|station|school)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function clearSuggestedPlacesCache(): void {
+  cachedSuggestedPlaces = null;
+}
+
+/**
+ * Compute top Chennai bus hubs strictly from SQLite GTFS (zero hard-coded names).
+ * Groups nearby stops that share the same normalized name (within 500m) so opposite-side
+ * stops or nearby bays never duplicate, and returns at most 4 real stop records.
+ */
+export function getSuggestedPlaces(opts?: {
+  kind?: 'quick' | 'hub';
+  limit?: number;
+  maxGroupDistanceM?: number;
+}): PlaceSuggestResponse {
+  const kind: 'quick' | 'hub' = opts?.kind === 'hub' ? 'hub' : 'quick';
+  const limit = Math.min(4, Math.max(1, Math.floor(opts?.limit ?? 4)));
+  const maxGroupDist = opts?.maxGroupDistanceM ?? 500;
+  const db = getDb();
+
+  const stopTotal = (db.prepare(`SELECT COUNT(*) as c FROM stops WHERE feed_id = 'mtc'`).get() as { c: number }).c;
+  const activeFeed = db
+    .prepare(`SELECT feed_version, ingested_at FROM feed_versions WHERE feed_id = 'mtc' AND is_active = 1 LIMIT 1`)
+    .get() as { feed_version?: string; ingested_at?: string } | undefined;
+  const cacheKey = `${stopTotal}:${activeFeed?.feed_version || 'none'}:${activeFeed?.ingested_at || 'none'}:${maxGroupDist}`;
+
+  if (!cachedSuggestedPlaces || cachedSuggestedPlaces.cacheKey !== cacheKey) {
+    // Pull top 250 physical MTC stops by serving route count along with their serving route IDs
+    const topRows = db
+      .prepare(
+        `SELECT s.id, s.source_stop_id, s.feed_id, s.stop_name, s.stop_lat, s.stop_lon,
+                COUNT(DISTINCT t.route_id) as route_count
+         FROM stops s
+         JOIN stop_times st ON st.stop_id = s.id
+         JOIN trips t ON t.id = st.trip_id
+         WHERE s.feed_id = 'mtc'
+         GROUP BY s.id
+         ORDER BY route_count DESC, s.stop_name ASC
+         LIMIT 250`
+      )
+      .all() as Array<{
+      id: string;
+      source_stop_id: string;
+      feed_id: string;
+      stop_name: string;
+      stop_lat: number;
+      stop_lon: number;
+      route_count: number;
+    }>;
+
+    const routesByStopStmt = db.prepare(
+      `SELECT DISTINCT t.route_id
+       FROM stop_times st
+       JOIN trips t ON t.id = st.trip_id
+       WHERE st.stop_id = ?`
+    );
+
+    interface StopCluster {
+      normName: string;
+      exactLower: string;
+      representative: (typeof topRows)[number];
+      routeIds: Set<string>;
+      stopCount: number;
+    }
+
+    const clusters: StopCluster[] = [];
+
+    for (const row of topRows) {
+      const exactLower = row.stop_name.trim().toLowerCase();
+      const normName = normalizeStopGroupName(row.stop_name) || exactLower;
+      const routeRows = routesByStopStmt.all(row.id) as Array<{ route_id: string }>;
+
+      // Merge into an existing cluster if same exact name or same normalized name within maxGroupDist meters
+      let matched: StopCluster | undefined;
+      for (const c of clusters) {
+        const dist = haversineMeters(
+          c.representative.stop_lat,
+          c.representative.stop_lon,
+          row.stop_lat,
+          row.stop_lon
+        );
+        const sameName = c.exactLower === exactLower || c.normName === normName;
+        if (sameName && dist <= maxGroupDist) {
+          matched = c;
+          break;
+        }
+      }
+
+      if (matched) {
+        matched.stopCount += 1;
+        for (const rr of routeRows) matched.routeIds.add(rr.route_id);
+        if (row.route_count > matched.representative.route_count) {
+          matched.representative = row;
+        }
+      } else {
+        const routeSet = new Set<string>();
+        for (const rr of routeRows) routeSet.add(rr.route_id);
+        clusters.push({
+          normName,
+          exactLower,
+          representative: row,
+          routeIds: routeSet,
+          stopCount: 1,
+        });
+      }
+    }
+
+    // Deduplicate final display names and keep spatially distinct top hubs
+    clusters.sort(
+      (a, b) =>
+        b.routeIds.size - a.routeIds.size ||
+        b.representative.route_count - a.representative.route_count ||
+        a.representative.stop_name.localeCompare(b.representative.stop_name)
+    );
+
+    const seenNames = new Set<string>();
+    const places: SuggestedPlace[] = [];
+    for (const c of clusters) {
+      const key = c.normName;
+      if (seenNames.has(key)) continue;
+      seenNames.add(key);
+      places.push({
+        id: c.representative.id,
+        stopId: c.representative.id,
+        sourceStopId: c.representative.source_stop_id,
+        feedId: c.representative.feed_id,
+        name: c.representative.stop_name,
+        lat: c.representative.stop_lat,
+        lon: c.representative.stop_lon,
+        servingRoutesCount: c.routeIds.size,
+        groupedStopsCount: c.stopCount,
+      });
+      if (places.length >= 12) break;
+    }
+
+    cachedSuggestedPlaces = { cacheKey, places };
+  }
+
+  const sliced = cachedSuggestedPlaces.places.slice(0, limit);
+  return {
+    kind,
+    source: 'SQLite GTFS (MTC)',
+    count: sliced.length,
+    places: sliced,
+  };
+}
 
 export function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371000;
@@ -878,8 +1037,14 @@ export async function planJourney(params: {
 
       if (canonicalRouteId) {
         const rd = getRouteDetail(canonicalRouteId);
+        const boardNameLower = String(leg.board || (boardRow ? boardRow.stop_name : '') || '')
+          .trim()
+          .toLowerCase();
+        const alightNameLower = String(leg.alight || (alightRow ? alightRow.stop_name : '') || '')
+          .trim()
+          .toLowerCase();
+
         if (rd && rd.directions.length > 0) {
-          // Pick the direction where boardStop appears before alightStop
           let matchedDir = rd.directions[0];
           for (const dir of rd.directions) {
             const bIdx = dir.stops.findIndex((s) => s.sourceStopId === leg.board_stop_id);
@@ -890,6 +1055,27 @@ export async function planJourney(params: {
               break;
             }
           }
+          // Sister stop-name fallback on representative direction if exact sourceStopId differs across side/platform
+          if (!intermediateStops && boardNameLower && alightNameLower) {
+            for (const dir of rd.directions) {
+              const bIdx = dir.stops.findIndex(
+                (s) =>
+                  s.sourceStopId === leg.board_stop_id ||
+                  s.stopName.trim().toLowerCase() === boardNameLower
+              );
+              const aIdx = dir.stops.findIndex(
+                (s, i) =>
+                  i >= Math.max(0, bIdx) &&
+                  (s.sourceStopId === leg.alight_stop_id ||
+                    s.stopName.trim().toLowerCase() === alightNameLower)
+              );
+              if (bIdx !== -1 && aIdx !== -1 && bIdx <= aIdx) {
+                matchedDir = dir;
+                intermediateStops = dir.stops.slice(bIdx, aIdx + 1);
+                break;
+              }
+            }
+          }
           if (matchedDir.shape.length > 0) {
             shapeCoords = sliceShapeBetweenStops(
               matchedDir.shape,
@@ -898,6 +1084,96 @@ export async function planJourney(params: {
               alightLat,
               alightLon
             );
+          }
+        }
+
+        // Exact SQLite trip-variant lookup when the representative longest trip didn't include this board->alight pair (e.g. short-turn or alternate via variant)
+        if ((!intermediateStops || intermediateStops.length === 0) && (leg.board_stop_id || boardNameLower) && (leg.alight_stop_id || alightNameLower)) {
+          const parsedBoard = leg.board_at
+            ? parseGtfsTime(leg.board_at.length === 5 ? `${leg.board_at}:00` : leg.board_at)
+            : null;
+          const targetDepSec = parsedBoard ? parsedBoard.seconds : getChennaiNowSeconds();
+          const bId = leg.board_stop_id || '__none__';
+          const aId = leg.alight_stop_id || '__none__';
+
+          const variantTrip = db
+            .prepare(
+              `SELECT t.id, t.feed_id, t.shape_id, b.stop_sequence as b_seq, a.stop_sequence as a_seq
+               FROM trips t
+               JOIN stop_times b ON b.trip_id = t.id
+               JOIN stops bs ON bs.id = b.stop_id
+               JOIN stop_times a ON a.trip_id = t.id
+               JOIN stops as_ ON as_.id = a.stop_id
+               WHERE t.route_id = ?
+                 AND b.stop_sequence < a.stop_sequence
+                 AND (bs.source_stop_id = ? OR (? != '' AND LOWER(bs.stop_name) = ?))
+                 AND (as_.source_stop_id = ? OR (? != '' AND LOWER(as_.stop_name) = ?))
+               ORDER BY
+                 CASE WHEN bs.source_stop_id = ? AND as_.source_stop_id = ? THEN 0 ELSE 1 END ASC,
+                 ABS(b.departure_seconds - ?) ASC
+               LIMIT 1`
+            )
+            .get(
+              canonicalRouteId,
+              bId,
+              boardNameLower,
+              boardNameLower,
+              aId,
+              alightNameLower,
+              alightNameLower,
+              bId,
+              aId,
+              targetDepSec
+            ) as
+            | { id: string; feed_id: string; shape_id: string | null; b_seq: number; a_seq: number }
+            | undefined;
+
+          if (variantTrip) {
+            const stopRows = db
+              .prepare(
+                `SELECT st.stop_id, s.source_stop_id, s.stop_name, s.stop_lat, s.stop_lon,
+                        st.stop_sequence, st.arrival_time, st.departure_time, st.departure_seconds
+                 FROM stop_times st
+                 JOIN stops s ON st.stop_id = s.id
+                 WHERE st.trip_id = ?
+                   AND st.stop_sequence BETWEEN ? AND ?
+                 ORDER BY st.stop_sequence ASC`
+              )
+              .all(variantTrip.id, variantTrip.b_seq, variantTrip.a_seq) as Array<Record<string, unknown>>;
+
+            if (stopRows.length > 0) {
+              const baseSec = Number(stopRows[0].departure_seconds);
+              intermediateStops = stopRows.map((sr) => ({
+                stopId: String(sr.stop_id),
+                sourceStopId: String(sr.source_stop_id),
+                stopName: String(sr.stop_name),
+                stopLat: Number(sr.stop_lat),
+                stopLon: Number(sr.stop_lon),
+                stopSequence: Number(sr.stop_sequence),
+                arrivalTime: String(sr.arrival_time),
+                departureTime: String(sr.departure_time),
+                minFromStart: Math.round((Number(sr.departure_seconds) - baseSec) / 60),
+              }));
+            }
+
+            if (variantTrip.shape_id && (!shapeCoords || shapeCoords.length === 0)) {
+              const shpRows = db
+                .prepare(
+                  `SELECT pt_lat, pt_lon FROM shape_points
+                   WHERE feed_id = ? AND shape_id = ?
+                   ORDER BY pt_sequence ASC`
+                )
+                .all(variantTrip.feed_id, variantTrip.shape_id) as Array<{ pt_lat: number; pt_lon: number }>;
+              if (shpRows.length > 0) {
+                shapeCoords = sliceShapeBetweenStops(
+                  shpRows.map((p) => [p.pt_lat, p.pt_lon] as [number, number]),
+                  boardLat,
+                  boardLon,
+                  alightLat,
+                  alightLon
+                );
+              }
+            }
           }
         }
       }
@@ -1071,7 +1347,10 @@ export async function getAllAlerts(): Promise<{
   if (reclaimRes.ok && reclaimRes.data?.features) {
     for (const f of reclaimRes.data.features) {
       const p = f.properties || {};
+      const parsedGeom = parseIncidentGeometry(f.geometry);
       const coords = f.geometry?.coordinates;
+      const fallbackLon = coords && coords.length >= 2 ? Number(coords[0]) : null;
+      const fallbackLat = coords && coords.length >= 2 ? Number(coords[1]) : null;
       alerts.push({
         id: String(p.id || randomUUID()),
         source: 'Reclaim Chennai Traffic & MTC Alerts',
@@ -1085,8 +1364,8 @@ export async function getAllAlerts(): Promise<{
         startIso: p.start ? new Date(p.start * 1000).toISOString() : null,
         endIso: p.end ? new Date(p.end * 1000).toISOString() : null,
         sourceUrl: p.source_url || null,
-        lon: coords && coords.length >= 2 ? Number(coords[0]) : null,
-        lat: coords && coords.length >= 2 ? Number(coords[1]) : null,
+        lon: parsedGeom?.centroidLon ?? fallbackLon,
+        lat: parsedGeom?.centroidLat ?? fallbackLat,
         routeIds: Array.isArray(p.route_ids) ? p.route_ids : [],
         dataStatus: 'LIVE',
       });

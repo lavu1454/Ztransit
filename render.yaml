@@ -3,13 +3,16 @@ services:
     name: ztransit-chennai
     env: node
     plan: free
-    buildCommand: npm install && npm run build
+    healthCheckPath: /api/health
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
+      - key: ENABLE_REPLAY
+        value: "false"
       - key: ZTRANSIT_TIMEZONE
         value: Asia/Kolkata
       - key: ZTRANSIT_DB_PATH
@@ -27,4 +30,10 @@ services:
       - key: RECLAIM_METRO_RT_BASE
         value: https://metro.reclaim.city
       - key: CARTO_API_KEY
+        sync: false
+      - key: TOMTOM_API_KEY
+        sync: false
+      - key: HERE_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
         sync: false

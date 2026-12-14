@@ -1,0 +1,2210 @@
+{
+  "capturedAtIso": "2026-12-13T05:32:02.048Z",
+  "feedStatus": {
+    "network": "mtc",
+    "generated": 1797139910,
+    "generated_iso": "2026-12-13T11:01:50+05:30",
+    "generator": "gtfs_rt.py 2026-12-05",
+    "proto": "google/transit 9e5344c2",
+    "ok": true,
+    "error": null,
+    "feed_written": true,
+    "feed_time": 1797139910,
+    "written": 1797139910,
+    "vehicles": 2174,
+    "on_trip": 1538,
+    "on_new_trip": 91,
+    "on_route": 1629,
+    "trip_updates": 1629,
+    "stop_time_updates": 20327,
+    "input_buses": 2174,
+    "input_time": 1797139910,
+    "newest_fix": 1797139907,
+    "input_age_s": 0,
+    "newest_fix_age_s": 3,
+    "static_feed_version": "chennai-one-2026-10-17+loopfix-2026-12-06",
+    "counters": {
+      "bad_position": 0,
+      "bad_timestamp": 0,
+      "future_fix_clamped": 0,
+      "future_fix_dropped": 0,
+      "stale_vehicle_dropped": 0,
+      "duplicate_vehicle_id_dropped": 0,
+      "stale_no_trip": 0,
+      "trip_not_running_now": 0,
+      "trip_wrong_direction": 43,
+      "trip_far_from_line": 0,
+      "trip_lost_to_another_bus": 12,
+      "trip_second_choice": 317,
+      "stop_repeats_dropped": 26,
+      "updates_with_times_repaired": 0,
+      "stop_times_repaired": 0,
+      "updates_cut_at_broken_time": 0,
+      "on_trip_off_its_line": 24,
+      "guard_duplicate_trip_dropped": 0,
+      "guard_backward_dropped": 0,
+      "new_trips": 91
+    },
+    "last_ok": 1797139910,
+    "consecutive_failures": 0,
+    "cycle_ms": 3780
+  },
+  "headerTimestamps": {
+    "vpHeaderTs": 1797139910,
+    "tuHeaderTs": 1797139910,
+    "headerDeltaSec": 10
+  },
+  "vehiclePositionsSummary": {
+    "totalVehicles": 2174,
+    "withMatchedTrip": 1629,
+    "matchedTripPct": 74.9,
+    "newTripCountInVp": 91,
+    "newTripShareOfMatchedPct": 5.6,
+    "fixAgeSecDistribution": {
+      "min": 13,
+      "p25": 50,
+      "p50": 79,
+      "p75": 139,
+      "p90": 381,
+      "p95": 621,
+      "max": 1801,
+      "over180sCount": 447,
+      "over300sCount": 265,
+      "over900sCount": 60
+    }
+  },
+  "tripUpdatesSummary": {
+    "totalTripUpdates": 1629,
+    "newTripCountInTu": 91,
+    "newTripSharePct": 5.6,
+    "withStopSequence": 1538,
+    "withDelayField": 1629,
+    "withTripUpdateTimestamp": 1629
+  },
+  "topLiveRouteCaseStudy": {
+    "routeId": "62",
+    "vehiclesActiveOnRoute": 25,
+    "tripUpdatesOnRoute": 25,
+    "tripUpdatesCoveragePct": 100
+  },
+  "vehiclesInfoSummary": {
+    "totalVehiclesInfo": 2174,
+    "withWorkingDiff": 2174,
+    "withServiceClass": 654,
+    "serviceClasses": [
+      "Deluxe",
+      "Express, Small bus",
+      "Ladies only",
+      "Express",
+      "Premium",
+      "Deluxe, Premium"
+    ],
+    "acCount": 225,
+    "electricCount": 486,
+    "lowFloorCount": 917,
+    "ladiesOnlyCount": 6
+  },
+  "sampleVehicles": [
+    {
+      "vehicleId": "K1311",
+      "routeId": "512S",
+      "tripId": "M35816-O-UP-575",
+      "timestamp": 1797139844,
+      "fixAgeSec": 76,
+      "lat": 13.407569885253906,
+      "lon": 80.0051498413086,
+      "bearing": 20,
+      "currentStatus": 2,
+      "info": {
+        "working": "M35816",
+        "trip": "scheduled"
+      }
+    },
+    {
+      "vehicleId": "K5665",
+      "routeId": "56D",
+      "tripId": "3487-SE-UP-167062",
+      "timestamp": 1797139855,
+      "fixAgeSec": 65,
+      "lat": 13.15956974029541,
+      "lon": 80.27140045166016,
+      "bearing": 305,
+      "currentStatus": 2,
+      "info": {
+        "electric": true,
+        "low_floor": true,
+        "service": "Deluxe",
+        "working": "3487",
+        "trip": "scheduled"
+      }
+    },
+    {
+      "vehicleId": "K0092",
+      "routeId": "48C",
+      "tripId": "3037-O-DOWN-21448",
+      "timestamp": 1797139849,
+      "fixAgeSec": 71,
+      "lat": 13.094059944152832,
+      "lon": 80.19857025146484,
+      "bearing": 10,
+      "currentStatus": 2,
+      "info": {
+        "working": "3037",
+        "trip": "scheduled"
+      }
+    },
+    {
+      "vehicleId": "L0097",
+      "routeId": "7K",
+      "tripId": "4261-O-UP-204582",
+      "timestamp": 1797139462,
+      "fixAgeSec": 458,
+      "lat": 13.085339546203613,
+      "lon": 80.19867706298828,
+      "bearing": 271,
+      "currentStatus": 2,
+      "info": {
+        "working": "4263",
+        "trip": "scheduled"
+      }
+    }
+  ],
+  "sampleTripUpdates": [
+    {
+      "tripId": "M35816-O-UP-575",
+      "routeId": "512S",
+      "vehicleId": "K1311",
+      "timestamp": 1797139844,
+      "scheduleRelationship": 0,
+      "stopTimeUpdatesCount": 1,
+      "firstThreeStops": [
+        {
+          "stopSequence": 37,
+          "stopId": "SM8611be56",
+          "arrivalTime": 1797140480,
+          "arrivalDelay": 1340,
+          "departureTime": null
+        }
+      ]
+    },
+    {
+      "tripId": "3487-SE-UP-167062",
+      "routeId": "56D",
+      "vehicleId": "K5665",
+      "timestamp": 1797139855,
+      "scheduleRelationship": 0,
+      "stopTimeUpdatesCount": 7,
+      "firstThreeStops": [
+        {
+          "stopSequence": 30,
+          "stopId": "S01346",
+          "arrivalTime": 1797139940,
+          "arrivalDelay": 80,
+          "departureTime": null
+        },
+        {
+          "stopSequence": 31,
+          "stopId": "S01908",
+          "arrivalTime": 1797139950,
+          "arrivalDelay": 30,
+          "departureTime": null
+        },
+        {
+          "stopSequence": 32,
+          "stopId": "S01348",
+          "arrivalTime": 1797140022,
+          "arrivalDelay": 42,
+          "departureTime": null
+        }
+      ]
+    }
+  ],
+  "sampleNewTripUpdate": {
+    "tripId": "new-76-K1488-20261213",
+    "routeId": "109T",
+    "vehicleId": "K1488",
+    "timestamp": 1797139876,
+    "scheduleRelationship": 8,
+    "stopTimeUpdatesCount": 3,
+    "firstThreeStops": [
+      {
+        "stopSequence": 0,
+        "stopId": "S00898",
+        "arrivalTime": 1797139952,
+        "arrivalDelay": 0
+      },
+      {
+        "stopSequence": 0,
+        "stopId": "S00909",
+        "arrivalTime": 1797140099,
+        "arrivalDelay": 0
+      },
+      {
+        "stopSequence": 0,
+        "stopId": "S00497",
+        "arrivalTime": 1797140175,
+        "arrivalDelay": 0
+      }
+    ]
+  },
+  "busesApiSample": {
+    "count": 25,
+    "sample": [
+      {
+        "bus": "K5479",
+        "lat": 13.12182,
+        "lon": 80.14783,
+        "bearing": 298,
+        "fix_age_s": 99,
+        "route_id": "62",
+        "trip_id": "3880-ZE-DOWN-151480",
+        "status": "IN_TRANSIT_TO",
+        "map": "https://mtc.reclaimchennai.city/b/K5479",
+        "route": "62",
+        "ac": true,
+        "electric": true,
+        "low_floor": true
+      },
+      {
+        "bus": "K0572",
+        "lat": 13.16721,
+        "lon": 80.20111,
+        "bearing": 327,
+        "fix_age_s": 56,
+        "route_id": "62",
+        "trip_id": "3879-S-UP-48096",
+        "status": "IN_TRANSIT_TO",
+        "map": "https://mtc.reclaimchennai.city/b/K0572",
+        "route": "62",
+        "low_floor": true
+      }
+    ]
+  },
+  "departuresApiSample": {
+    "system": "mapsv2",
+    "map": "https://mtc.reclaimchennai.city/",
+    "stop": {
+      "name": "Guindy (stops: Guindy Metro Station, Guindy Railway Station, Guindy B.T., Guindy M K N Salai)",
+      "stop_ids": [
+        "S03044",
+        "S00067",
+        "S00188",
+        "S00234",
+        "S00285",
+        "S03193"
+      ],
+      "lat": 13.00867,
+      "lon": 80.21261,
+      "map": "https://mtc.reclaimchennai.city/?stop=13.00867,80.21261",
+      "also_matched": [
+        "Guindy",
+        "Guindy B.T.",
+        "Guindy Cipet"
+      ]
+    },
+    "time": {
+      "from": "11:02",
+      "to": "12:02",
+      "timezone": "Asia/Kolkata (IST)",
+      "day_note": "timetable of a weekday (the feed's weekday services); Sundays and holidays may run fewer buses"
+    },
+    "live": {
+      "feed_age_s": 12,
+      "buses": [
+        {
+          "at": "11:02",
+          "route": "119",
+          "towards": "VELACHERY",
+          "route_id": "119",
+          "stop_id": "S00234",
+          "delay_min": 5,
+          "bus": "J0439",
+          "trip": "timetabled",
+          "in_min": 0,
+          "map": "https://mtc.reclaimchennai.city/b/J0439"
+        },
+        {
+          "at": "11:02",
+          "route": "113",
+          "towards": "Redhills Bus Terminus",
+          "route_id": "113",
+          "stop_id": "S00188",
+          "delay_min": 2,
+          "bus": "K0534",
+          "trip": "timetabled",
+          "in_min": 0,
+          "map": "https://mtc.reclaimchennai.city/b/K0534"
+        },
+        {
+          "at": "11:02",
+          "route": "51A",
+          "towards": "THYAGARAYA NAGAR",
+          "route_id": "51A",
+          "stop_id": "S00067",
+          "delay_min": 6,
+          "bus": "K0115",
+          "trip": "timetabled",
+          "in_min": 0,
+          "map": "https://mtc.reclaimchennai.city/b/K0115"
+        },
+        {
+          "at": "11:02",
+          "route": "S97",
+          "towards": "Guindy Metro Station",
+          "route_id": "S97",
+          "stop_id": "S03044",
+          "delay_min": -16,
+          "bus": "J0659",
+          "service": "Express, Small bus",
+          "trip": "timetabled",
+          "in_min": 0,
+          "map": "https://mtc.reclaimchennai.city/b/J0659"
+        },
+        {
+          "at": "11:03",
+          "route": "119G",
+          "towards": "Perumbakkam TNUHDB",
+          "route_id": "119G",
+          "stop_id": "S00188",
+          "delay_min": 20,
+          "bus": "J1934",
+          "trip": "timetabled",
+          "in_min": 1,
+          "map": "https://mtc.reclaimchennai.city/b/J1934"
+        },
+        {
+          "at": "11:03",
+          "route": "M51",
+          "towards": "EZHIL NAGAR PRATYANGIRA TEMPLE",
+          "route_id": "M51",
+          "stop_id": "S00067",
+          "delay_min": 19,
+          "bus": "J0434",
+          "trip": "timetabled",
+          "in_min": 1,
+          "map": "https://mtc.reclaimchennai.city/b/J0434"
+        },
+        {
+          "at": "11:03",
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "route_id": "D70",
+          "stop_id": "S00234",
+          "delay_min": -3,
+          "bus": "L0169",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 1,
+          "map": "https://mtc.reclaimchennai.city/b/L0169"
+        },
+        {
+          "at": "11:03",
+          "route": "119G",
+          "towards": "Perumbakkam TNUHDB",
+          "route_id": "119G",
+          "stop_id": "S00285",
+          "delay_min": 1,
+          "bus": "K5138",
+          "service": "Deluxe",
+          "electric": true,
+          "trip": "timetabled",
+          "in_min": 1,
+          "map": "https://mtc.reclaimchennai.city/b/K5138"
+        },
+        {
+          "at": "11:05",
+          "route": "170CE",
+          "towards": "MOOLAKADAI",
+          "route_id": "170CE",
+          "stop_id": "S00188",
+          "delay_min": 20,
+          "bus": "J1811",
+          "trip": "timetabled",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/J1811"
+        },
+        {
+          "at": "11:05",
+          "route": "21G",
+          "towards": "ISLAND GROUND",
+          "route_id": "21G",
+          "stop_id": "S00234",
+          "delay_min": 7,
+          "bus": "K1169",
+          "trip": "timetabled",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/K1169"
+        },
+        {
+          "at": "11:05",
+          "route": "52B",
+          "towards": "Hasthinapuram",
+          "route_id": "52B",
+          "stop_id": "S00188",
+          "delay_min": 5,
+          "bus": "J1540",
+          "trip": "timetabled",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/J1540"
+        },
+        {
+          "at": "11:05",
+          "route": "155A",
+          "towards": "Pazhanthandalam Road Junction",
+          "route_id": "155A",
+          "stop_id": "S00234",
+          "bus": "K1118",
+          "trip": "extra (not in the timetable)",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/K1118"
+        },
+        {
+          "at": "11:05",
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "route_id": "D70",
+          "stop_id": "S00234",
+          "delay_min": -5,
+          "bus": "L0219",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/L0219"
+        },
+        {
+          "at": "11:05",
+          "route": "54",
+          "towards": "POONAMALLEE B.T",
+          "route_id": "54",
+          "stop_id": "S00234",
+          "delay_min": -3,
+          "bus": "K0560",
+          "trip": "timetabled",
+          "in_min": 3,
+          "map": "https://mtc.reclaimchennai.city/b/K0560"
+        },
+        {
+          "at": "11:08",
+          "route": "119",
+          "towards": "VELACHERY",
+          "route_id": "119",
+          "stop_id": "S00234",
+          "delay_min": 1,
+          "bus": "K1031",
+          "trip": "timetabled",
+          "in_min": 5,
+          "map": "https://mtc.reclaimchennai.city/b/K1031"
+        },
+        {
+          "at": "11:07",
+          "route": "88K",
+          "towards": "KUNDRATHUR B.T",
+          "route_id": "88K",
+          "stop_id": "S00234",
+          "delay_min": -7,
+          "bus": "L0012",
+          "trip": "timetabled",
+          "in_min": 5,
+          "map": "https://mtc.reclaimchennai.city/b/L0012"
+        },
+        {
+          "at": "11:08",
+          "route": "113",
+          "towards": "Redhills Bus Terminus",
+          "route_id": "113",
+          "stop_id": "S00285",
+          "delay_min": 0,
+          "bus": "K5385",
+          "service": "Deluxe",
+          "electric": true,
+          "trip": "timetabled",
+          "in_min": 6,
+          "map": "https://mtc.reclaimchennai.city/b/K5385"
+        },
+        {
+          "at": "11:08",
+          "route": "119G",
+          "towards": "Perumbakkam TNUHDB",
+          "route_id": "119G",
+          "stop_id": "S00234",
+          "delay_min": 1,
+          "bus": "K1282",
+          "trip": "timetabled",
+          "in_min": 6,
+          "map": "https://mtc.reclaimchennai.city/b/K1282"
+        },
+        {
+          "at": "11:08",
+          "route": "3",
+          "towards": "THYAGARAYA NAGAR BUS TERMINUS",
+          "route_id": "3",
+          "stop_id": "S00067",
+          "delay_min": -3,
+          "bus": "J1607",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 6,
+          "map": "https://mtc.reclaimchennai.city/b/J1607"
+        },
+        {
+          "at": "11:09",
+          "route": "154P",
+          "towards": "PATTUR",
+          "route_id": "154P",
+          "stop_id": "S00188",
+          "delay_min": -5,
+          "bus": "J1709",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 7,
+          "map": "https://mtc.reclaimchennai.city/b/J1709"
+        },
+        {
+          "at": "11:11",
+          "route": "B18",
+          "towards": "TONDIARPET-1 BUS DEPOT",
+          "route_id": "B18",
+          "stop_id": "S00234",
+          "delay_min": 6,
+          "bus": "K5641",
+          "service": "Deluxe",
+          "electric": true,
+          "trip": "timetabled",
+          "in_min": 8,
+          "map": "https://mtc.reclaimchennai.city/b/K5641"
+        },
+        {
+          "at": "11:10",
+          "route": "170C",
+          "towards": "T.V.K.NAGAR",
+          "route_id": "170C",
+          "stop_id": "S00188",
+          "delay_min": 0,
+          "bus": "K5104",
+          "service": "Deluxe",
+          "electric": true,
+          "trip": "timetabled",
+          "in_min": 8,
+          "map": "https://mtc.reclaimchennai.city/b/K5104"
+        },
+        {
+          "at": "11:11",
+          "route": "9M",
+          "towards": "CIT NAGAR",
+          "route_id": "9M",
+          "stop_id": "S00067",
+          "delay_min": 3,
+          "bus": "J1700",
+          "trip": "timetabled",
+          "in_min": 9,
+          "map": "https://mtc.reclaimchennai.city/b/J1700"
+        },
+        {
+          "at": "11:11",
+          "route": "S13",
+          "towards": "VELACHERY B.T",
+          "route_id": "S13",
+          "stop_id": "S00067",
+          "delay_min": 0,
+          "bus": "S0007",
+          "service": "Express, Small bus",
+          "trip": "timetabled",
+          "in_min": 9,
+          "map": "https://mtc.reclaimchennai.city/b/S0007"
+        },
+        {
+          "at": "11:11",
+          "route": "54V",
+          "towards": "Veppambaattu",
+          "route_id": "54V",
+          "stop_id": "S00234",
+          "delay_min": -18,
+          "bus": "L0141",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 9,
+          "map": "https://mtc.reclaimchennai.city/b/L0141"
+        },
+        {
+          "at": "11:11",
+          "route": "570",
+          "towards": "M.G.R.KOYAMBEDU",
+          "route_id": "570",
+          "stop_id": "S00234",
+          "delay_min": -3,
+          "bus": "K0351",
+          "trip": "timetabled",
+          "in_min": 9,
+          "map": "https://mtc.reclaimchennai.city/b/K0351"
+        },
+        {
+          "at": "11:11",
+          "route": "18A",
+          "towards": "KEELKATTALAI",
+          "route_id": "18A",
+          "stop_id": "S00188",
+          "delay_min": 8,
+          "bus": "K0476",
+          "trip": "timetabled",
+          "in_min": 9,
+          "map": "https://mtc.reclaimchennai.city/b/K0476"
+        },
+        {
+          "at": "11:12",
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "route_id": "D70",
+          "stop_id": "S00234",
+          "delay_min": -13,
+          "bus": "J1164",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 10,
+          "map": "https://mtc.reclaimchennai.city/b/J1164"
+        },
+        {
+          "at": "11:12",
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "route_id": "D70",
+          "stop_id": "S00234",
+          "delay_min": -4,
+          "bus": "L0113",
+          "service": "Deluxe",
+          "trip": "timetabled",
+          "in_min": 10,
+          "map": "https://mtc.reclaimchennai.city/b/L0113"
+        },
+        {
+          "at": "11:12",
+          "route": "154",
+          "towards": "ROYAPURAM B.T",
+          "route_id": "154",
+          "stop_id": "S00188",
+          "delay_min": -1,
+          "bus": "K1380",
+          "trip": "timetabled",
+          "in_min": 10,
+          "map": "https://mtc.reclaimchennai.city/b/K1380"
+        }
+      ]
+    },
+    "timetable": {
+      "routes": [
+        {
+          "route": "154",
+          "towards": "Poonamallee Terminus",
+          "departures": 16,
+          "first": "11:05",
+          "last": "11:59",
+          "every_min": 4
+        },
+        {
+          "route": "21GCT",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 15,
+          "first": "11:14",
+          "last": "11:58",
+          "every_min": 3
+        },
+        {
+          "route": "54",
+          "towards": "Poonamallee Terminus",
+          "departures": 14,
+          "first": "11:03",
+          "last": "12:00",
+          "every_min": 4
+        },
+        {
+          "route": "78",
+          "towards": "KOYAMBEDU CHATRAM",
+          "departures": 14,
+          "first": "11:05",
+          "last": "11:59",
+          "every_min": 4
+        },
+        {
+          "route": "119",
+          "towards": "GUINDY B.T",
+          "departures": 13,
+          "first": "11:01",
+          "last": "11:56",
+          "every_min": 5
+        },
+        {
+          "route": "78",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 13,
+          "first": "11:02",
+          "last": "11:57",
+          "every_min": 5
+        },
+        {
+          "route": "21G",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 12,
+          "first": "11:13",
+          "last": "12:02",
+          "every_min": 4
+        },
+        {
+          "route": "3",
+          "towards": "THYAGARAYA NAGAR BUS TERMINUS",
+          "departures": 11,
+          "first": "11:01",
+          "last": "12:01",
+          "every_min": 6
+        },
+        {
+          "route": "3",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 10,
+          "first": "11:08",
+          "last": "11:53",
+          "every_min": 5
+        },
+        {
+          "route": "49X",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 10,
+          "first": "11:09",
+          "last": "12:00",
+          "every_min": 6
+        },
+        {
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "departures": 9,
+          "first": "11:01",
+          "last": "12:01",
+          "every_min": 8
+        },
+        {
+          "route": "154",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 8,
+          "first": "11:03",
+          "last": "11:58",
+          "every_min": 8
+        },
+        {
+          "route": "119",
+          "towards": "SEMMANCHERI BUS STAND",
+          "departures": 8,
+          "first": "11:10",
+          "last": "11:55",
+          "every_min": 6
+        },
+        {
+          "route": "9M",
+          "towards": "A.G.S.OFFICER'S COLONY",
+          "departures": 7,
+          "first": "11:03",
+          "last": "11:58",
+          "every_min": 9
+        },
+        {
+          "route": "9M",
+          "towards": "CIT NAGAR",
+          "departures": 7,
+          "first": "11:07",
+          "last": "12:02",
+          "every_min": 9
+        },
+        {
+          "route": "D70",
+          "towards": "VELACHERY",
+          "departures": 7,
+          "first": "11:08",
+          "last": "11:58",
+          "every_min": 8
+        },
+        {
+          "route": "49X",
+          "towards": "Poonamallee Terminus",
+          "departures": 7,
+          "first": "11:11",
+          "last": "12:01",
+          "every_min": 8
+        },
+        {
+          "route": "18A",
+          "towards": "TAMBARAM WEST BUS STAND",
+          "departures": 7,
+          "first": "11:12",
+          "last": "12:02",
+          "every_min": 8
+        },
+        {
+          "route": "88K",
+          "towards": "KUNDRATHUR B.T",
+          "departures": 7,
+          "first": "11:12",
+          "last": "12:02",
+          "every_min": 8
+        },
+        {
+          "route": "88KCT",
+          "towards": "KUNDRATHUR B.T",
+          "departures": 7,
+          "first": "11:16",
+          "last": "12:01",
+          "every_min": 8
+        },
+        {
+          "route": "21GCT",
+          "towards": "MYLAPORE TANK",
+          "departures": 6,
+          "first": "11:01",
+          "last": "11:46",
+          "every_min": 9
+        },
+        {
+          "route": "119G",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 6,
+          "first": "11:02",
+          "last": "12:02",
+          "every_min": 12
+        },
+        {
+          "route": "49F",
+          "towards": "Poonamallee Terminus",
+          "departures": 6,
+          "first": "11:04",
+          "last": "11:37",
+          "every_min": 7
+        },
+        {
+          "route": "18AET",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 6,
+          "first": "11:11",
+          "last": "11:34",
+          "every_min": 5
+        },
+        {
+          "route": "E18",
+          "towards": "GUDUVANCHERI BUS TERMINUS",
+          "departures": 6,
+          "first": "11:13",
+          "last": "11:51",
+          "every_min": 8
+        },
+        {
+          "route": "S97",
+          "towards": "VELACHERY",
+          "departures": 5,
+          "first": "11:04",
+          "last": "11:45",
+          "every_min": 10
+        },
+        {
+          "route": "570CT",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 5,
+          "first": "11:04",
+          "last": "11:54",
+          "every_min": 13
+        },
+        {
+          "route": "54",
+          "towards": "ROYAPURAM B.T",
+          "departures": 5,
+          "first": "11:05",
+          "last": "11:45",
+          "every_min": 10
+        },
+        {
+          "route": "18A",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 5,
+          "first": "11:21",
+          "last": "11:49",
+          "every_min": 7
+        },
+        {
+          "route": "49F",
+          "towards": "Foreshore Estate Bus Terminus",
+          "departures": 4,
+          "first": "11:01",
+          "last": "12:01",
+          "every_min": 20
+        },
+        {
+          "route": "A51",
+          "towards": "ROYAPURAM B.T",
+          "departures": 4,
+          "first": "11:02",
+          "last": "11:47",
+          "every_min": 15
+        },
+        {
+          "route": "54E",
+          "towards": "Meppur",
+          "departures": 4,
+          "first": "11:04",
+          "last": "11:13",
+          "every_min": 3
+        },
+        {
+          "route": "113",
+          "towards": "Redhills Bus Terminus",
+          "departures": 4,
+          "first": "11:05",
+          "last": "12:00",
+          "every_min": 18
+        },
+        {
+          "route": "119G",
+          "towards": "Perumbakkam TNUHDB",
+          "departures": 4,
+          "first": "11:05",
+          "last": "11:40",
+          "every_min": 12
+        },
+        {
+          "route": "18AET",
+          "towards": "ROYAPURAM B.T",
+          "departures": 4,
+          "first": "11:06",
+          "last": "11:59",
+          "every_min": 18
+        },
+        {
+          "route": "113",
+          "towards": "GUINDY B.T",
+          "departures": 4,
+          "first": "11:08",
+          "last": "11:58",
+          "every_min": 17
+        },
+        {
+          "route": "V51",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 4,
+          "first": "11:09",
+          "last": "11:54",
+          "every_min": 15
+        },
+        {
+          "route": "570",
+          "towards": "KOYAMBEDU CHATRAM",
+          "departures": 4,
+          "first": "11:09",
+          "last": "11:54",
+          "every_min": 15
+        },
+        {
+          "route": "170C",
+          "towards": "VYASARPADI",
+          "departures": 4,
+          "first": "11:10",
+          "last": "11:50",
+          "every_min": 13
+        },
+        {
+          "route": "3CT",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 4,
+          "first": "11:10",
+          "last": "11:55",
+          "every_min": 15
+        },
+        {
+          "route": "570",
+          "towards": "SIRUSERI I.T.PARK",
+          "departures": 4,
+          "first": "11:10",
+          "last": "12:00",
+          "every_min": 17
+        },
+        {
+          "route": "21GCT",
+          "towards": "Island Ground",
+          "departures": 4,
+          "first": "11:14",
+          "last": "11:53",
+          "every_min": 13
+        },
+        {
+          "route": "21EET",
+          "towards": "IYYAPPANTHANGAL",
+          "departures": 4,
+          "first": "11:15",
+          "last": "11:43",
+          "every_min": 9
+        },
+        {
+          "route": "V51",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 4,
+          "first": "11:17",
+          "last": "12:02",
+          "every_min": 15
+        },
+        {
+          "route": "21G",
+          "towards": "ISLAND GROUND",
+          "departures": 4,
+          "first": "11:20",
+          "last": "12:00",
+          "every_min": 13
+        },
+        {
+          "route": "49",
+          "towards": "IYYAPPANTHANGAL BUS TERMINUS",
+          "departures": 4,
+          "first": "11:21",
+          "last": "11:45",
+          "every_min": 8
+        },
+        {
+          "route": "597",
+          "towards": "Thiruvallur B.T",
+          "departures": 4,
+          "first": "11:25",
+          "last": "11:49",
+          "every_min": 8
+        },
+        {
+          "route": "49",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 3,
+          "first": "11:01",
+          "last": "11:51",
+          "every_min": 25
+        },
+        {
+          "route": "S35",
+          "towards": "EKKATUTHANGAL DEFENCE COLONY",
+          "departures": 3,
+          "first": "11:02",
+          "last": "11:42",
+          "every_min": 20
+        },
+        {
+          "route": "45B",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 3,
+          "first": "11:03",
+          "last": "11:48",
+          "every_min": 23
+        },
+        {
+          "route": "60A",
+          "towards": "KUNDRATHUR B.T",
+          "departures": 3,
+          "first": "11:03",
+          "last": "11:18",
+          "every_min": 8
+        },
+        {
+          "route": "154CT",
+          "towards": "IYYAPPANTHANGAL BUS TERMINUS",
+          "departures": 3,
+          "first": "11:04",
+          "last": "11:44",
+          "every_min": 20
+        },
+        {
+          "route": "S13",
+          "towards": "VELACHERY",
+          "departures": 3,
+          "first": "11:05",
+          "last": "12:00",
+          "every_min": 28
+        },
+        {
+          "route": "M70",
+          "towards": "KOYAMBEDU CHATRAM",
+          "departures": 3,
+          "first": "11:06",
+          "last": "12:01",
+          "every_min": 28
+        },
+        {
+          "route": "S30CT",
+          "towards": "GUINDY B.T",
+          "departures": 3,
+          "first": "11:07",
+          "last": "11:47",
+          "every_min": 20
+        },
+        {
+          "route": "M70",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 3,
+          "first": "11:08",
+          "last": "11:53",
+          "every_min": 23
+        },
+        {
+          "route": "51A",
+          "towards": "TAMBARAM EAST B.T",
+          "departures": 3,
+          "first": "11:11",
+          "last": "11:56",
+          "every_min": 23
+        },
+        {
+          "route": "88KCT",
+          "towards": "SAIDAPET DEPOT",
+          "departures": 3,
+          "first": "11:12",
+          "last": "12:02",
+          "every_min": 25
+        },
+        {
+          "route": "E18",
+          "towards": "ROYAPURAM B.T",
+          "departures": 3,
+          "first": "11:12",
+          "last": "11:57",
+          "every_min": 23
+        },
+        {
+          "route": "570P",
+          "towards": "Perumbakkam TNUHDB",
+          "departures": 3,
+          "first": "11:14",
+          "last": "11:49",
+          "every_min": 18
+        },
+        {
+          "route": "170C",
+          "towards": "T.V.K.NAGAR",
+          "departures": 3,
+          "first": "11:15",
+          "last": "12:00",
+          "every_min": 23
+        },
+        {
+          "route": "S30CT",
+          "towards": "GUINDY LABOUR COLONY",
+          "departures": 3,
+          "first": "11:15",
+          "last": "11:55",
+          "every_min": 20
+        },
+        {
+          "route": "D70CT",
+          "towards": "AMBATTUR I.E",
+          "departures": 3,
+          "first": "11:16",
+          "last": "11:58",
+          "every_min": 21
+        },
+        {
+          "route": "3CT",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 3,
+          "first": "11:18",
+          "last": "11:43",
+          "every_min": 13
+        },
+        {
+          "route": "51AX",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 3,
+          "first": "11:20",
+          "last": "11:50",
+          "every_min": 15
+        },
+        {
+          "route": "G18",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 3,
+          "first": "11:24",
+          "last": "11:54",
+          "every_min": 15
+        },
+        {
+          "route": "570CT",
+          "towards": "SIRUSERI I.T.PARK",
+          "departures": 3,
+          "first": "11:30",
+          "last": "12:00",
+          "every_min": 15
+        },
+        {
+          "route": "54P",
+          "towards": "THYAGARAYA NAGAR BUS TERMINUS",
+          "departures": 2,
+          "first": "11:01",
+          "last": "11:46",
+          "every_min": 45
+        },
+        {
+          "route": "51AX",
+          "towards": "TAMBARAM WEST BUS STAND",
+          "departures": 2,
+          "first": "11:02",
+          "last": "11:32",
+          "every_min": 30
+        },
+        {
+          "route": "B18",
+          "towards": "KCBT - KILAMBAKKAM",
+          "departures": 2,
+          "first": "11:02",
+          "last": "11:05",
+          "every_min": 3
+        },
+        {
+          "route": "60",
+          "towards": "ANAKAPUTHUR",
+          "departures": 2,
+          "first": "11:03",
+          "last": "11:06",
+          "every_min": 3
+        },
+        {
+          "route": "18A",
+          "towards": "SAIDAPET DEPOT",
+          "departures": 2,
+          "first": "11:03",
+          "last": "11:43",
+          "every_min": 40
+        },
+        {
+          "route": "52G",
+          "towards": "COWL BAZAR RATION SHOP",
+          "departures": 2,
+          "first": "11:04",
+          "last": "11:07",
+          "every_min": 3
+        },
+        {
+          "route": "88K",
+          "towards": "ROYAPURAM B.T",
+          "departures": 2,
+          "first": "11:04",
+          "last": "11:39",
+          "every_min": 35
+        },
+        {
+          "route": "51ACT",
+          "towards": "Medavakkam",
+          "departures": 2,
+          "first": "11:05",
+          "last": "11:35",
+          "every_min": 30
+        },
+        {
+          "route": "170CET",
+          "towards": "MANALI BUS TERMINUS",
+          "departures": 2,
+          "first": "11:05",
+          "last": "12:00",
+          "every_min": 55
+        },
+        {
+          "route": "114R",
+          "towards": "Redhills Bus Terminus",
+          "departures": 2,
+          "first": "11:05",
+          "last": "12:00",
+          "every_min": 55
+        },
+        {
+          "route": "170CE",
+          "towards": "MANALI B.T",
+          "departures": 2,
+          "first": "11:05",
+          "last": "12:00",
+          "every_min": 55
+        },
+        {
+          "route": "597",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 2,
+          "first": "11:06",
+          "last": "12:01",
+          "every_min": 55
+        },
+        {
+          "route": "51BCT",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 2,
+          "first": "11:06",
+          "last": "11:14",
+          "every_min": 8
+        },
+        {
+          "route": "18RX",
+          "towards": "KEELKATTALAI",
+          "departures": 2,
+          "first": "11:07",
+          "last": "11:10",
+          "every_min": 3
+        },
+        {
+          "route": "18R",
+          "towards": "NANGANALLUR BUS TERMINUS",
+          "departures": 2,
+          "first": "11:08",
+          "last": "11:11",
+          "every_min": 3
+        },
+        {
+          "route": "S30",
+          "towards": "UDHYAM THEATER OR ASHOK PILLAR",
+          "departures": 2,
+          "first": "11:08",
+          "last": "11:09",
+          "every_min": 1
+        },
+        {
+          "route": "18N",
+          "towards": "KEELKATTALAI",
+          "departures": 2,
+          "first": "11:10",
+          "last": "11:15",
+          "every_min": 5
+        },
+        {
+          "route": "18D",
+          "towards": "KEELKATTALAI",
+          "departures": 2,
+          "first": "11:12",
+          "last": "12:02",
+          "every_min": 50
+        },
+        {
+          "route": "18X",
+          "towards": "OONAMANCHERI",
+          "departures": 2,
+          "first": "11:13",
+          "last": "11:17",
+          "every_min": 4
+        },
+        {
+          "route": "52",
+          "towards": "POZHICHALUR",
+          "departures": 2,
+          "first": "11:13",
+          "last": "11:16",
+          "every_min": 3
+        },
+        {
+          "route": "S97",
+          "towards": "Guindy Metro Station",
+          "departures": 2,
+          "first": "11:13",
+          "last": "11:48",
+          "every_min": 35
+        },
+        {
+          "route": "N45B",
+          "towards": "KEELKATTALAI",
+          "departures": 2,
+          "first": "11:14",
+          "last": "11:17",
+          "every_min": 3
+        },
+        {
+          "route": "52B",
+          "towards": "Hasthinapuram",
+          "departures": 2,
+          "first": "11:15",
+          "last": "11:18",
+          "every_min": 3
+        },
+        {
+          "route": "M18C",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 2,
+          "first": "11:18",
+          "last": "11:58",
+          "every_min": 40
+        },
+        {
+          "route": "549",
+          "towards": "THIRUVANMIYUR B.T",
+          "departures": 2,
+          "first": "11:19",
+          "last": "11:49",
+          "every_min": 30
+        },
+        {
+          "route": "19",
+          "towards": "M.G.R.KOYAMBEDU",
+          "departures": 2,
+          "first": "11:19",
+          "last": "11:44",
+          "every_min": 25
+        },
+        {
+          "route": "54L",
+          "towards": "Poonamallee Terminus",
+          "departures": 2,
+          "first": "11:24",
+          "last": "11:27",
+          "every_min": 3
+        },
+        {
+          "route": "88KCT",
+          "towards": "M.G.R.CENTRAL R.S",
+          "departures": 2,
+          "first": "11:24",
+          "last": "11:44",
+          "every_min": 20
+        },
+        {
+          "route": "54V",
+          "towards": "Veppambaattu",
+          "departures": 2,
+          "first": "11:25",
+          "last": "11:29",
+          "every_min": 4
+        },
+        {
+          "route": "49F",
+          "towards": "IYYAPPANTHANGAL BUS TERMINUS",
+          "departures": 2,
+          "first": "11:27",
+          "last": "11:31",
+          "every_min": 4
+        },
+        {
+          "route": "3CT",
+          "towards": "VELACHERY",
+          "departures": 2,
+          "first": "11:29",
+          "last": "11:54",
+          "every_min": 25
+        },
+        {
+          "route": "18CT",
+          "towards": "SAIDAPET METRO",
+          "departures": 2,
+          "first": "11:29",
+          "last": "11:59",
+          "every_min": 30
+        },
+        {
+          "route": "S12",
+          "towards": "Velachery Railway Station",
+          "departures": 2,
+          "first": "11:30",
+          "last": "12:02",
+          "every_min": 32
+        },
+        {
+          "route": "154CT",
+          "towards": "Dlf Or L And T",
+          "departures": 2,
+          "first": "11:30",
+          "last": "11:33",
+          "every_min": 3
+        },
+        {
+          "route": "188C",
+          "towards": "KUNDRATHUR B.T",
+          "departures": 2,
+          "first": "11:30",
+          "last": "11:34",
+          "every_min": 4
+        },
+        {
+          "route": "49K",
+          "towards": "PORUR JUNCTION",
+          "departures": 2,
+          "first": "11:30",
+          "last": "11:34",
+          "every_min": 4
+        },
+        {
+          "route": "154CT",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 2,
+          "first": "11:31",
+          "last": "11:33",
+          "every_min": 2
+        },
+        {
+          "route": "54K",
+          "towards": "Nemam",
+          "departures": 2,
+          "first": "11:32",
+          "last": "11:36",
+          "every_min": 4
+        },
+        {
+          "route": "188ET",
+          "towards": "KUNDRATHUR B.T",
+          "departures": 2,
+          "first": "11:33",
+          "last": "11:37",
+          "every_min": 4
+        },
+        {
+          "route": "54T",
+          "towards": "CHEMBARAMBAKKAM",
+          "departures": 2,
+          "first": "11:33",
+          "last": "11:36",
+          "every_min": 3
+        },
+        {
+          "route": "G18",
+          "towards": "TAMBARAM WEST BUS STAND",
+          "departures": 2,
+          "first": "11:34",
+          "last": "11:37",
+          "every_min": 3
+        },
+        {
+          "route": "S35",
+          "towards": "UDHYAM THEATER OR ASHOK PILLAR",
+          "departures": 2,
+          "first": "11:34",
+          "last": "11:36",
+          "every_min": 2
+        },
+        {
+          "route": "D70X",
+          "towards": "AMBATTUR I.E",
+          "departures": 2,
+          "first": "11:35",
+          "last": "11:50",
+          "every_min": 15
+        },
+        {
+          "route": "D70CT",
+          "towards": "Velachery",
+          "departures": 2,
+          "first": "11:37",
+          "last": "12:02",
+          "every_min": 25
+        },
+        {
+          "route": "60G",
+          "towards": "POZHICHALUR",
+          "departures": 2,
+          "first": "11:43",
+          "last": "11:46",
+          "every_min": 3
+        },
+        {
+          "route": "G18",
+          "towards": "GUDUVANCHERI BUS TERMINUS",
+          "departures": 2,
+          "first": "11:49",
+          "last": "11:52",
+          "every_min": 3
+        },
+        {
+          "route": "54P",
+          "towards": "Mangadu",
+          "departures": 2,
+          "first": "11:52",
+          "last": "11:55",
+          "every_min": 3
+        },
+        {
+          "route": "54G",
+          "towards": "Kuthambakkam",
+          "departures": 2,
+          "first": "11:57",
+          "last": "12:01",
+          "every_min": 4
+        },
+        {
+          "route": "S30",
+          "towards": "SAIDAPET",
+          "departures": 2,
+          "first": "11:59",
+          "last": "12:00",
+          "every_min": 1
+        },
+        {
+          "route": "5G",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "11:01",
+          "last": "11:01",
+          "every_min": null
+        },
+        {
+          "route": "21PCT",
+          "towards": "PUZHUTHIVAKKAM B.T",
+          "departures": 1,
+          "first": "11:03",
+          "last": "11:03",
+          "every_min": null
+        },
+        {
+          "route": "S30K",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 1,
+          "first": "11:05",
+          "last": "11:05",
+          "every_min": null
+        },
+        {
+          "route": "60A",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:06",
+          "last": "11:06",
+          "every_min": null
+        },
+        {
+          "route": "D70X",
+          "towards": "Velachery Railway Station",
+          "departures": 1,
+          "first": "11:06",
+          "last": "11:06",
+          "every_min": null
+        },
+        {
+          "route": "51BET",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 1,
+          "first": "11:08",
+          "last": "11:08",
+          "every_min": null
+        },
+        {
+          "route": "70J",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 1,
+          "first": "11:08",
+          "last": "11:08",
+          "every_min": null
+        },
+        {
+          "route": "A45B",
+          "towards": "ANNA SQUARE B.T",
+          "departures": 1,
+          "first": "11:10",
+          "last": "11:10",
+          "every_min": null
+        },
+        {
+          "route": "18D",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:12",
+          "last": "11:12",
+          "every_min": null
+        },
+        {
+          "route": "N45B",
+          "towards": "Island Ground",
+          "departures": 1,
+          "first": "11:12",
+          "last": "11:12",
+          "every_min": null
+        },
+        {
+          "route": "154P",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "11:14",
+          "last": "11:14",
+          "every_min": null
+        },
+        {
+          "route": "9MET",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:16",
+          "last": "11:16",
+          "every_min": null
+        },
+        {
+          "route": "A51CT",
+          "towards": "PARRYS CORNER",
+          "departures": 1,
+          "first": "11:18",
+          "last": "11:18",
+          "every_min": null
+        },
+        {
+          "route": "570ET",
+          "towards": "Thiruporur Bus Stand",
+          "departures": 1,
+          "first": "11:20",
+          "last": "11:20",
+          "every_min": null
+        },
+        {
+          "route": "70LCT",
+          "towards": "Korattur Bus Terminus",
+          "departures": 1,
+          "first": "11:20",
+          "last": "11:20",
+          "every_min": null
+        },
+        {
+          "route": "113A",
+          "towards": "GUINDY TVK ESTATE",
+          "departures": 1,
+          "first": "11:20",
+          "last": "11:20",
+          "every_min": null
+        },
+        {
+          "route": "51M",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "11:22",
+          "last": "11:22",
+          "every_min": null
+        },
+        {
+          "route": "18P",
+          "towards": "Royapuram",
+          "departures": 1,
+          "first": "11:24",
+          "last": "11:24",
+          "every_min": null
+        },
+        {
+          "route": "500W",
+          "towards": "SAIDAPET WEST BUS STAND",
+          "departures": 1,
+          "first": "11:24",
+          "last": "11:24",
+          "every_min": null
+        },
+        {
+          "route": "88D",
+          "towards": "SAIDAPET WEST (JAYARAJ THEATRE)",
+          "departures": 1,
+          "first": "11:24",
+          "last": "11:24",
+          "every_min": null
+        },
+        {
+          "route": "570ET",
+          "towards": "KOYAMBEDU CHATRAM",
+          "departures": 1,
+          "first": "11:24",
+          "last": "11:24",
+          "every_min": null
+        },
+        {
+          "route": "S30K",
+          "towards": "Kotturpuram",
+          "departures": 1,
+          "first": "11:25",
+          "last": "11:25",
+          "every_min": null
+        },
+        {
+          "route": "70CT",
+          "towards": "AVADI B.T",
+          "departures": 1,
+          "first": "11:25",
+          "last": "11:25",
+          "every_min": null
+        },
+        {
+          "route": "49K",
+          "towards": "MANDAVELI B.T",
+          "departures": 1,
+          "first": "11:26",
+          "last": "11:26",
+          "every_min": null
+        },
+        {
+          "route": "54B",
+          "towards": "SAIDAPET METRO",
+          "departures": 1,
+          "first": "11:27",
+          "last": "11:27",
+          "every_min": null
+        },
+        {
+          "route": "45B",
+          "towards": "ISLAND GROUND",
+          "departures": 1,
+          "first": "11:30",
+          "last": "11:30",
+          "every_min": null
+        },
+        {
+          "route": "70J",
+          "towards": "J J Nagar West Terminus",
+          "departures": 1,
+          "first": "11:30",
+          "last": "11:30",
+          "every_min": null
+        },
+        {
+          "route": "60",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:38",
+          "last": "11:38",
+          "every_min": null
+        },
+        {
+          "route": "188A",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "11:39",
+          "last": "11:39",
+          "every_min": null
+        },
+        {
+          "route": "21G",
+          "towards": "Island Ground",
+          "departures": 1,
+          "first": "11:39",
+          "last": "11:39",
+          "every_min": null
+        },
+        {
+          "route": "18E",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:41",
+          "last": "11:41",
+          "every_min": null
+        },
+        {
+          "route": "D70X",
+          "towards": "Ambattur Industrial Estate",
+          "departures": 1,
+          "first": "11:42",
+          "last": "11:42",
+          "every_min": null
+        },
+        {
+          "route": "52K",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:44",
+          "last": "11:44",
+          "every_min": null
+        },
+        {
+          "route": "18RX",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:45",
+          "last": "11:45",
+          "every_min": null
+        },
+        {
+          "route": "S18D",
+          "towards": "SAIDAPET",
+          "departures": 1,
+          "first": "11:48",
+          "last": "11:48",
+          "every_min": null
+        },
+        {
+          "route": "52B",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:50",
+          "last": "11:50",
+          "every_min": null
+        },
+        {
+          "route": "A51CT",
+          "towards": "M.G.R.CENTRAL R.S",
+          "departures": 1,
+          "first": "11:53",
+          "last": "11:53",
+          "every_min": null
+        },
+        {
+          "route": "21P",
+          "towards": "Royapuram",
+          "departures": 1,
+          "first": "11:54",
+          "last": "11:54",
+          "every_min": null
+        },
+        {
+          "route": "21P",
+          "towards": "Island Ground",
+          "departures": 1,
+          "first": "11:54",
+          "last": "11:54",
+          "every_min": null
+        },
+        {
+          "route": "113A",
+          "towards": "KOLATHUR TEACHERS COLONY",
+          "departures": 1,
+          "first": "11:55",
+          "last": "11:55",
+          "every_min": null
+        },
+        {
+          "route": "18R",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:55",
+          "last": "11:55",
+          "every_min": null
+        },
+        {
+          "route": "88C",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:55",
+          "last": "11:55",
+          "every_min": null
+        },
+        {
+          "route": "18A",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:57",
+          "last": "11:57",
+          "every_min": null
+        },
+        {
+          "route": "88KET",
+          "towards": "ROYAPURAM B.T",
+          "departures": 1,
+          "first": "11:57",
+          "last": "11:57",
+          "every_min": null
+        },
+        {
+          "route": "88C",
+          "towards": "Royapuram BS",
+          "departures": 1,
+          "first": "11:58",
+          "last": "11:58",
+          "every_min": null
+        },
+        {
+          "route": "52C",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "12:00",
+          "last": "12:00",
+          "every_min": null
+        },
+        {
+          "route": "M18C",
+          "towards": "KEELKATTALAI",
+          "departures": 1,
+          "first": "12:01",
+          "last": "12:01",
+          "every_min": null
+        },
+        {
+          "route": "51A",
+          "towards": "THYAGARAYA NAGAR",
+          "departures": 1,
+          "first": "12:01",
+          "last": "12:01",
+          "every_min": null
+        },
+        {
+          "route": "45BET",
+          "towards": "ANNA SQUARE B.T",
+          "departures": 1,
+          "first": "12:01",
+          "last": "12:01",
+          "every_min": null
+        },
+        {
+          "route": "S11",
+          "towards": "GUINDY RAILWAY STATION",
+          "departures": 1,
+          "first": "12:02",
+          "last": "12:02",
+          "every_min": null
+        }
+      ],
+      "departures": [
+        {
+          "at": "11:01",
+          "route": "3",
+          "towards": "THYAGARAYA NAGAR BUS TERMINUS",
+          "ride_to_last_stop_min": 16
+        },
+        {
+          "at": "11:01",
+          "route": "5G",
+          "towards": "THYAGARAYA NAGAR",
+          "ride_to_last_stop_min": 12
+        },
+        {
+          "at": "11:01",
+          "route": "21GCT",
+          "towards": "MYLAPORE TANK",
+          "ride_to_last_stop_min": 22
+        },
+        {
+          "at": "11:01",
+          "route": "49",
+          "towards": "THIRUVANMIYUR B.T",
+          "ride_to_last_stop_min": 24
+        },
+        {
+          "at": "11:01",
+          "route": "49F",
+          "towards": "Foreshore Estate Bus Terminus",
+          "ride_to_last_stop_min": 23
+        },
+        {
+          "at": "11:01",
+          "route": "54P",
+          "towards": "THYAGARAYA NAGAR BUS TERMINUS",
+          "ride_to_last_stop_min": 13
+        },
+        {
+          "at": "11:01",
+          "route": "D70",
+          "towards": "AMBATTUR INDUSTRIAL ESTATE B.T",
+          "ride_to_last_stop_min": 42
+        },
+        {
+          "at": "11:01",
+          "route": "119",
+          "towards": "GUINDY B.T",
+          "ride_to_last_stop_min": 3
+        },
+        {
+          "at": "11:02",
+          "route": "51AX",
+          "towards": "TAMBARAM WEST BUS STAND",
+          "ride_to_last_stop_min": 42
+        },
+        {
+          "at": "11:02",
+          "route": "A51",
+          "towards": "ROYAPURAM B.T",
+          "ride_to_last_stop_min": 51
+        },
+        {
+          "at": "11:02",
+          "route": "B18",
+          "towards": "KCBT - KILAMBAKKAM",
+          "ride_to_last_stop_min": 43
+        },
+        {
+          "at": "11:02",
+          "route": "78",
+          "towards": "THIRUVANMIYUR B.T",
+          "ride_to_last_stop_min": 23
+        },
+        {
+          "at": "11:02",
+          "route": "S35",
+          "towards": "EKKATUTHANGAL DEFENCE COLONY",
+          "ride_to_last_stop_min": 13
+        },
+        {
+          "at": "11:02",
+          "route": "119G",
+          "towards": "GUINDY TVK ESTATE",
+          "ride_to_last_stop_min": 1
+        },
+        {
+          "at": "11:03",
+          "route": "9M",
+          "towards": "A.G.S.OFFICER'S COLONY",
+          "ride_to_last_stop_min": 22
+        },
+        {
+          "at": "11:03",
+          "route": "21PCT",
+          "towards": "PUZHUTHIVAKKAM B.T",
+          "ride_to_last_stop_min": 14
+        },
+        {
+          "at": "11:03",
+          "route": "60",
+          "towards": "ANAKAPUTHUR",
+          "ride_to_last_stop_min": 31
+        },
+        {
+          "at": "11:03",
+          "route": "154",
+          "towards": "THYAGARAYA NAGAR",
+          "ride_to_last_stop_min": 12
+        },
+        {
+          "at": "11:03",
+          "route": "18A",
+          "towards": "SAIDAPET DEPOT",
+          "ride_to_last_stop_min": 11
+        },
+        {
+          "at": "11:03",
+          "route": "45B",
+          "towards": "GUINDY TVK ESTATE",
+          "ride_to_last_stop_min": 5
+        },
+        {
+          "at": "11:03",
+          "route": "54",
+          "towards": "Poonamallee Terminus",
+          "ride_to_last_stop_min": 32
+        },
+        {
+          "at": "11:03",
+          "route": "60A",
+          "towards": "KUNDRATHUR B.T",
+          "ride_to_last_stop_min": 40
+        },
+        {
+          "at": "11:04",
+          "route": "54E",
+          "towards": "Meppur",
+          "ride_to_last_stop_min": 65
+        },
+        {
+          "at": "11:04",
+          "route": "49F",
+          "towards": "Poonamallee Terminus",
+          "ride_to_last_stop_min": 40
+        },
+        {
+          "at": "11:04",
+          "route": "52G",
+          "towards": "COWL BAZAR RATION SHOP",
+          "ride_to_last_stop_min": 29
+        },
+        {
+          "at": "11:04",
+          "route": "88K",
+          "towards": "ROYAPURAM B.T",
+          "ride_to_last_stop_min": 52
+        },
+        {
+          "at": "11:04",
+          "route": "S97",
+          "towards": "VELACHERY",
+          "ride_to_last_stop_min": 20
+        },
+        {
+          "at": "11:04",
+          "route": "154CT",
+          "towards": "IYYAPPANTHANGAL BUS TERMINUS",
+          "ride_to_last_stop_min": 29
+        },
+        {
+          "at": "11:04",
+          "route": "570CT",
+          "towards": "GUINDY TVK ESTATE",
+          "ride_to_last_stop_min": 7
+        },
+        {
+          "at": "11:05",
+          "route": "154",
+          "towards": "Poonamallee Terminus",
+          "ride_to_last_stop_min": 43
+        }
+      ],
+      "more": 502
+    },
+    "source": "Chennai MTC timetable (GTFS mtc.zip chennai-one-2026-10-17+loopfix-2026-12-06, plan 20261211-5b11e72b) + live GTFS-Realtime"
+  },
+  "longitudinalTripChangeNote": "Single-session real snapshot captured (30-minute continuous soak not run synchronously; must be calibrated in live observation)."
+}

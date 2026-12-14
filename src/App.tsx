@@ -7,6 +7,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.tsx';
 import { TransitProvider } from './context/TransitContext.tsx';
 import { AlertsPage } from './pages/AlertsPage.tsx';
+import { CompanionPage } from './pages/CompanionPage.tsx';
 import { InspectorPage } from './pages/InspectorPage.tsx';
 import { LivePage } from './pages/LivePage.tsx';
 import { PlannerPage } from './pages/PlannerPage.tsx';
@@ -21,6 +22,9 @@ export default function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<PlannerPage />} />
+            <Route path="/track" element={<CompanionPage />} />
+            <Route path="/buses" element={<CompanionPage />} />
+            <Route path="/companion" element={<CompanionPage />} />
             <Route path="/routes" element={<RoutesPage />} />
             <Route path="/stops" element={<StopsPage />} />
             <Route path="/live" element={<LivePage />} />

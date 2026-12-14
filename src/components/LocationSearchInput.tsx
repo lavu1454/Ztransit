@@ -1,6 +1,9 @@
-import { LocateFixed, MapPin, RotateCcw, Search, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
-import type { LocationCandidate } from '../../shared/types.ts';
+import { Clock, LocateFixed, MapPin, RotateCcw, Search, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { SIMPLE_COPY } from '../../shared/simpleCopy.ts';
+import type { CanonicalStop, LocationCandidate, SuggestedPlace } from '../../shared/types.ts';
+import { useTransit } from '../context/TransitContext.tsx';
+import { COPY } from '../i18n.ts';
 
 interface LocationSearchInputProps {
   label: string;
@@ -10,6 +13,47 @@ interface LocationSearchInputProps {
   onUseMyLocation?: () => void;
   locating?: boolean;
   locationActionLabel?: string;
+  suggestedPlaces?: SuggestedPlace[];
+  recentPlaces?: LocationCandidate[];
+  onRemoveRecent?: (id: string) => void;
+  onClearRecent?: () => void;
+}
+
+function stopToCandidate(stop: CanonicalStop): LocationCandidate {
+  return {
+    id: stop.id,
+    feedId: stop.feedId,
+    sourceStopId: stop.sourceStopId,
+    name: stop.stopName,
+    lat: stop.stopLat,
+    lon: stop.stopLon,
+    kind: 'gtfs_stop',
+    source: 'Local stop directory',
+    confidence: 'exact',
+  };
+}
+
+function suggestedToCandidate(place: SuggestedPlace): LocationCandidate {
+  return {
+    id: place.stopId,
+    feedId: place.feedId,
+    sourceStopId: place.sourceStopId,
+    name: place.name,
+    lat: place.lat,
+    lon: place.lon,
+    kind: 'gtfs_stop',
+    source: 'SQLite GTFS (MTC)',
+    confidence: 'exact',
+  };
+}
+
+function getFriendlyCandidateTag(
+  cand: LocationCandidate,
+  tags: { stopTag: string; metroTag: string; placeTag: string }
+): string {
+  if (cand.feedId === 'cmrl') return tags.metroTag;
+  if (cand.kind === 'gtfs_stop') return tags.stopTag;
+  return tags.placeTag;
 }
 
 export function LocationSearchInput({
@@ -19,18 +63,29 @@ export function LocationSearchInput({
   onSelect,
   onUseMyLocation,
   locating = false,
-  locationActionLabel = 'Near me',
+  locationActionLabel,
+  suggestedPlaces = [],
+  recentPlaces = [],
+  onRemoveRecent,
+  onClearRecent,
 }: LocationSearchInputProps) {
+  const { lang } = useTransit();
+  const s = COPY[lang].search;
+  const p = SIMPLE_COPY[lang].planner;
   const inputId = useId();
   const listboxId = useId();
+
   const [query, setQuery] = useState(value?.name || '');
+  const [focused, setFocused] = useState(false);
   const [candidates, setCandidates] = useState<LocationCandidate[]>([]);
-  const [sourceUsed, setSourceUsed] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [searchedOnce, setSearchedOnce] = useState(false);
+  const [searchedAddress, setSearchedAddress] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(-1);
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const userEditingRef = useRef(false);
+  const reqSeqRef = useRef(0);
 
   useEffect(() => {
     if (userEditingRef.current) {
@@ -39,60 +94,130 @@ export function LocationSearchInput({
     }
     setQuery(value?.name || '');
     setCandidates([]);
-    setSearchedOnce(false);
+    setSearchedAddress(false);
     setError(null);
     setActiveIndex(-1);
   }, [value]);
 
-  async function runSearch(searchTerm: string) {
-    const q = searchTerm.trim();
-    if (!q) return;
-    setLoading(true);
-    setError(null);
-    setSearchedOnce(true);
-    setActiveIndex(-1);
-    try {
-      const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
-      const data = (await res.json()) as {
-        candidates?: LocationCandidate[];
-        sourceUsed?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        setError(data.error || 'Search failed');
-        setCandidates([]);
-      } else {
-        const list = data.candidates || [];
-        setCandidates(list);
-        setSourceUsed(data.sourceUsed || null);
-        if (list.length > 0) {
-          setActiveIndex(0);
-        }
+  // Close focus panels on outside click
+  useEffect(() => {
+    const onMouseDown = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setFocused(false);
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Network error');
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    return () => document.removeEventListener('mousedown', onMouseDown);
+  }, []);
+
+  // Local SQLite stop autocomplete ONLY while typing (NEVER hits Nominatim on autocomplete)
+  useEffect(() => {
+    if (value) return;
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
       setCandidates([]);
-    } finally {
       setLoading(false);
+      return;
     }
-  }
+
+    const seq = ++reqSeqRef.current;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(
+          `/api/search/stops?feed=mtc&limit=6&q=${encodeURIComponent(trimmed)}`,
+          { signal: controller.signal }
+        );
+        if (seq !== reqSeqRef.current) return;
+        if (res.ok) {
+          const data = (await res.json()) as { stops?: CanonicalStop[] };
+          const list = (data.stops || []).map(stopToCandidate);
+          setCandidates(list);
+          setActiveIndex(list.length > 0 ? 0 : -1);
+        }
+      } catch {
+        // aborted or transient network error
+      } finally {
+        if (seq === reqSeqRef.current) setLoading(false);
+      }
+    }, 180);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [query, value]);
+
+  // Explicit address search (Nominatim + local DB) ONLY on Search submit / Enter
+  const runExplicitSearch = useCallback(
+    async (searchTerm: string) => {
+      const q = searchTerm.trim();
+      if (!q) return;
+      const seq = ++reqSeqRef.current;
+      setLoading(true);
+      setError(null);
+      setSearchedAddress(true);
+      setActiveIndex(-1);
+      try {
+        const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
+        const data = (await res.json()) as {
+          candidates?: LocationCandidate[];
+          error?: string;
+        };
+        if (seq !== reqSeqRef.current) return;
+        if (!res.ok) {
+          setError(
+            data.error ||
+              (lang === 'ta'
+                ? 'இப்போது தேட முடியவில்லை. மீண்டும் முயல்க.'
+                : 'Could not search right now. Please try again.')
+          );
+          setCandidates([]);
+        } else {
+          const list = data.candidates || [];
+          setCandidates(list);
+          setActiveIndex(list.length > 0 ? 0 : -1);
+        }
+      } catch {
+        if (seq !== reqSeqRef.current) return;
+        setError(
+          lang === 'ta'
+            ? 'இணைய இணைப்புச் சிக்கல். சிறிது நேரம் கழித்து மீண்டும் முயல்க.'
+            : 'Could not reach search right now. Check your connection and try again.'
+        );
+        setCandidates([]);
+      } finally {
+        if (seq === reqSeqRef.current) setLoading(false);
+      }
+    },
+    [lang]
+  );
 
   function handlePick(cand: LocationCandidate) {
+    reqSeqRef.current++;
     onSelect(cand);
     setQuery(cand.name);
     setCandidates([]);
     setActiveIndex(-1);
+    setFocused(false);
   }
 
   const activeValueText = value ? value.name : query;
-  const showDropdown = !value && candidates.length > 0;
+  const showDropdown = !value && focused && candidates.length > 0;
+  const showFocusChips =
+    !value &&
+    focused &&
+    query.trim().length < 2 &&
+    (suggestedPlaces.length > 0 || recentPlaces.length > 0);
   const activeOptionId =
     showDropdown && activeIndex >= 0 && activeIndex < candidates.length
       ? `${listboxId}-opt-${activeIndex}`
       : undefined;
 
   return (
-    <div className="space-y-2">
+    <div ref={containerRef} className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={inputId}
@@ -107,10 +232,10 @@ export function LocationSearchInput({
             onClick={onUseMyLocation}
             disabled={locating}
             style={{ color: 'var(--blue)' }}
-            className="min-h-[36px] px-2 text-[13px] font-medium hover:underline inline-flex items-center gap-1.5 rounded-md disabled:opacity-50"
+            className="min-h-[44px] px-2 text-[13px] font-medium hover:underline inline-flex items-center gap-1.5 rounded-md disabled:opacity-50"
           >
-            <LocateFixed className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{locating ? 'Locating...' : locationActionLabel}</span>
+            <LocateFixed className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{locating ? s.locating : locationActionLabel || p.originNearMeDefault}</span>
           </button>
         ) : null}
       </div>
@@ -121,20 +246,25 @@ export function LocationSearchInput({
             id={inputId}
             type="text"
             role="combobox"
-            aria-expanded={showDropdown}
+            aria-expanded={showDropdown || showFocusChips}
             aria-controls={showDropdown ? listboxId : undefined}
             aria-activedescendant={activeOptionId}
             aria-autocomplete="list"
             value={activeValueText}
+            onFocus={() => setFocused(true)}
             onChange={(e) => {
               if (value) {
                 userEditingRef.current = true;
                 onSelect(null);
               }
               setQuery(e.target.value);
-              setSearchedOnce(false);
+              setFocused(true);
+              setSearchedAddress(false);
               setError(null);
               setActiveIndex(-1);
+              if (e.target.value.trim().length < 2) {
+                setCandidates([]);
+              }
             }}
             onKeyDown={(e) => {
               if (showDropdown) {
@@ -150,7 +280,7 @@ export function LocationSearchInput({
                 }
                 if (e.key === 'Escape') {
                   e.preventDefault();
-                  setCandidates([]);
+                  setFocused(false);
                   setActiveIndex(-1);
                   return;
                 }
@@ -162,44 +292,142 @@ export function LocationSearchInput({
               }
               if (e.key === 'Enter') {
                 e.preventDefault();
-                runSearch(activeValueText);
+                void runExplicitSearch(activeValueText);
               }
             }}
             placeholder={placeholder}
-            className="cw-input w-full min-h-[44px] pl-3.5 pr-11 text-[15px]"
+            className="cw-input w-full min-h-[46px] pl-3.5 pr-11 text-[15px]"
           />
           {(value || query) && (
             <button
               type="button"
-              aria-label={`Clear ${label}`}
+              aria-label={`${s.clearLabel} ${label}`}
               onClick={() => {
+                reqSeqRef.current++;
                 userEditingRef.current = false;
                 onSelect(null);
                 setQuery('');
                 setCandidates([]);
-                setSearchedOnce(false);
+                setSearchedAddress(false);
                 setError(null);
                 setActiveIndex(-1);
+                setFocused(true);
               }}
               style={{ color: 'var(--muted)' }}
-              className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md hover:opacity-80"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md hover:opacity-80"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
         </div>
+
         <button
           type="button"
-          onClick={() => runSearch(activeValueText)}
+          onClick={() => {
+            setFocused(true);
+            void runExplicitSearch(activeValueText);
+          }}
           disabled={loading || !activeValueText.trim()}
-          className="cw-btn-secondary min-h-[44px] px-3.5 text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50"
+          aria-label={p.searchAddressAction}
+          title={p.searchAddressAction}
+          className="cw-btn-secondary min-h-[46px] min-w-[46px] px-3 text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
-          <span>{loading ? 'Searching' : 'Find'}</span>
+          <span className="hidden sm:inline">{loading ? s.searching : s.find}</span>
         </button>
       </div>
 
-      {loading && (
+      {/* Data-driven SQLite Quick Chips (max 4) + Recent Places — SHOWN ONLY ON FOCUS */}
+      {showFocusChips && (
+        <div
+          style={{
+            backgroundColor: 'var(--surface)',
+            borderColor: 'var(--divider)',
+          }}
+          className="border rounded-lg p-3 space-y-2.5 shadow-sm"
+        >
+          {suggestedPlaces.length > 0 && (
+            <div className="space-y-1.5">
+              <p style={{ color: 'var(--muted)' }} className="text-xs font-medium">
+                {p.popularStops}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {suggestedPlaces.slice(0, 4).map((place) => (
+                  <button
+                    key={place.stopId}
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handlePick(suggestedToCandidate(place))}
+                    style={{
+                      backgroundColor: 'var(--surface-subtle)',
+                      borderColor: 'var(--divider)',
+                      color: 'var(--ink)',
+                    }}
+                    className="min-h-[40px] px-3 rounded-lg border text-xs font-medium hover:border-[var(--blue)] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--blue)' }} aria-hidden="true" />
+                    <span>{place.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {recentPlaces.length > 0 && (
+            <div
+              style={{ borderColor: 'var(--divider)' }}
+              className={suggestedPlaces.length > 0 ? 'pt-2 border-t space-y-1' : 'space-y-1'}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p style={{ color: 'var(--muted)' }} className="text-xs font-medium">
+                  {p.recentPlaces}
+                </p>
+                {onClearRecent && (
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={onClearRecent}
+                    style={{ color: 'var(--muted)' }}
+                    className="text-xs hover:underline px-1 py-0.5"
+                  >
+                    {p.clearRecent}
+                  </button>
+                )}
+              </div>
+              <div className="space-y-0.5">
+                {recentPlaces.slice(0, 3).map((rec) => (
+                  <div key={rec.id} className="flex items-center justify-between gap-1">
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => handlePick(rec)}
+                      style={{ color: 'var(--ink)' }}
+                      className="flex-1 min-h-[40px] px-2 -mx-2 rounded-md text-left text-sm inline-flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors min-w-0"
+                    >
+                      <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--muted)' }} aria-hidden="true" />
+                      <span className="truncate">{rec.name}</span>
+                    </button>
+                    {onRemoveRecent && (
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => onRemoveRecent(rec.id)}
+                        aria-label={`${s.clearLabel} ${rec.name}`}
+                        style={{ color: 'var(--muted)' }}
+                        className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-md hover:opacity-80"
+                      >
+                        <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {loading && focused && (
         <div
           aria-live="polite"
           style={{
@@ -207,36 +435,11 @@ export function LocationSearchInput({
             borderColor: 'var(--divider)',
             color: 'var(--muted)',
           }}
-          className="border rounded-lg px-3 py-2.5 text-[13px] animate-pulse"
+          className="border rounded-lg px-3 py-2 text-[13px]"
         >
-          Searching verified Chennai stops and places...
+          {s.searchingHint}
         </div>
       )}
-
-      {value ? (
-        <div
-          style={{
-            backgroundColor: 'var(--info-bg)',
-            borderColor: 'var(--info-border)',
-            color: 'var(--ink)',
-          }}
-          className="text-[13px] border rounded-lg px-3 py-2 flex items-center gap-2"
-        >
-          <MapPin style={{ color: 'var(--info)' }} className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            <strong className="font-semibold">{value.name}</strong> · {value.source} ·{' '}
-            <span className="font-mono tabular-nums">
-              {value.lat.toFixed(4)}, {value.lon.toFixed(4)}
-            </span>
-          </span>
-        </div>
-      ) : null}
-
-      {!value && !loading && !searchedOnce && query.trim().length > 0 && candidates.length === 0 && !error ? (
-        <p style={{ color: 'var(--muted)' }} className="text-[13px]">
-          Press <kbd className="font-mono font-semibold">Enter</kbd> or select <strong>Find</strong>, then choose a verified Chennai stop or place.
-        </p>
-      ) : null}
 
       {error ? (
         <div
@@ -251,26 +454,39 @@ export function LocationSearchInput({
           <span>{error}</span>
           <button
             type="button"
-            onClick={() => runSearch(activeValueText)}
-            className="min-h-[36px] px-2.5 rounded-md font-medium underline inline-flex items-center gap-1 shrink-0"
+            onClick={() => void runExplicitSearch(activeValueText)}
+            className="min-h-[44px] px-2.5 rounded-md font-medium underline inline-flex items-center gap-1 shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Retry
+            {s.retry}
           </button>
         </div>
       ) : null}
 
-      {!value && searchedOnce && !loading && candidates.length === 0 && !error ? (
+      {!value && focused && !loading && candidates.length === 0 && query.trim().length >= 2 && !error ? (
         <div
           role="status"
           style={{
-            backgroundColor: 'var(--warn-bg)',
-            borderColor: 'var(--warn-border)',
-            color: 'var(--warn)',
+            backgroundColor: 'var(--surface-subtle)',
+            borderColor: 'var(--divider)',
+            color: 'var(--ink)',
           }}
-          className="text-[13px] border rounded-lg px-3 py-2"
+          className="text-[13px] border rounded-lg px-3 py-2 flex items-center justify-between gap-2"
         >
-          No verified Chennai stops or places matched "{query}". Try a stop name such as Guindy, Adyar, or Anna Nagar.
+          <span style={{ color: 'var(--muted)' }}>
+            {searchedAddress ? `${s.noMatchPrefix} "${query}".` : s.typeToSearch}
+          </span>
+          {!searchedAddress && (
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => void runExplicitSearch(query)}
+              style={{ color: 'var(--blue)' }}
+              className="font-semibold hover:underline shrink-0 min-h-[36px] px-1"
+            >
+              {p.searchAddressAction}
+            </button>
+          )}
         </div>
       ) : null}
 
@@ -283,19 +499,6 @@ export function LocationSearchInput({
           className="border rounded-lg overflow-hidden shadow-sm"
         >
           <div
-            style={{
-              backgroundColor: 'var(--surface-subtle)',
-              borderColor: 'var(--divider)',
-              color: 'var(--muted)',
-            }}
-            className="px-3 py-2 border-b text-[13px] flex justify-between gap-2"
-          >
-            <span>
-              Select location ({candidates.length} match{candidates.length > 1 ? 'es' : ''})
-            </span>
-            {sourceUsed ? <span className="font-mono">{sourceUsed}</span> : null}
-          </div>
-          <div
             id={listboxId}
             role="listbox"
             aria-label={`${label} suggestions`}
@@ -304,6 +507,7 @@ export function LocationSearchInput({
           >
             {candidates.map((cand, idx) => {
               const active = idx === activeIndex;
+              const friendlyTag = getFriendlyCandidateTag(cand, s);
               return (
                 <button
                   key={cand.id}
@@ -311,27 +515,23 @@ export function LocationSearchInput({
                   role="option"
                   aria-selected={active}
                   type="button"
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => handlePick(cand)}
                   onMouseEnter={() => setActiveIndex(idx)}
                   style={{
                     backgroundColor: active ? 'var(--info-bg)' : 'var(--surface)',
                     borderColor: 'var(--divider)',
                   }}
-                  className="w-full min-h-[48px] text-left px-3.5 py-2.5 transition-colors flex items-start justify-between gap-3"
+                  className="w-full min-h-[48px] text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-3"
                 >
-                  <div className="min-w-0">
-                    <div style={{ color: 'var(--ink)' }} className="text-sm font-semibold truncate">
-                      {cand.name}
-                    </div>
-                    <div style={{ color: 'var(--muted)' }} className="text-[13px] truncate">
-                      {cand.subtitle || cand.source}
-                    </div>
-                  </div>
+                  <span style={{ color: 'var(--ink)' }} className="text-sm font-medium truncate">
+                    {cand.name}
+                  </span>
                   <span
                     style={{ color: 'var(--muted)' }}
-                    className="text-[13px] font-mono tabular-nums shrink-0"
+                    className="text-xs shrink-0"
                   >
-                    {cand.lat.toFixed(3)}, {cand.lon.toFixed(3)}
+                    {friendlyTag}
                   </span>
                 </button>
               );

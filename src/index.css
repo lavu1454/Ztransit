@@ -6,7 +6,7 @@
   :root {
     --font-sans: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
     --font-display: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /* Clearway Light Theme Tokens */
     --navy: #17324D;

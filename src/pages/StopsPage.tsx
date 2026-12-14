@@ -6,6 +6,7 @@ import { ArrivalCountdown } from '../components/ArrivalCountdown.tsx';
 import { StatusBadge } from '../components/DataStatusLabel.tsx';
 import { TransitMap } from '../components/TransitMap.tsx';
 import { useTransit } from '../context/TransitContext.tsx';
+import { COPY } from '../i18n.ts';
 
 export function StopsPage() {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export function StopsPage() {
   const stopTimeId = useId();
 
   const {
+    lang,
     selectedStopId,
     setSelectedStopId,
     setSelectedRouteId,
@@ -22,6 +24,10 @@ export function StopsPage() {
     requestedTime,
     setRequestedTime,
   } = useTransit();
+
+  const t = COPY[lang].stops;
+  const c = COPY[lang].common;
+  const p = COPY[lang].planner;
 
   const [query, setQuery] = useState('');
   const [stops, setStops] = useState<CanonicalStop[]>([]);
@@ -67,23 +73,30 @@ export function StopsPage() {
       )
         .then(async (r) => {
           if (!r.ok) {
-            const err = (await r.json().catch(() => ({}))) as { error?: string };
-            throw new Error(err.error || 'Failed to load stop departures');
+            throw new Error(
+              lang === 'ta'
+                ? 'நிறுத்த புறப்பாடுகளை இப்போது ஏற்ற முடியவில்லை.'
+                : 'Could not load upcoming departures for this stop.'
+            );
           }
           return r.json();
         })
         .then((data: StopDeparturesResponse) => setBoard(data))
-        .catch((e) => {
+        .catch(() => {
           if (!signal?.aborted) {
             setBoard(null);
-            setBoardError(e instanceof Error ? e.message : 'Failed to load departures');
+            setBoardError(
+              lang === 'ta'
+                ? 'புறப்பாடு நேரங்களை இப்போது ஏற்ற முடியவில்லை.'
+                : 'Could not load departures right now. Please try again.'
+            );
           }
         })
         .finally(() => {
           if (!signal?.aborted) setLoadingBoard(false);
         });
     },
-    [selectedStopId, serviceDate, requestedTime]
+    [selectedStopId, serviceDate, requestedTime, lang]
   );
 
   useEffect(() => {
@@ -94,14 +107,16 @@ export function StopsPage() {
 
   function handleNearMe() {
     if (!navigator.geolocation) {
-      setGeoMessage('Browser geolocation unavailable.');
+      setGeoMessage(p.geoUnavailable);
       return;
     }
-    setGeoMessage('Locating nearest Chennai stops...');
+    setGeoMessage(COPY[lang].search.locating);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setGeoMessage(
-          `Showing stops nearest ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`
+          lang === 'ta'
+            ? 'உங்களுக்கு அருகிலுள்ள சென்னை நிறுத்தங்கள் காட்டப்படுகின்றன.'
+            : 'Showing the closest Chennai stops to your location.'
         );
         fetch(
           `/api/search/stops?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&limit=15`
@@ -113,10 +128,10 @@ export function StopsPage() {
               setSelectedStopId(data.stops[0].id);
             }
           })
-          .catch(() => setGeoMessage('Failed to load nearby stops.'));
+          .catch(() => setGeoMessage(p.geoLookupFailed));
       },
       () => {
-        setGeoMessage('Location permission denied or unavailable.');
+        setGeoMessage(p.geoDenied);
       },
       { timeout: 8000 }
     );
@@ -130,12 +145,12 @@ export function StopsPage() {
             <h1
               id="stops-heading"
               style={{ color: 'var(--ink)' }}
-              className="text-[28px] leading-[1.2] font-semibold tracking-tight"
+              className="text-[26px] leading-[1.2] font-semibold tracking-tight"
             >
-              Stops & Departures
+              {t.title}
             </h1>
-            <p style={{ color: 'var(--muted)' }} className="text-sm mt-1">
-              Date-aware GTFS + live TripUpdates
+            <p style={{ color: 'var(--muted)' }} className="text-sm mt-1 leading-relaxed">
+              {t.subtitle}
             </p>
           </div>
           <button
@@ -144,7 +159,7 @@ export function StopsPage() {
             className="cw-btn-secondary min-h-[44px] px-3.5 text-[13px] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <LocateFixed className="w-4 h-4" aria-hidden="true" />
-            <span>Near Me</span>
+            <span>{c.nearMe}</span>
           </button>
         </div>
 
@@ -160,7 +175,7 @@ export function StopsPage() {
             style={{ color: 'var(--ink)' }}
             className="block text-[13px] font-medium mb-1"
           >
-            Search stop name or ID
+            {c.search}
           </label>
           <input
             id={stopSearchId}
@@ -170,7 +185,7 @@ export function StopsPage() {
               setGeoMessage(null);
               setQuery(e.target.value);
             }}
-            placeholder="e.g. Pondy Bazaar, Central..."
+            placeholder={t.searchPlaceholder}
             className="cw-input w-full min-h-[44px] px-3.5 text-[15px]"
           />
         </div>
@@ -182,7 +197,7 @@ export function StopsPage() {
               style={{ color: 'var(--ink)' }}
               className="block text-[13px] font-medium mb-1"
             >
-              Service date
+              {p.dateLabel}
             </label>
             <input
               id={stopDateId}
@@ -198,7 +213,7 @@ export function StopsPage() {
               style={{ color: 'var(--ink)' }}
               className="block text-[13px] font-medium mb-1"
             >
-              Window start
+              {p.timeLabel}
             </label>
             <input
               id={stopTimeId}
@@ -222,7 +237,7 @@ export function StopsPage() {
             </div>
           ) : stops.length === 0 ? (
             <div style={{ color: 'var(--muted)' }} className="p-4 text-sm">
-              No stops matched "{query}".
+              {t.emptyList}
             </div>
           ) : (
             stops.map((s) => {
@@ -237,28 +252,24 @@ export function StopsPage() {
                     backgroundColor: selected ? 'var(--info-bg)' : 'var(--surface)',
                     borderColor: 'var(--divider)',
                   }}
-                  className="w-full min-h-[52px] text-left px-3.5 py-2.5 transition-colors"
+                  className="w-full min-h-[52px] text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      style={{ color: selected ? 'var(--info)' : 'var(--ink)' }}
-                      className="text-[15px] font-semibold truncate"
-                    >
-                      {s.stopName}
-                    </span>
-                    <span
-                      style={{ color: 'var(--muted)' }}
-                      className="text-[13px] font-mono shrink-0"
-                    >
-                      {s.sourceStopId}
-                    </span>
-                  </div>
-                  <div
-                    style={{ color: 'var(--muted)' }}
-                    className="text-[13px] font-mono tabular-nums mt-0.5"
+                  <span
+                    style={{ color: selected ? 'var(--info)' : 'var(--ink)' }}
+                    className="text-[15px] font-semibold truncate"
                   >
-                    {s.feedId.toUpperCase()} · {s.stopLat.toFixed(4)}, {s.stopLon.toFixed(4)}
-                  </div>
+                    {s.stopName}
+                  </span>
+                  <span
+                    style={{
+                      color: 'var(--muted)',
+                      backgroundColor: 'var(--surface-subtle)',
+                      borderColor: 'var(--divider)',
+                    }}
+                    className="text-[12px] px-2 py-0.5 rounded border shrink-0"
+                  >
+                    {s.feedId === 'mtc' ? COPY[lang].search.stopTag : COPY[lang].search.metroTag}
+                  </span>
                 </button>
               );
             })
@@ -281,7 +292,7 @@ export function StopsPage() {
               borderColor: 'var(--error-border)',
               color: 'var(--error)',
             }}
-            className="border rounded-[10px] p-5 flex items-center justify-between gap-3"
+            className="border rounded-xl p-5 flex items-center justify-between gap-3"
           >
             <span className="text-sm font-medium">{boardError}</span>
             <button
@@ -290,36 +301,31 @@ export function StopsPage() {
               className="cw-btn-secondary min-h-[44px] px-4 text-sm inline-flex items-center gap-2 shrink-0"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              Retry
+              {c.retry}
             </button>
           </div>
         ) : !board ? (
           <div className="cw-card p-6 text-sm" style={{ color: 'var(--muted)' }}>
-            Select a stop to inspect scheduled and predicted departures.
+            {t.selectPrompt}
           </div>
         ) : (
           <>
-            <section className="cw-card p-4 sm:p-5 space-y-2.5" aria-label="Selected stop header">
+            <section className="cw-card p-4 sm:p-5 space-y-2.5" aria-label={board.stop.stopName}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 style={{ color: 'var(--ink)' }} className="text-2xl font-semibold">
                     {board.stop.stopName}
                   </h2>
-                  <p style={{ color: 'var(--muted)' }} className="text-[13px] font-mono mt-1 tabular-nums">
-                    {board.stop.id} · {board.serviceDate} ({board.timezone}) · Feed{' '}
-                    {board.feedVersion}
+                  <p style={{ color: 'var(--muted)' }} className="text-[13px] mt-1 tabular-nums">
+                    {board.serviceDate} · {lang === 'ta' ? 'சென்னை நேரம் (IST)' : 'Chennai time (IST)'}
                   </p>
                 </div>
                 <StatusBadge
                   status={board.realtimeFeedStatus}
                   ageSec={board.realtimeFeedAgeSec}
-                  source={board.source}
                 />
               </div>
 
-              <p style={{ color: 'var(--ink)' }} className="text-sm">
-                {board.calendarNote}
-              </p>
               <p style={{ color: 'var(--muted)' }} className="text-[13px]">
                 {board.realtimeMessage}
               </p>
@@ -327,7 +333,7 @@ export function StopsPage() {
 
             <TransitMap selectedStop={board.stop} heightClass="h-[280px]" />
 
-            <section className="cw-card overflow-hidden" aria-label="Stop departures board">
+            <section className="cw-card overflow-hidden" aria-label={t.departuresHeading}>
               <div
                 style={{
                   backgroundColor: 'var(--surface-subtle)',
@@ -336,16 +342,16 @@ export function StopsPage() {
                 className="px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2"
               >
                 <h3 style={{ color: 'var(--ink)' }} className="text-base font-semibold">
-                  Departures ({board.departures.length} in 120 min window)
+                  {t.departuresHeading} ({board.departures.length})
                 </h3>
                 <span style={{ color: 'var(--muted)' }} className="text-[13px]">
-                  Times in IST (Asia/Kolkata)
+                  {lang === 'ta' ? 'அடுத்த 2 மணி நேரத்திற்கு (IST)' : 'Next 2 hours (IST)'}
                 </span>
               </div>
 
               {board.departures.length === 0 ? (
                 <div style={{ color: 'var(--muted)' }} className="p-5 text-sm">
-                  No departures scheduled in this 120-minute window for {board.serviceDate}.
+                  {t.noDepartures}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -359,10 +365,18 @@ export function StopsPage() {
                         }}
                         className="border-b text-[13px]"
                       >
-                        <th className="py-2.5 px-3.5 font-semibold">Route</th>
-                        <th className="py-2.5 px-3.5 font-semibold">Destination / Headsign</th>
-                        <th className="py-2.5 px-3.5 font-semibold">Departure / Countdown</th>
-                        <th className="py-2.5 px-3.5 font-semibold">Status & Evidence</th>
+                        <th className="py-2.5 px-3.5 font-semibold">
+                          {lang === 'ta' ? 'வழித்தடம்' : 'Route'}
+                        </th>
+                        <th className="py-2.5 px-3.5 font-semibold">
+                          {lang === 'ta' ? 'செல்லும் திசை' : 'Towards'}
+                        </th>
+                        <th className="py-2.5 px-3.5 font-semibold">
+                          {lang === 'ta' ? 'புறப்படும் நேரம்' : 'Departure'}
+                        </th>
+                        <th className="py-2.5 px-3.5 font-semibold">
+                          {lang === 'ta' ? 'நிலை' : 'Status'}
+                        </th>
                       </tr>
                     </thead>
                     <tbody style={{ borderColor: 'var(--divider)' }} className="divide-y">
@@ -379,15 +393,12 @@ export function StopsPage() {
                                 navigate('/routes');
                               }}
                               style={{ color: 'var(--blue)' }}
-                              className="min-h-[36px] hover:underline text-left tabular-nums"
+                              className="min-h-[40px] hover:underline text-left tabular-nums"
                             >
                               {dep.routeShortName}
                             </button>
                             {dep.serviceTier ? (
-                              <div
-                                style={{ color: 'var(--muted)' }}
-                                className="text-[13px] font-normal"
-                              >
+                              <div style={{ color: 'var(--muted)' }} className="text-[12px] font-sans font-normal">
                                 {dep.serviceTier}
                               </div>
                             ) : null}
@@ -397,14 +408,11 @@ export function StopsPage() {
                               {dep.headsign}
                             </div>
                             {dep.vehicleId ? (
-                              <div
-                                style={{ color: 'var(--muted)' }}
-                                className="text-[13px] font-mono mt-0.5 tabular-nums"
-                              >
-                                Bus {dep.vehicleId}
-                                {dep.vehicleCapabilities?.ac ? ' · AC' : ''}
-                                {dep.vehicleCapabilities?.electric ? ' · EV' : ''}
-                                {dep.vehicleCapabilities?.lowFloor ? ' · Low-Floor' : ''}
+                              <div style={{ color: 'var(--muted)' }} className="text-[12px] mt-0.5 tabular-nums">
+                                {c.busLabel} {dep.vehicleId}
+                                {dep.vehicleCapabilities?.ac ? ` · ${c.acOnly}` : ''}
+                                {dep.vehicleCapabilities?.electric ? ` · ${c.electricOnly}` : ''}
+                                {dep.vehicleCapabilities?.lowFloor ? ` · ${c.lowFloorOnly}` : ''}
                               </div>
                             ) : null}
                           </td>
@@ -419,19 +427,18 @@ export function StopsPage() {
                           </td>
                           <td className="py-3 px-3.5 align-top space-y-1.5">
                             <StatusBadge status={dep.status} delaySec={dep.delaySec} />
-                            <div style={{ color: 'var(--muted)' }} className="text-[13px]">
-                              {dep.matchEvidence}
-                            </div>
-                            {dep.isGhostBus && dep.ghostBusEvidence ? (
+                            {dep.isGhostBus ? (
                               <div
                                 style={{
                                   backgroundColor: 'var(--warn-bg)',
                                   borderColor: 'var(--warn-border)',
                                   color: 'var(--warn)',
                                 }}
-                                className="text-[13px] border rounded-md px-2.5 py-1"
+                                className="text-[12px] border rounded-md px-2.5 py-1"
                               >
-                                Ghost-bus watch: {dep.ghostBusEvidence}
+                                {lang === 'ta'
+                                  ? 'இந்தப் பேருந்துக்கான நேரலை GPS இன்னும் உறுதிப்படுத்தப்படவில்லை.'
+                                  : 'Live bus GPS is not currently confirmed for this scheduled departure.'}
                               </div>
                             ) : null}
                           </td>

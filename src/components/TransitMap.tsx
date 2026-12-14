@@ -1,14 +1,33 @@
 import L from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
+import {
+  describeRoadStretch,
+  explainDataStatus,
+  formatChennaiTime,
+} from '../../shared/explanations.ts';
 import type {
+  BusDeviationEventRecord,
   CanonicalStop,
   JourneyOption,
   LiveVehicle,
   LocationCandidate,
+  ParsedIncidentGeometry,
+  RoadSpeedAnomalyRecord,
   RouteDirectionSummary,
   TransitAlert,
 } from '../../shared/types.ts';
 import { useTransit } from '../context/TransitContext.tsx';
+import { COPY } from '../i18n.ts';
+
+export interface MapIncidentOverlay {
+  id: string;
+  place: string;
+  agency?: string;
+  type: string;
+  text: string;
+  parsedGeometry: ParsedIncidentGeometry | null;
+  isReplay?: boolean;
+}
 
 interface MapConfig {
   tileUrl: string;
@@ -26,11 +45,19 @@ interface TransitMapProps {
   selectedStop?: CanonicalStop | null;
   vehicles?: LiveVehicle[];
   alerts?: TransitAlert[];
+  incidentGeometries?: MapIncidentOverlay[];
+  speedAnomalies?: RoadSpeedAnomalyRecord[];
+  busDeviations?: BusDeviationEventRecord[];
   showRealtime?: boolean;
   showAlerts?: boolean;
   onSelectStopId?: (stopId: string) => void;
   onSelectVehicle?: (vehicle: LiveVehicle) => void;
   onMapClickCoord?: (lat: number, lon: number) => void;
+  focusGeometry?: {
+    lat?: number | null;
+    lon?: number | null;
+    lines?: Array<Array<[number, number]>>;
+  } | null;
   heightClass?: string;
 }
 
@@ -52,14 +79,19 @@ export function TransitMap({
   selectedStop,
   vehicles = [],
   alerts = [],
+  incidentGeometries = [],
+  speedAnomalies = [],
+  busDeviations = [],
   showRealtime = true,
   showAlerts = true,
   onSelectStopId,
   onSelectVehicle,
   onMapClickCoord,
+  focusGeometry = null,
   heightClass = 'h-[480px] lg:h-[calc(100vh-148px)]',
 }: TransitMapProps) {
-  const { reduceMotion } = useTransit();
+  const { lang, reduceMotion } = useTransit();
+  const legendCopy = COPY[lang].mapLegend;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layersRef = useRef<{
@@ -75,6 +107,7 @@ export function TransitMap({
   const vehicleAnimRef = useRef<number | null>(null);
   const routeAnimRef = useRef<number | null>(null);
   const lastBoundsRef = useRef<L.LatLngBounds | null>(null);
+  const lastRouteSignatureRef = useRef<string | null>(null);
 
   const [tileProvider, setTileProvider] = useState<string>('OpenStreetMap');
 
@@ -176,12 +209,60 @@ export function TransitMap({
     };
   }, [onMapClickCoord]);
 
-  // Render Routes, Living Route animation, Journey Legs, Stops, Origin/Destination, Stop Spotlight
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusGeometry) return;
+    const bounds = L.latLngBounds([]);
+    if (Array.isArray(focusGeometry.lines)) {
+      for (const line of focusGeometry.lines) {
+        for (const pt of line) {
+          if (Array.isArray(pt) && pt.length >= 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+            bounds.extend([pt[0], pt[1]]);
+          }
+        }
+      }
+    }
+    if (
+      focusGeometry.lat != null &&
+      focusGeometry.lon != null &&
+      Number.isFinite(focusGeometry.lat) &&
+      Number.isFinite(focusGeometry.lon)
+    ) {
+      bounds.extend([focusGeometry.lat, focusGeometry.lon]);
+    }
+    if (bounds.isValid()) {
+      map.invalidateSize(false);
+      map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15, animate: !prefersReducedMotion(reduceMotion) });
+    }
+  }, [focusGeometry, reduceMotion]);
+
+  // Render Routes, Journey Legs, Stops, Origin/Destination, Stop Spotlight
   useEffect(() => {
     const map = mapRef.current;
     const routeLayer = layersRef.current.routes;
     const stopLayer = layersRef.current.stops;
     if (!map || !routeLayer || !stopLayer) return;
+
+    const routeSignature = JSON.stringify({
+      o: origin ? [origin.lat, origin.lon, origin.name] : null,
+      d: destination ? [destination.lat, destination.lon, destination.name] : null,
+      j: journey
+        ? [
+            journey.journeyId,
+            journey.legs.length,
+            journey.legs.map((l) => [l.mode, l.routeShortName, l.boardStopId, l.alightStopId, l.shapeCoords?.length || 0]),
+          ]
+        : null,
+      rd: routeDirection
+        ? [routeDirection.directionId, routeDirection.stops.length, routeDirection.shape.length]
+        : null,
+      s: selectedStop ? [selectedStop.id, selectedStop.stopLat, selectedStop.stopLon] : null,
+      lang,
+    });
+    if (lastRouteSignatureRef.current === routeSignature) {
+      return;
+    }
+    lastRouteSignatureRef.current = routeSignature;
 
     if (routeAnimRef.current) {
       cancelAnimationFrame(routeAnimRef.current);
@@ -198,6 +279,15 @@ export function TransitMap({
     }> = [];
     const instantStopAddCallbacks: Array<() => void> = [];
 
+    const isTa = lang === 'ta';
+    const startLabel = isTa ? 'புறப்படும் இடம்' : 'Start';
+    const destLabel = isTa ? 'சேரும் இடம்' : 'Destination';
+    const walkLabel = isTa ? 'நடைபயணம்' : 'Walk';
+    const boardLabel = isTa ? 'ஏறும் நிறுத்தம்' : 'Get on';
+    const alightLabel = isTa ? 'இறங்கும் நிறுத்தம்' : 'Get off';
+    const busWord = isTa ? 'பேருந்து' : 'Bus';
+    const metroWord = isTa ? 'மெட்ரோ' : 'Metro';
+
     if (origin) {
       const m = L.circleMarker([origin.lat, origin.lon], {
         radius: 8,
@@ -206,14 +296,13 @@ export function TransitMap({
         fillColor: '#166534',
         fillOpacity: 1,
       }).bindPopup(
-        `<div style="font-size:13px"><strong>Origin</strong><br/>${escapeHtml(origin.name)}</div>`
+        `<div style="font-size:13px"><strong>${escapeHtml(startLabel)}</strong><br/>${escapeHtml(origin.name)}</div>`
       );
       m.addTo(stopLayer);
       bounds.extend([origin.lat, origin.lon]);
     }
 
     if (destination) {
-      // Destination uses Clearway blue/navy (never red)
       const m = L.circleMarker([destination.lat, destination.lon], {
         radius: 8.5,
         color: '#17324D',
@@ -221,7 +310,7 @@ export function TransitMap({
         fillColor: '#2457A7',
         fillOpacity: 1,
       }).bindPopup(
-        `<div style="font-size:13px"><strong>Destination</strong><br/>${escapeHtml(
+        `<div style="font-size:13px"><strong>${escapeHtml(destLabel)}</strong><br/>${escapeHtml(
           destination.name
         )}</div>`
       );
@@ -235,7 +324,6 @@ export function TransitMap({
       for (let legIdx = 0; legIdx < journey.legs.length; legIdx++) {
         const leg = journey.legs[legIdx];
 
-        // Distinct dashed walk connector when coordinates exist between previous anchor & next boarding stop
         if (leg.mode === 'WALK') {
           const prevLeg = legIdx > 0 ? journey.legs[legIdx - 1] : null;
           const nextLeg = legIdx + 1 < journey.legs.length ? journey.legs[legIdx + 1] : null;
@@ -260,7 +348,7 @@ export function TransitMap({
               opacity: 0.78,
             })
               .bindPopup(
-                `<div style="font-size:13px"><strong>Walk</strong> (${leg.walkMin ?? '?'} min)</div>`
+                `<div style="font-size:13px"><strong>${escapeHtml(walkLabel)}</strong> (${leg.walkMin ?? '?'} ${isTa ? 'நிமிடம்' : 'min'})</div>`
               )
               .addTo(routeLayer);
             bounds.extend(startCoord);
@@ -274,7 +362,6 @@ export function TransitMap({
         colorIdx++;
 
         if (leg.shapeCoords && leg.shapeCoords.length > 1) {
-          // Subtle base casing for contrast on neutral map
           L.polyline(leg.shapeCoords, {
             color: '#FFFFFF',
             weight: isMetro ? 8 : 7,
@@ -286,7 +373,7 @@ export function TransitMap({
             weight: isMetro ? 5.5 : 4.5,
             opacity: 0.95,
           }).bindPopup(
-            `<div style="font-size:13px"><strong>${isMetro ? 'Metro' : 'Bus'} ${escapeHtml(
+            `<div style="font-size:13px"><strong>${escapeHtml(isMetro ? metroWord : busWord)} ${escapeHtml(
               leg.routeShortName || ''
             )}</strong><br/>${escapeHtml(leg.headsign || '')}</div>`
           );
@@ -299,7 +386,6 @@ export function TransitMap({
           leg.alightLat != null &&
           leg.alightLon != null
         ) {
-          // Missing geometry fallback: simple dashed selection highlight, never fabricate curved shape
           L.polyline(
             [
               [leg.boardLat, leg.boardLon],
@@ -318,9 +404,7 @@ export function TransitMap({
               fillColor: '#FFFFFF',
               fillOpacity: 1,
             }).bindPopup(
-              `<div style="font-size:13px"><strong>${escapeHtml(
-                st.stopName
-              )}</strong><br/>Stop ID: ${escapeHtml(st.sourceStopId)}</div>`
+              `<div style="font-size:13px"><strong>${escapeHtml(st.stopName)}</strong></div>`
             );
             marker.on('click', () => onSelectStopIdRef.current?.(st.stopId));
             instantStopAddCallbacks.push(() => marker.addTo(stopLayer));
@@ -335,7 +419,7 @@ export function TransitMap({
             fillColor: '#2457A7',
             fillOpacity: 1,
           }).bindPopup(
-            `<div style="font-size:13px"><strong>Board ${escapeHtml(
+            `<div style="font-size:13px"><strong>${escapeHtml(boardLabel)} · ${escapeHtml(
               leg.routeShortName || ''
             )}</strong><br/>${escapeHtml(leg.boardStopName || '')} (${escapeHtml(
               leg.boardAt || ''
@@ -356,7 +440,7 @@ export function TransitMap({
             fillColor: '#087E8B',
             fillOpacity: 1,
           }).bindPopup(
-            `<div style="font-size:13px"><strong>Alight ${escapeHtml(
+            `<div style="font-size:13px"><strong>${escapeHtml(alightLabel)} · ${escapeHtml(
               leg.routeShortName || ''
             )}</strong><br/>${escapeHtml(leg.alightStopName || '')} (${escapeHtml(
               leg.arriveAt || ''
@@ -400,9 +484,9 @@ export function TransitMap({
           fillColor: '#FFFFFF',
           fillOpacity: 1,
         }).bindPopup(
-          `<div style="font-size:13px"><strong>${escapeHtml(st.stopName)}</strong><br/>Seq #${
-            st.stopSequence
-          } · +${st.minFromStart ?? 0} min</div>`
+          `<div style="font-size:13px"><strong>${escapeHtml(st.stopName)}</strong><br/>${
+            isTa ? `நிறுத்தம் #${st.stopSequence} · +${st.minFromStart ?? 0} நிமிடம்` : `Stop #${st.stopSequence} · +${st.minFromStart ?? 0} min`
+          }</div>`
         );
         marker.on('click', () => onSelectStopIdRef.current?.(st.stopId));
         instantStopAddCallbacks.push(() => marker.addTo(stopLayer));
@@ -410,7 +494,6 @@ export function TransitMap({
       }
     }
 
-    // Stop Spotlight ring (non-flashing crisp emphasis)
     if (selectedStop) {
       L.circleMarker([selectedStop.stopLat, selectedStop.stopLon], {
         radius: 14,
@@ -428,9 +511,7 @@ export function TransitMap({
         fillColor: '#2457A7',
         fillOpacity: 1,
       }).bindPopup(
-        `<div style="font-size:13px"><strong>${escapeHtml(
-          selectedStop.stopName
-        )}</strong><br/>Stop ID: ${escapeHtml(selectedStop.sourceStopId)}</div>`
+        `<div style="font-size:13px"><strong>${escapeHtml(selectedStop.stopName)}</strong></div>`
       );
       m.addTo(stopLayer);
       bounds.extend([selectedStop.stopLat, selectedStop.stopLon]);
@@ -452,7 +533,6 @@ export function TransitMap({
       return;
     }
 
-    // Living Route polyline draw (~650ms) + progressive stop reveal
     const DURATION_MS = 650;
     const start = performance.now();
     let stopsAddedCount = 0;
@@ -488,9 +568,9 @@ export function TransitMap({
         routeAnimRef.current = null;
       }
     };
-  }, [origin, destination, journey, routeDirection, selectedStop, reduceMotion]);
+  }, [origin, destination, journey, routeDirection, selectedStop, reduceMotion, lang]);
 
-  // Render Live Vehicles Layer with honest Live Bus Glide interpolation
+  // Render Live Vehicles Layer with plain-language popups
   useEffect(() => {
     const vehicleLayer = layersRef.current.vehicles;
     if (!vehicleLayer) return;
@@ -514,28 +594,47 @@ export function TransitMap({
       toLon: number;
     }> = [];
 
+    const isTa = lang === 'ta';
+
+    const routeCounts = new Map<string, number>();
+    for (const v of vehicles) {
+      const k = (v.sourceRouteId || '').trim().toUpperCase();
+      if (k) routeCounts.set(k, (routeCounts.get(k) || 0) + 1);
+    }
+
     for (const v of vehicles) {
       nextSnapshot.set(v.vehicleId, { lat: v.lat, lon: v.lon, timestamp: v.timestamp });
 
       const fillColor =
         v.status === 'LIVE' ? '#166534' : v.status === 'STALE' ? '#8A4B00' : '#475467';
       const tags: string[] = [];
-      if (v.capabilities.ac) tags.push('AC');
-      if (v.capabilities.electric) tags.push('Electric');
-      if (v.capabilities.lowFloor) tags.push('Low-Floor');
+      if (v.capabilities.ac) tags.push(isTa ? 'ஏசி' : 'AC');
+      if (v.capabilities.electric) tags.push(isTa ? 'மின்சாரம்' : 'Electric');
+      if (v.capabilities.lowFloor) tags.push(isTa ? 'தாழ்தளம்' : 'Low-Floor');
 
-      const labelText = escapeHtml(v.sourceRouteId || v.vehicleId);
-      const accessibleTitle = `Bus ${v.vehicleId}, Route ${v.sourceRouteId || 'Unknown'}, Status ${v.status}, Fix age ${v.fixAgeSec} seconds`;
+      const routeKey = (v.sourceRouteId || '').trim().toUpperCase();
+      const hasSameRouteSiblings = routeKey ? (routeCounts.get(routeKey) || 0) > 1 : false;
+      const shortVeh = v.vehicleId.length > 6 ? v.vehicleId.slice(-5) : v.vehicleId;
+      const rawBadge = hasSameRouteSiblings && v.sourceRouteId
+        ? `${v.sourceRouteId} · ${shortVeh}`
+        : v.sourceRouteId || v.vehicleId;
+      const labelText = escapeHtml(rawBadge);
+      const badgeWidth = Math.max(54, Math.min(118, rawBadge.length * 8 + 18));
+      const friendlyStatus = explainDataStatus(v.status, lang, { ageSec: v.fixAgeSec }).label;
+      const obsTime = formatChennaiTime(v.observedAtIso, lang);
+      const nextStopHtml = v.capabilities?.nextStop
+        ? `${escapeHtml(isTa ? 'அடுத்து / அருகில்' : 'Near / Next')}: ${escapeHtml(v.capabilities.nextStop)}<br/>`
+        : '';
+      const accessibleTitle = `${isTa ? 'பேருந்து' : 'Bus'} ${v.sourceRouteId || ''} (${v.vehicleId}), ${friendlyStatus}`;
 
       const icon = L.divIcon({
         className: 'ztransit-bus-marker',
-        html: `<div style="background:${fillColor};color:#FFFFFF;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;border:2px solid #FFFFFF;white-space:nowrap;box-shadow:0 1px 4px rgba(15,23,42,0.35)">${labelText}</div>`,
-        iconSize: [52, 24],
-        iconAnchor: [26, 12],
+        html: `<div style="background:${fillColor};color:#FFFFFF;font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;border:2px solid #FFFFFF;white-space:nowrap;text-align:center;box-shadow:0 1px 4px rgba(15,23,42,0.35)">${labelText}</div>`,
+        iconSize: [badgeWidth, 24],
+        iconAnchor: [Math.round(badgeWidth / 2), 12],
       });
 
       const prev = prevSnapshot.get(v.vehicleId);
-      // Only interpolate LIVE vehicles when observation timestamp genuinely advanced
       const shouldGlide =
         !skipMotion &&
         v.status === 'LIVE' &&
@@ -552,13 +651,13 @@ export function TransitMap({
         alt: accessibleTitle,
       }).bindPopup(
         `<div style="font-size:13px;line-height:1.45">
-          <strong>Bus ${escapeHtml(v.vehicleId)} · Route ${escapeHtml(
-            v.sourceRouteId || 'Unknown'
-          )}</strong><br/>
-          Status: <strong>${escapeHtml(v.status)}</strong> (${escapeHtml(v.currentStatus)})<br/>
-          Fix age: ${v.fixAgeSec}s · ${escapeHtml(v.observedAtIso)}<br/>
-          ${tags.length ? `Features: ${escapeHtml(tags.join(', '))}<br/>` : ''}
-          Match: ${escapeHtml(v.matchEvidence)}
+          <strong>${escapeHtml(isTa ? 'பேருந்து' : 'Bus')} ${escapeHtml(
+            v.sourceRouteId || v.vehicleId
+          )} · ${escapeHtml(v.vehicleId)}</strong><br/>
+          ${nextStopHtml}
+          ${escapeHtml(friendlyStatus)}<br/>
+          ${escapeHtml(isTa ? 'கடைசியாகப் பார்த்த நேரம்' : 'Last seen')}: ${escapeHtml(obsTime)}<br/>
+          ${tags.length ? `${escapeHtml(isTa ? 'வசதிகள்' : 'Features')}: ${escapeHtml(tags.join(', '))}` : ''}
         </div>`
       );
 
@@ -607,16 +706,60 @@ export function TransitMap({
         vehicleAnimRef.current = null;
       }
     };
-  }, [vehicles, showRealtime, reduceMotion]);
+  }, [vehicles, showRealtime, reduceMotion, lang]);
 
-  // Render Alerts Layer (Red reserved exclusively for disruption/alerts)
+  // Render Alerts, Road Slowdowns & Bus Detours with Plain-Language Bilingual Popups
   useEffect(() => {
     const alertLayer = layersRef.current.alerts;
     if (!alertLayer) return;
     alertLayer.clearLayers();
     if (!showAlerts) return;
 
+    const isTa = lang === 'ta';
+    const plottedIds = new Set<string>();
+
+    for (const inc of incidentGeometries) {
+      if (!inc.parsedGeometry) continue;
+      plottedIds.add(inc.id);
+      const replayTag = inc.isReplay
+        ? isTa
+          ? ' · <strong>மாதிரி சோதனை (நேரலை அல்ல)</strong>'
+          : ' · <strong>Sample replay (not live)</strong>'
+        : '';
+      const headerLabel = isTa ? 'அதிகாரப்பூர்வ போக்குவரத்து அறிவிப்பு' : 'Official traffic announcement';
+      const popupHtml = `<div style="font-size:13px;max-width:260px;line-height:1.45">
+        <strong>${escapeHtml(headerLabel)}${replayTag}</strong><br/>
+        <em>${escapeHtml(inc.place)}</em><br/>
+        ${escapeHtml(inc.text.slice(0, 220))}${inc.text.length > 220 ? '...' : ''}
+      </div>`;
+
+      for (const line of inc.parsedGeometry.lines) {
+        if (line.length < 2) continue;
+        L.polyline(line, {
+          color: '#B42318',
+          weight: 6,
+          opacity: 0.85,
+          dashArray: '8 5',
+        })
+          .bindPopup(popupHtml)
+          .addTo(alertLayer);
+      }
+
+      for (const [lat, lon] of inc.parsedGeometry.points) {
+        L.circleMarker([lat, lon], {
+          radius: 9,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: '#B42318',
+          fillOpacity: 0.92,
+        })
+          .bindPopup(popupHtml)
+          .addTo(alertLayer);
+      }
+    }
+
     for (const a of alerts) {
+      if (plottedIds.has(a.id)) continue;
       if (a.lat == null || a.lon == null) continue;
       const m = L.circleMarker([a.lat, a.lon], {
         radius: 9,
@@ -626,34 +769,199 @@ export function TransitMap({
         fillOpacity: 0.9,
       }).bindPopup(
         `<div style="font-size:13px;max-width:260px;line-height:1.45">
-          <strong>Disruption · ${escapeHtml(a.agency)}</strong><br/>
+          <strong>${escapeHtml(isTa ? 'அதிகாரப்பூர்வ அறிவிப்பு' : 'Official alert')} · ${escapeHtml(a.agency)}</strong><br/>
           <em>${escapeHtml(a.place)}</em><br/>
           ${escapeHtml(a.text.slice(0, 220))}${a.text.length > 220 ? '...' : ''}
         </div>`
       );
       m.addTo(alertLayer);
     }
-  }, [alerts, showAlerts]);
+
+    // Road speed slowdowns (using describeRoadStretch so "Unknown stop" never leaks)
+    for (const spd of speedAnomalies) {
+      if (!spd.coords || spd.coords.length < 2) continue;
+      const color = spd.severity === 'SEVERE' ? '#C2410C' : '#D97706';
+      const stretch = describeRoadStretch(spd.fromStopName, spd.toStopName, lang);
+      const heading =
+        spd.severity === 'SEVERE'
+          ? isTa
+            ? 'மிக மெதுவான போக்குவரத்து'
+            : 'Heavy traffic slowdown'
+          : isTa
+            ? 'வழக்கத்தை விட மெதுவான போக்குவரத்து'
+            : 'Slower traffic than usual';
+      const note = isTa
+        ? 'நேரலை பேருந்து வேகத்திலிருந்து கண்டறியப்பட்டது (அதிகாரப்பூர்வ அறிவிப்பு அல்ல).'
+        : 'Detected from live bus speeds (not an official alert).';
+
+      const popupHtml = `<div style="font-size:13px;max-width:260px;line-height:1.45">
+        <strong>${escapeHtml(heading)}</strong><br/>
+        <em>${escapeHtml(stretch.locationText)}</em><br/>
+        ${escapeHtml(isTa ? 'இப்போது' : 'Now')}: <strong>${spd.speedNowKmph} km/h</strong> (${escapeHtml(
+          isTa ? 'வழக்கம்' : 'usual'
+        )} ${spd.speedTypicalKmph} km/h)<br/>
+        <span style="color:#475467;font-size:12px">${escapeHtml(note)}</span>
+      </div>`;
+      L.polyline(spd.coords, {
+        color,
+        weight: spd.severity === 'SEVERE' ? 5 : 4,
+        opacity: 0.85,
+      })
+        .bindPopup(popupHtml)
+        .addTo(alertLayer);
+    }
+
+    // Inferred bus detours (clearly marked unconfirmed)
+    for (const dev of busDeviations) {
+      const heading = isTa
+        ? `வழிமாற்றம் இருக்கலாம் · பேருந்து ${dev.routeShortName}`
+        : `Possible bus detour · Bus ${dev.routeShortName}`;
+      const body = isTa
+        ? `நேரலை GPS-இன் படி இந்தப் பேருந்து வழக்கமான சாலையிலிருந்து சுமார் ${dev.offRouteMeters} மீ விலகிச் செல்கிறது.`
+        : `Live GPS shows this bus traveling about ${dev.offRouteMeters} m away from its normal road.`;
+      const caveat = isTa
+        ? 'அதிகாரப்பூர்வ MTC அறிவிப்பு அல்ல.'
+        : 'Not confirmed by an official MTC announcement.';
+
+      const popupHtml = `<div style="font-size:13px;max-width:260px;line-height:1.45">
+        <strong>${escapeHtml(heading)}</strong><br/>
+        ${escapeHtml(body)}<br/>
+        <em style="color:#475467;font-size:12px">${escapeHtml(caveat)}</em>
+      </div>`;
+      L.circleMarker([dev.lat, dev.lon], {
+        radius: 8,
+        color: '#FFFFFF',
+        weight: 2,
+        fillColor: '#B45309',
+        fillOpacity: 0.92,
+      })
+        .bindPopup(popupHtml)
+        .addTo(alertLayer);
+    }
+  }, [alerts, incidentGeometries, speedAnomalies, busDeviations, showAlerts, lang]);
+
+  const hasAlertsLayer =
+    showAlerts &&
+    (alerts.length > 0 ||
+      incidentGeometries.length > 0 ||
+      speedAnomalies.length > 0 ||
+      busDeviations.length > 0);
+  const hasJourneyOrRoute = Boolean(journey || routeDirection);
 
   return (
     <div className="cw-card overflow-hidden">
       <div
         ref={containerRef}
         role="region"
-        aria-label="Chennai transit map"
+        aria-label={lang === 'ta' ? 'சென்னை போக்குவரத்து வரைபடம்' : 'Chennai transit map'}
         className={`w-full ${heightClass}`}
       />
+
+      {/* Explicit Scannable Map Legend (Shape + Color + Plain Text, never color alone) */}
+      <div
+        style={{
+          backgroundColor: 'var(--surface-subtle)',
+          borderColor: 'var(--divider)',
+          color: 'var(--ink)',
+        }}
+        className="px-3.5 py-2.5 border-t flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]"
+        aria-label={legendCopy.title}
+      >
+        <span style={{ color: 'var(--muted)' }} className="font-semibold">
+          {legendCopy.title}:
+        </span>
+
+        {hasJourneyOrRoute ? (
+          <>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block w-4 h-1 rounded-full"
+                style={{ backgroundColor: '#2457A7' }}
+              />
+              <span>{legendCopy.busRoute}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block w-4 h-1 rounded-full"
+                style={{ backgroundColor: '#087E8B' }}
+              />
+              <span>{legendCopy.metroRoute}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block w-4 border-t-2 border-dashed"
+                style={{ borderColor: '#526171' }}
+              />
+              <span>{legendCopy.walkPath}</span>
+            </span>
+          </>
+        ) : null}
+
+        {showRealtime ? (
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-block w-3 h-3 rounded-sm border border-white"
+              style={{ backgroundColor: '#166534' }}
+            />
+            <span>{legendCopy.liveBus}</span>
+          </span>
+        ) : null}
+
+        {(hasAlertsLayer || showAlerts) ? (
+          <>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block w-3 h-3 rounded-full border border-white"
+                style={{ backgroundColor: '#B42318' }}
+              />
+              <span>{legendCopy.officialAlert}</span>
+            </span>
+            {speedAnomalies.length > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-4 h-1 rounded-full"
+                  style={{ backgroundColor: '#D97706' }}
+                />
+                <span>{legendCopy.slowerTraffic}</span>
+              </span>
+            ) : null}
+            {busDeviations.length > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-3 h-3 rounded-full border border-white"
+                  style={{ backgroundColor: '#B45309' }}
+                />
+                <span>{legendCopy.possibleDetour}</span>
+              </span>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+
       <div
         style={{
           backgroundColor: 'var(--surface)',
           borderColor: 'var(--divider)',
           color: 'var(--muted)',
         }}
-        className="px-3.5 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[13px]"
+        className="px-3.5 py-2 border-t flex flex-wrap items-center justify-between gap-2 text-[12px]"
       >
-        <span>Map tiles: {tileProvider} · © OpenStreetMap / CARTO</span>
-        <span className="font-mono tabular-nums">
-          {showRealtime ? `${vehicles.length} vehicle(s) plotted` : 'Realtime overlay hidden'}
+        <span>
+          {lang === 'ta' ? 'வரைபடம்' : 'Map'}: {tileProvider} · © OpenStreetMap / CARTO
+        </span>
+        <span className="tabular-nums">
+          {showRealtime
+            ? lang === 'ta'
+              ? `${vehicles.length} நேரலை பேருந்துகள் காட்டப்படுகின்றன`
+              : `${vehicles.length} live bus${vehicles.length === 1 ? '' : 'es'} shown`
+            : COPY[lang].planner.overlayHidden}
         </span>
       </div>
     </div>

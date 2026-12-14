@@ -1,0 +1,1633 @@
+{
+  "generatedAt": "2026-12-13T04:32:17.044Z",
+  "pass1Count": 28,
+  "pass1OkCount": 25,
+  "pass2Count": 28,
+  "pass2OkCount": 25,
+  "pass1": [
+    {
+      "id": "reclaim_traffic_alerts_active",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 320,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 2,
+        "countField": 2,
+        "freshness": {
+          "source_updated": 1797135977,
+          "fetched": 1797136289,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": null,
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_alerts_state_all",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts?state=all",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 152,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 2,
+        "countField": 2,
+        "freshness": {
+          "source_updated": 1797135977,
+          "fetched": 1797136289,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": null,
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_alerts_history",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts/history?limit=100",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 174,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 13,
+        "countField": 13,
+        "freshness": {
+          "source_updated": 1796707093,
+          "fetched": 1797136290,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": "mtc_x",
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [
+            "diversion"
+          ],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds",
+      "category": "Traffic Speeds",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds?min_buses=2&limit=5000",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 342,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 5000,
+        "countField": 5000,
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        },
+        "busesGte3Count": 4375,
+        "severeSlowdownCount": 21,
+        "sampleProperties": {
+          "id": "chennai:cb2ea7335a|f6332f3999",
+          "from_stop": "Mettukuppam",
+          "to_stop": "Sivan Kovil",
+          "length_m": 1120,
+          "speed_kmph_now": 17.5,
+          "buses_last_hour": 10,
+          "speed_kmph_typical": 17.9,
+          "typical_hour": 10,
+          "free_flow_kmph": 18.7,
+          "congestion": 0.06,
+          "congestion_basis": "now"
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds_island_ioc_bbox",
+      "category": "Traffic Speeds (Island Grounds - IOC)",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds?bbox=80.270,13.070,80.305,13.150&limit=1000",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 206,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 493,
+        "countField": 493,
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        },
+        "busesGte3Count": 384,
+        "severeSlowdownCount": 1,
+        "sampleProperties": {
+          "id": "chennai:9c70122790|91262402ca",
+          "from_stop": "Thambuchetty Street",
+          "to_stop": "Royapuram Market",
+          "length_m": 704,
+          "speed_kmph_now": 20.2,
+          "buses_last_hour": 23,
+          "speed_kmph_typical": 19.9,
+          "typical_hour": 10,
+          "free_flow_kmph": 24.4,
+          "congestion": 0.17,
+          "congestion_basis": "now"
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds_city",
+      "category": "Traffic Speeds",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds/city",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 146,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "fleet",
+          "median_kmph_now",
+          "now_window_min",
+          "median_kmph_by_hour",
+          "window_days",
+          "slowest_hour",
+          "fastest_hour",
+          "freshness"
+        ],
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_hotspots",
+      "category": "Traffic Hotspots",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/hotspots",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 148,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 0,
+        "countField": null,
+        "freshness": null,
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": null
+      }
+    },
+    {
+      "id": "reclaim_traffic_cameras",
+      "category": "Traffic Cameras",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/cameras",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 148,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 0,
+        "countField": null,
+        "freshness": null,
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": null
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_island_grounds",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0747&lon=80.2863&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 249,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_tnagar",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0418&lon=80.2341&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 242,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 1
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_guindy",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0067&lon=80.2030&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 233,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_omr",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=12.9682&lon=80.2449&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 224,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_transit_plan_island_ioc",
+      "category": "Transit Plan",
+      "url": "https://api.reclaim.city/transit/v1/plan?system=mtc&from=13.074700,80.286300&to=13.135500,80.292300&max=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 232,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "map",
+          "from",
+          "to",
+          "time",
+          "options",
+          "how",
+          "source"
+        ],
+        "from": {
+          "name": "Island Ground",
+          "lat": 13.0747,
+          "lon": 80.2863
+        }
+      }
+    },
+    {
+      "id": "reclaim_transit_stops",
+      "category": "Transit Stops",
+      "url": "https://api.reclaim.city/transit/v1/stops?system=mtc&q=Island&limit=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 202,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "map",
+          "query",
+          "places",
+          "next"
+        ]
+      }
+    },
+    {
+      "id": "reclaim_transit_buses_44ct",
+      "category": "Transit Buses",
+      "url": "https://api.reclaim.city/transit/v1/buses?system=mtc&route=44CT",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 198,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "feed_age_s",
+          "matched",
+          "buses",
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "reclaim_transit_alerts_speeds",
+      "category": "Transit Alerts",
+      "url": "https://api.reclaim.city/transit/v1/alerts?city=chennai&kind=speeds",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 197,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "city",
+          "kind",
+          "fleet",
+          "median_kmph_now",
+          "now_window_min",
+          "median_kmph_by_hour",
+          "window_days",
+          "slowest_hour",
+          "fastest_hour",
+          "freshness",
+          "docs"
+        ],
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "mtc_rt_status",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/status.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 31,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "network",
+          "generated",
+          "generated_iso",
+          "generator",
+          "proto",
+          "ok",
+          "error",
+          "feed_written",
+          "feed_time",
+          "written",
+          "vehicles",
+          "on_trip",
+          "on_new_trip",
+          "on_route"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": "mtc_rt_vehicle_positions",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/vehicle_positions.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 16,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 195347,
+        "headerTimestamp": 1797136273,
+        "entityCount": 2078,
+        "nonZeroSpeed": 0,
+        "hasBearing": 2078,
+        "onTrip": 1498
+      }
+    },
+    {
+      "id": "mtc_rt_trip_updates",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/trip_updates.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 14,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 677742,
+        "headerTimestamp": 1797136273,
+        "entityCount": 1498,
+        "tripUpdateCount": 1498
+      }
+    },
+    {
+      "id": "mtc_rt_vehicles_info",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/vehicles_info.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 19,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "t",
+          "network",
+          "about",
+          "v"
+        ],
+        "vehiclesCount": 2078
+      }
+    },
+    {
+      "id": "cmrl_rt_status",
+      "category": "CMRL GTFS-RT",
+      "url": "https://metro.reclaim.city/rt/chennai/status.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 186,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "network",
+          "generated",
+          "generated_iso",
+          "ok",
+          "sources",
+          "static_feed_version",
+          "feed_written",
+          "alerts",
+          "all_clears",
+          "dropped_selectors",
+          "dropped",
+          "written",
+          "feed_time"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": "cmrl_rt_service_alerts",
+      "category": "CMRL GTFS-RT",
+      "url": "https://metro.reclaim.city/rt/chennai/service_alerts.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 168,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 15,
+        "headerTimestamp": 1797136243,
+        "entityCount": 0,
+        "alertCount": 0
+      }
+    },
+    {
+      "id": "nominatim_island_grounds",
+      "category": "Geocoding",
+      "url": "https://nominatim.openstreetmap.org/search?q=Island+Grounds+Chennai&format=jsonv2&limit=3",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 203,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": null,
+      "summary": {
+        "arrayLength": 2,
+        "firstItemKeys": [
+          "place_id",
+          "licence",
+          "osm_type",
+          "osm_id",
+          "lat",
+          "lon",
+          "category",
+          "type",
+          "place_rank",
+          "importance",
+          "addresstype",
+          "name",
+          "display_name",
+          "boundingbox"
+        ]
+      }
+    },
+    {
+      "id": "open_meteo_chennai",
+      "category": "Weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&current=temperature_2m,precipitation,rain,weather_code",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1072,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": null,
+      "summary": {
+        "keys": [
+          "latitude",
+          "longitude",
+          "generationtime_ms",
+          "utc_offset_seconds",
+          "timezone",
+          "timezone_abbreviation",
+          "elevation",
+          "current_units",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "osm_overpass_construction",
+      "category": "OSM Roadworks",
+      "url": "https://overpass-api.de/api/interpreter",
+      "ok": false,
+      "httpStatus": null,
+      "latencyMs": 10003,
+      "contentType": "error",
+      "cacheControl": null,
+      "summary": null,
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "cmrl_wordpress_posts",
+      "category": "CMRL Website",
+      "url": "https://chennaimetrorail.org/wp-json/wp/v2/posts?per_page=3",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 6130,
+      "contentType": "application/json; charset=UTF-8",
+      "cacheControl": null,
+      "summary": {
+        "arrayLength": 3,
+        "firstItemKeys": [
+          "id",
+          "date",
+          "date_gmt",
+          "guid",
+          "modified",
+          "modified_gmt",
+          "slug",
+          "status",
+          "type",
+          "link",
+          "title",
+          "content",
+          "excerpt",
+          "author",
+          "featured_media",
+          "comment_status",
+          "ping_status",
+          "sticky",
+          "template",
+          "format",
+          "meta",
+          "categories",
+          "tags",
+          "class_list",
+          "acf",
+          "yoast_head",
+          "yoast_head_json",
+          "_links"
+        ]
+      }
+    },
+    {
+      "id": "opencity_chennai",
+      "category": "OpenCity",
+      "url": "https://data.opencity.in/api/3/action/package_search?q=chennai+traffic",
+      "ok": false,
+      "httpStatus": 403,
+      "latencyMs": 89,
+      "contentType": "text/html; charset=UTF-8",
+      "cacheControl": null,
+      "summary": {
+        "preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      },
+      "error": "HTTP 403 (Forbidden)"
+    },
+    {
+      "id": "cumta_opendata",
+      "category": "CUMTA",
+      "url": "https://opendata.cumta.org/",
+      "ok": false,
+      "httpStatus": null,
+      "latencyMs": 76,
+      "contentType": "error",
+      "cacheControl": null,
+      "summary": null,
+      "error": "fetch failed"
+    }
+  ],
+  "pass2": [
+    {
+      "id": "reclaim_traffic_alerts_active",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 189,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 2,
+        "countField": 2,
+        "freshness": {
+          "source_updated": 1797135977,
+          "fetched": 1797136289,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": null,
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_alerts_state_all",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts?state=all",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 157,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 2,
+        "countField": 2,
+        "freshness": {
+          "source_updated": 1797135977,
+          "fetched": 1797136289,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": null,
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_alerts_history",
+      "category": "Traffic Incidents",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts/history?limit=100",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 304,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 13,
+        "countField": 13,
+        "freshness": {
+          "source_updated": 1796707093,
+          "fetched": 1797136290,
+          "ok": true
+        },
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": {
+          "id": "mtc_x:2130146882823610401",
+          "city": "chennai",
+          "agency": "Metropolitan Transport Corporation (Chennai)",
+          "type": "diversion",
+          "kind": "standing",
+          "severity": 0.8,
+          "status": "active",
+          "place": "Vandalur–Kelambakkam Road near Vandalur Zoo",
+          "direction": "",
+          "text": "📢🚨 Notice of a temporary traffic change!\n\nDate: 08.12.2026\n\nAs a tiger has been reported moving about on the road from Vandalur Zoo to Kelambakkam, the district administration has made a temporary traffic change for safety.\n\nAccordingly, from this morning (08.12.2026):\n\n• Tambaram – Kelambakkam: buses from Tambaram to Kelambakkam via Vandalur Zoo are diverted to run via Perungalathur, Sadanandapuram, Nedungundram and Kolapakkam to Kelambakkam.\n\n• Kelambakkam – Kilambakkam / Tambaram: buses from Kelambakkam via Vandalur are diverted to run via Sholinganallur – East Tambaram to Kilambakkam.\n\n• K",
+          "start": 1796668200,
+          "end": null,
+          "source_url": "https://x.com/MtcChennai/status/2130146882823610401",
+          "source": "mtc_x",
+          "route_ids": [
+            "18X",
+            "515",
+            "55D",
+            "55H",
+            "55K",
+            "55M",
+            "55N",
+            "566",
+            "E51",
+            "515A",
+            "515B",
+            "515K",
+            "515M",
+            "515P",
+            "515T",
+            "517K",
+            "555G",
+            "555M",
+            "555P",
+            "555S",
+            "566B",
+            "104CT",
+            "515CT",
+            "55KCT",
+            "515ACT",
+            "515KCT",
+            "583KCT"
+          ],
+          "stop_ids": [],
+          "tags": [
+            "diversion"
+          ],
+          "vehicles": [],
+          "image_text": null
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds",
+      "category": "Traffic Speeds",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds?min_buses=2&limit=5000",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 353,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 5000,
+        "countField": 5000,
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        },
+        "busesGte3Count": 4375,
+        "severeSlowdownCount": 21,
+        "sampleProperties": {
+          "id": "chennai:cb2ea7335a|f6332f3999",
+          "from_stop": "Mettukuppam",
+          "to_stop": "Sivan Kovil",
+          "length_m": 1120,
+          "speed_kmph_now": 17.5,
+          "buses_last_hour": 10,
+          "speed_kmph_typical": 17.9,
+          "typical_hour": 10,
+          "free_flow_kmph": 18.7,
+          "congestion": 0.06,
+          "congestion_basis": "now"
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds_island_ioc_bbox",
+      "category": "Traffic Speeds (Island Grounds - IOC)",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds?bbox=80.270,13.070,80.305,13.150&limit=1000",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 218,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "featureCount": 493,
+        "countField": 493,
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        },
+        "busesGte3Count": 384,
+        "severeSlowdownCount": 1,
+        "sampleProperties": {
+          "id": "chennai:9c70122790|91262402ca",
+          "from_stop": "Thambuchetty Street",
+          "to_stop": "Royapuram Market",
+          "length_m": 704,
+          "speed_kmph_now": 20.2,
+          "buses_last_hour": 23,
+          "speed_kmph_typical": 19.9,
+          "typical_hour": 10,
+          "free_flow_kmph": 24.4,
+          "congestion": 0.17,
+          "congestion_basis": "now"
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_speeds_city",
+      "category": "Traffic Speeds",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds/city",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 158,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "fleet",
+          "median_kmph_now",
+          "now_window_min",
+          "median_kmph_by_hour",
+          "window_days",
+          "slowest_hour",
+          "fastest_hour",
+          "freshness"
+        ],
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "reclaim_traffic_hotspots",
+      "category": "Traffic Hotspots",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/hotspots",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 155,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 0,
+        "countField": null,
+        "freshness": null,
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": null
+      }
+    },
+    {
+      "id": "reclaim_traffic_cameras",
+      "category": "Traffic Cameras",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/cameras",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 154,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=300",
+      "summary": {
+        "featureCount": 0,
+        "countField": null,
+        "freshness": null,
+        "busesGte3Count": 0,
+        "severeSlowdownCount": 0,
+        "sampleProperties": null
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_island_grounds",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0747&lon=80.2863&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 246,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_tnagar",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0418&lon=80.2341&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 255,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 1
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_guindy",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=13.0067&lon=80.2030&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 2628,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_traffic_near_omr",
+      "category": "Traffic Near",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=12.9682&lon=80.2449&radius=1500&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 287,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "reclaim_transit_plan_island_ioc",
+      "category": "Transit Plan",
+      "url": "https://api.reclaim.city/transit/v1/plan?system=mtc&from=13.074700,80.286300&to=13.135500,80.292300&max=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 220,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "map",
+          "from",
+          "to",
+          "time",
+          "options",
+          "how",
+          "source"
+        ],
+        "from": {
+          "name": "Island Ground",
+          "lat": 13.0747,
+          "lon": 80.2863
+        }
+      }
+    },
+    {
+      "id": "reclaim_transit_stops",
+      "category": "Transit Stops",
+      "url": "https://api.reclaim.city/transit/v1/stops?system=mtc&q=Island&limit=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "map",
+          "query",
+          "places",
+          "next"
+        ]
+      }
+    },
+    {
+      "id": "reclaim_transit_buses_44ct",
+      "category": "Transit Buses",
+      "url": "https://api.reclaim.city/transit/v1/buses?system=mtc&route=44CT",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 297,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "system",
+          "feed_age_s",
+          "matched",
+          "buses",
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "reclaim_transit_alerts_speeds",
+      "category": "Transit Alerts",
+      "url": "https://api.reclaim.city/transit/v1/alerts?city=chennai&kind=speeds",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 194,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=15",
+      "summary": {
+        "keys": [
+          "city",
+          "kind",
+          "fleet",
+          "median_kmph_now",
+          "now_window_min",
+          "median_kmph_by_hour",
+          "window_days",
+          "slowest_hour",
+          "fastest_hour",
+          "freshness",
+          "docs"
+        ],
+        "freshness": {
+          "source_updated": 1797136209,
+          "fetched": 1797136276,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "mtc_rt_status",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/status.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 177,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "network",
+          "generated",
+          "generated_iso",
+          "generator",
+          "proto",
+          "ok",
+          "error",
+          "feed_written",
+          "feed_time",
+          "written",
+          "vehicles",
+          "on_trip",
+          "on_new_trip",
+          "on_route"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": "mtc_rt_vehicle_positions",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/vehicle_positions.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 320,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 197122,
+        "headerTimestamp": 1797136315,
+        "entityCount": 2100,
+        "nonZeroSpeed": 0,
+        "hasBearing": 2100,
+        "onTrip": 1508
+      }
+    },
+    {
+      "id": "mtc_rt_trip_updates",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/trip_updates.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 304,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 691435,
+        "headerTimestamp": 1797136315,
+        "entityCount": 1508,
+        "tripUpdateCount": 1508
+      }
+    },
+    {
+      "id": "mtc_rt_vehicles_info",
+      "category": "MTC GTFS-RT",
+      "url": "https://maps.reclaim.city/mapsv2/rt/vehicles_info.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 306,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "t",
+          "network",
+          "about",
+          "v"
+        ],
+        "vehiclesCount": 2100
+      }
+    },
+    {
+      "id": "cmrl_rt_status",
+      "category": "CMRL GTFS-RT",
+      "url": "https://metro.reclaim.city/rt/chennai/status.json",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 177,
+      "contentType": "application/json",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "keys": [
+          "network",
+          "generated",
+          "generated_iso",
+          "ok",
+          "sources",
+          "static_feed_version",
+          "feed_written",
+          "alerts",
+          "all_clears",
+          "dropped_selectors",
+          "dropped",
+          "written",
+          "feed_time"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "id": "cmrl_rt_service_alerts",
+      "category": "CMRL GTFS-RT",
+      "url": "https://metro.reclaim.city/rt/chennai/service_alerts.pb",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 158,
+      "contentType": "application/x-protobuf",
+      "cacheControl": "public, max-age=10",
+      "summary": {
+        "bytes": 15,
+        "headerTimestamp": 1797136303,
+        "entityCount": 0,
+        "alertCount": 0
+      }
+    },
+    {
+      "id": "nominatim_island_grounds",
+      "category": "Geocoding",
+      "url": "https://nominatim.openstreetmap.org/search?q=Island+Grounds+Chennai&format=jsonv2&limit=3",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 112,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": null,
+      "summary": {
+        "arrayLength": 2,
+        "firstItemKeys": [
+          "place_id",
+          "licence",
+          "osm_type",
+          "osm_id",
+          "lat",
+          "lon",
+          "category",
+          "type",
+          "place_rank",
+          "importance",
+          "addresstype",
+          "name",
+          "display_name",
+          "boundingbox"
+        ]
+      }
+    },
+    {
+      "id": "open_meteo_chennai",
+      "category": "Weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&current=temperature_2m,precipitation,rain,weather_code",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1075,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": null,
+      "summary": {
+        "keys": [
+          "latitude",
+          "longitude",
+          "generationtime_ms",
+          "utc_offset_seconds",
+          "timezone",
+          "timezone_abbreviation",
+          "elevation",
+          "current_units",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "osm_overpass_construction",
+      "category": "OSM Roadworks",
+      "url": "https://overpass-api.de/api/interpreter",
+      "ok": false,
+      "httpStatus": null,
+      "latencyMs": 10001,
+      "contentType": "error",
+      "cacheControl": null,
+      "summary": null,
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "cmrl_wordpress_posts",
+      "category": "CMRL Website",
+      "url": "https://chennaimetrorail.org/wp-json/wp/v2/posts?per_page=3",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1094,
+      "contentType": "application/json; charset=UTF-8",
+      "cacheControl": null,
+      "summary": {
+        "arrayLength": 3,
+        "firstItemKeys": [
+          "id",
+          "date",
+          "date_gmt",
+          "guid",
+          "modified",
+          "modified_gmt",
+          "slug",
+          "status",
+          "type",
+          "link",
+          "title",
+          "content",
+          "excerpt",
+          "author",
+          "featured_media",
+          "comment_status",
+          "ping_status",
+          "sticky",
+          "template",
+          "format",
+          "meta",
+          "categories",
+          "tags",
+          "class_list",
+          "acf",
+          "yoast_head",
+          "yoast_head_json",
+          "_links"
+        ]
+      }
+    },
+    {
+      "id": "opencity_chennai",
+      "category": "OpenCity",
+      "url": "https://data.opencity.in/api/3/action/package_search?q=chennai+traffic",
+      "ok": false,
+      "httpStatus": 403,
+      "latencyMs": 38,
+      "contentType": "text/html; charset=UTF-8",
+      "cacheControl": null,
+      "summary": {
+        "preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal"
+      },
+      "error": "HTTP 403 (Forbidden)"
+    },
+    {
+      "id": "cumta_opendata",
+      "category": "CUMTA",
+      "url": "https://opendata.cumta.org/",
+      "ok": false,
+      "httpStatus": null,
+      "latencyMs": 4,
+      "contentType": "error",
+      "cacheControl": null,
+      "summary": null,
+      "error": "fetch failed"
+    }
+  ],
+  "edgeTests": [
+    {
+      "id": "edge_unknown_city_404",
+      "category": "Failure/Edge Test",
+      "url": "https://api.reclaim.city/traffic/v1/unknowncity_ztransit/alerts",
+      "ok": false,
+      "httpStatus": 404,
+      "latencyMs": 176,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "summary": {
+        "preview": "{\"error\":\"unknown city 'unknowncity_ztransit'; see /traffic/v1/cities\"}"
+      },
+      "error": "HTTP 404 (Not Found)"
+    },
+    {
+      "id": "edge_near_empty_radius",
+      "category": "Failure/Edge Test",
+      "url": "https://api.reclaim.city/traffic/v1/near?lat=0&lon=0&radius=50&city=chennai",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 213,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=30",
+      "summary": {
+        "keys": [
+          "city",
+          "lat",
+          "lon",
+          "radius_m",
+          "alerts",
+          "speeds",
+          "city_median_kmph_now"
+        ],
+        "alertsLen": 0
+      }
+    },
+    {
+      "id": "edge_unreachable_timeout",
+      "category": "Failure/Edge Test",
+      "url": "http://10.255.255.1:9999/unreachable",
+      "ok": false,
+      "httpStatus": null,
+      "latencyMs": 1201,
+      "contentType": "error",
+      "cacheControl": null,
+      "summary": null,
+      "error": "The operation was aborted due to timeout"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "capturedAtIso": "2026-12-13T06:45:11.829Z",
+  "branch": "feat/incident-monitoring",
+  "databaseInventory": {
+    "routes": 1138,
+    "stops": 4128,
+    "trips": 52492,
+    "journeys": 238,
+    "monitored_journeys": 8,
+    "incidents": 2,
+    "route_alias_map": 69,
+    "unmapped_provider_routes": 1,
+    "road_speed_anomalies": 39,
+    "bus_deviation_events": 119
+  },
+  "topDataDrivenHubs": [
+    { "id": "mtc:S03310", "source_stop_id": "S03310", "stop_name": "Parrys Corner", "route_cnt": 200 },
+    { "id": "mtc:S00473", "source_stop_id": "S00473", "stop_name": "M.G.R. Koyambedu", "route_cnt": 195 },
+    { "id": "mtc:S01351", "source_stop_id": "S01351", "stop_name": "M.G.R. Central", "route_cnt": 176 },
+    { "id": "mtc:S00474", "source_stop_id": "S00474", "stop_name": "Koyambedu School", "route_cnt": 172 },
+    { "id": "mtc:S03210", "source_stop_id": "S03210", "stop_name": "Chellammal College", "route_cnt": 171 },
+    { "id": "mtc:S02377", "source_stop_id": "S02377", "stop_name": "Tambaram West Bus Stand", "route_cnt": 167 }
+  ],
+  "realtimeSnapshot": {
+    "feedStatus": "LIVE",
+    "feedAgeSec": 2,
+    "totalActiveInFeed": 2133,
+    "matchedCount": 1436,
+    "unmatchedCount": 520,
+    "matchRatePct": 67.3,
+    "newTripCount": 47,
+    "newTripSharePct": 4.7,
+    "fixAgeSec": {
+      "p50": 100,
+      "p75": 133,
+      "p90": 369,
+      "p95": 612,
+      "max": 1796
+    }
+  },
+  "route21GCaseStudy": {
+    "liveVehicles": 17,
+    "matchedCanonicalTripCount": 13,
+    "newTripCount": 4,
+    "liveTrackerCount": 29,
+    "tripMatchStability8s": {
+      "poll1Count": 28,
+      "poll2Count": 29,
+      "compared": 28,
+      "unchanged": 22,
+      "changed": 6,
+      "churnPct": 21.4
+    },
+    "sampleVehicles": [
+      { "vehicleId": "K5569", "sourceTripId": "116-S-DOWN-187215", "canonicalTripId": "mtc:116-S-DOWN-187215", "fixAgeSec": 52, "status": "LIVE", "ac": true, "electric": true, "lowFloor": true },
+      { "vehicleId": "K0832", "sourceTripId": "new-116-K0832-20261213", "canonicalTripId": null, "fixAgeSec": 45, "status": "LIVE", "lowFloor": true },
+      { "vehicleId": "K5529", "sourceTripId": "116-S-DOWN-96589", "canonicalTripId": "mtc:116-S-DOWN-96589", "fixAgeSec": 52, "status": "LIVE", "ac": true, "electric": true, "lowFloor": true },
+      { "vehicleId": "K5534", "sourceTripId": "117-ZE-UP-158235", "canonicalTripId": "mtc:117-ZE-UP-158235", "fixAgeSec": 91, "status": "LIVE", "ac": true, "electric": true, "lowFloor": true }
+    ]
+  },
+  "trafficSpeeds": {
+    "status": "CURRENT",
+    "endpoint": "https://api.reclaim.city/traffic/v1/chennai/speeds?min_buses=2&limit=5000",
+    "totalSegments": 5000,
+    "qualifyingSegments": 4337,
+    "anomaliesCount": 39,
+    "severeCount": 16,
+    "cityMedianKmphNow": 21.4,
+    "sampleAnomalies": [
+      { "from": "Basin Bridge", "to": "Vyasarpadi Market", "nowKmph": 2.6, "typicalKmph": 30.9, "ratio": 0.08, "busesLastHour": 3, "severity": "SEVERE" },
+      { "from": "Panapakkam MTC Nagar", "to": "Periyapalayam", "nowKmph": 3.8, "typicalKmph": 26.6, "ratio": 0.14, "busesLastHour": 10, "severity": "SEVERE" },
+      { "from": "Pandi Rice Mill", "to": "Thiruninravur", "nowKmph": 3.1, "typicalKmph": 14.5, "ratio": 0.21, "busesLastHour": 6, "severity": "SEVERE" }
+    ]
+  },
+  "incidentsFeed": {
+    "endpoint": "https://api.reclaim.city/traffic/v1/chennai/alerts",
+    "feedStatus": "CURRENT",
+    "providerOk": true,
+    "activeIncidentsCount": 2,
+    "notReturnedCount": 0,
+    "pollIntervalSec": 60,
+    "cacheMaxAgeSec": 30
+  },
+  "busDeviations": {
+    "status": "LIVE",
+    "vehiclesEvaluated": 1613,
+    "movingVehiclesEvaluated": 437,
+    "activeCount": 0,
+    "historicalStoredCount": 119,
+    "thresholds": {
+      "offRouteMeters": 280,
+      "terminalExclusionMeters": 300,
+      "minMovementMeters": 35
+    }
+  }
+}
